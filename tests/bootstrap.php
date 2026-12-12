@@ -95,5 +95,7 @@ require_once APPPATH . 'services/CriteriaCommandGateway.php';
 require_once APPPATH . 'services/CriteriaCommandService.php';
 require_once APPPATH . 'services/OverallCommandGateway.php';
 require_once APPPATH . 'services/OverallCommandService.php';
+require_once APPPATH . 'services/DatabaseCommandGateway.php';
+require_once APPPATH . 'services/DatabaseCommandService.php';
 require_once APPPATH . 'services/HealthResponse.php';
 require_once APPPATH . 'services/exports/LatexExportDataService.php';
