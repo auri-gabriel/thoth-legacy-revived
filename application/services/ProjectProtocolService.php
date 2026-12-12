@@ -3,11 +3,12 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/ProjectProtocolGateway.php';
+require_once __DIR__ . '/ProjectProtocolCopier.php';
 
 /**
 	* Copies a project's planning protocol through an explicit persistence port.
 	*/
-final class ProjectProtocolService
+final class ProjectProtocolService implements ProjectProtocolCopier
 {
 	public function __construct(private ProjectProtocolGateway $gateway)
 	{
