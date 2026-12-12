@@ -24,16 +24,16 @@ docker build -f Dockerfile.production -t thoth:local .
 
 The Docker runtime returned HTTP 200 for `/health` and `/health/readiness`.
 
-An authenticated seeded browser session opened project 79 and verified these routes:
+An authenticated seeded browser session opened restored QA fixture project 87 and verified these routes:
 
 - `/dashboard`
-- `/projects/79`
-- `/projects/79/planning`
-- `/projects/79/conducting`
-- `/projects/79/reporting`
-- `/projects/79/study-selection-admin`
-- `/projects/79/quality-admin`
-- `/projects/79/export`
+- `/projects/87`
+- `/projects/87/planning`
+- `/projects/87/conducting`
+- `/projects/87/reporting`
+- `/projects/87/study-selection-admin`
+- `/projects/87/quality-admin`
+- `/projects/87/export`
 
 The conducting tabs returned HTTP 200 from their AJAX endpoints:
 
@@ -43,6 +43,8 @@ The conducting tabs returned HTTP 200 from their AJAX endpoints:
 - `/projects/conducting/data-extraction?id=79`
 
 The browser reported zero console errors during tab navigation.
+
+The QA fixture used for earlier browser checks was replaced by equivalent project 87 after the isolated project-creation cleanup. Project 87 is owned by the QA test user and is not used as production data.
 
 The authenticated `/projects/new` page rendered the project creation form with required Title, Description, and Objectives fields. Submitting the empty form was blocked by browser validation and kept the user on the form without console errors. This is form smoke coverage, not a full mutation E2E journey.
 
