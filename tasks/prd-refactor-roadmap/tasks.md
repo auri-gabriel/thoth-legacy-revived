@@ -6,7 +6,7 @@
 - [x] 2.0 Add framework-independent application errors and input contracts
 - [x] 3.0 Add characterization coverage for project creation and protocol copying
 - [ ] 4.0 Extract project creation and protocol copying use cases (partial: implementation and transaction boundary extracted; integration verification remains)
-- [ ] 5.0 Extract project planning query services (implementation complete; browser verification remains)
+- [x] 5.0 Extract project planning query services
 - [ ] 6.0 Extract study selection workflow rules (partial: status rules, criteria evaluation, commands, and conflict queries extracted; integration and browser verification remain)
 - [ ] 7.0 Extract quality assessment workflow rules (partial: score calculation, evaluation, commands, and conflict queries extracted; integration and browser verification remain)
 - [ ] 8.0 Extract data extraction workflow rules (partial: completion resolver and answer commands extracted; eligibility integration and browser verification remain)

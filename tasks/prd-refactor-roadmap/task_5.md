@@ -29,7 +29,7 @@ Preserve the current arrays and domain objects consumed by Twig until a separate
 ## Task tests
 
 - [x] TU-09 — Planning query returns the current required sections.
-- [ ] E2E-02 — Planning page remains functional.
+- [x] E2E-02 — Planning page remains functional (browser smoke verified).
 
 ## Relevant files
 
