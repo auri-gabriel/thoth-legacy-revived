@@ -18,6 +18,8 @@ Project overview and planning pages now use focused query services. Their CodeIg
 
 The conducting page now uses `ProjectConductingQueryService` and `ProjectConductingReader`. The reader preserves the existing data keys required by all server-rendered conducting tabs.
 
+AJAX conducting-tab endpoints now use `ProjectConductingTabQueryService` and a tab reader adapter. Each endpoint retains its previous data contract and query scope.
+
 Reviewer selection and quality pages now use `ProjectReviewQueryService` and `ProjectReviewReader`. Their conflict reads remain explicit dependencies, and the existing view data keys are preserved.
 
 Project edit and member-management page reads now use `ProjectAdministrationQueryService` and `ProjectAdministrationReader`, preserving the existing project, user, and level data keys. Project and member-management writes now use command services and CodeIgniter gateway adapters; authorization remains at the controller boundary during migration.
