@@ -8,13 +8,26 @@ migration so that this refactor does not change runtime behavior.
 application/services/
 ├── authentication/
 ├── extraction/
+├── infrastructure/
+│   └── health/
 ├── project/
+│   ├── access/
+│   ├── administration/
 │   ├── conducting/
+│   ├── creation/
+│   ├── criteria/
+│   ├── database/
 │   ├── export/
+│   ├── home/
+│   ├── import/
 │   ├── overview/
+│   ├── overall/
 │   ├── planning/
+│   ├── protocol/
 │   ├── reporting/
-│   └── review/
+│   ├── research/
+│   ├── review/
+│   └── search/
 ├── quality/
 ├── search/
 ├── selection/
@@ -35,7 +48,6 @@ Use the following rules for new services:
 - Update every entry point when moving a service. Do not add duplicate classes
   as path aliases.
 
-The remaining top-level services are legacy project commands and infrastructure
-services. Move them in focused slices after their dependency boundaries are
-reviewed. Namespace migration is a separate step and MUST preserve these
-capability boundaries.
+There MUST be no service files directly under `application/services/`.
+Namespace migration is a separate step and MUST preserve these capability
+boundaries.

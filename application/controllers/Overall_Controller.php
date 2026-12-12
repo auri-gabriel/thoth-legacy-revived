@@ -3,8 +3,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
 require_once APPPATH . 'services/shared/CodeIgniterActivityLogWriter.php';
-require_once APPPATH . 'services/CodeIgniterOverallCommandGateway.php';
-require_once APPPATH . 'services/OverallCommandService.php';
+require_once APPPATH . 'services/project/overall/CodeIgniterOverallCommandGateway.php';
+require_once APPPATH . 'services/project/overall/OverallCommandService.php';
 
 class Overall_Controller extends Pattern_Controller
 {

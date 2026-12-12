@@ -3,8 +3,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
 require_once APPPATH . 'services/shared/CodeIgniterActivityLogWriter.php';
-require_once APPPATH . 'services/CodeIgniterResearchQuestionCommandGateway.php';
-require_once APPPATH . 'services/ResearchQuestionCommandService.php';
+require_once APPPATH . 'services/project/research/CodeIgniterResearchQuestionCommandGateway.php';
+require_once APPPATH . 'services/project/research/ResearchQuestionCommandService.php';
 
 class Research_Controller extends Pattern_Controller
 {

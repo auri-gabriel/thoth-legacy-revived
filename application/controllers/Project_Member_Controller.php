@@ -3,8 +3,8 @@ defined('BASEPATH') or exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
 require_once APPPATH . 'services/shared/CodeIgniterActivityLogWriter.php';
-require_once APPPATH . 'services/CodeIgniterProjectMemberCommandGateway.php';
-require_once APPPATH . 'services/ProjectMemberCommandService.php';
+require_once APPPATH . 'services/project/administration/CodeIgniterProjectMemberCommandGateway.php';
+require_once APPPATH . 'services/project/administration/ProjectMemberCommandService.php';
 
 /**
  * Handles all project membership actions: adding, removing, and changing

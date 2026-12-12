@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../../application/services/shared/TransactionRunner.php';
 require_once __DIR__ . '/../../application/services/shared/ActivityLogWriter.php';
-require_once __DIR__ . '/../../application/services/ProjectProtocolCopier.php';
-require_once __DIR__ . '/../../application/services/CreateProjectInput.php';
-require_once __DIR__ . '/../../application/services/ProjectCreationGateway.php';
-require_once __DIR__ . '/../../application/services/ProjectCreationService.php';
-require_once __DIR__ . '/../../application/services/CodeIgniterProjectCreationGateway.php';
+require_once __DIR__ . '/../../application/services/project/protocol/ProjectProtocolCopier.php';
+require_once __DIR__ . '/../../application/services/project/creation/CreateProjectInput.php';
+require_once __DIR__ . '/../../application/services/project/creation/ProjectCreationGateway.php';
+require_once __DIR__ . '/../../application/services/project/creation/ProjectCreationService.php';
+require_once __DIR__ . '/../../application/services/project/creation/CodeIgniterProjectCreationGateway.php';
 require_once __DIR__ . '/../../application/services/shared/CodeIgniterActivityLogWriter.php';
 
 ob_start();

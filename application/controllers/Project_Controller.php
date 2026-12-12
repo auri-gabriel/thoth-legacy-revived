@@ -3,11 +3,11 @@ defined('BASEPATH') or exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
 require_once APPPATH . 'services/shared/CodeIgniterActivityLogWriter.php';
-require_once APPPATH . 'services/CodeIgniterProjectCreationGateway.php';
-require_once APPPATH . 'services/CodeIgniterProjectProtocolGateway.php';
-require_once APPPATH . 'services/ProjectCreationService.php';
-require_once APPPATH . 'services/CodeIgniterProjectCreationSourceReader.php';
-require_once APPPATH . 'services/ProjectCreationSourceQueryService.php';
+require_once APPPATH . 'services/project/creation/CodeIgniterProjectCreationGateway.php';
+require_once APPPATH . 'services/project/protocol/CodeIgniterProjectProtocolGateway.php';
+require_once APPPATH . 'services/project/creation/ProjectCreationService.php';
+require_once APPPATH . 'services/project/creation/CodeIgniterProjectCreationSourceReader.php';
+require_once APPPATH . 'services/project/creation/ProjectCreationSourceQueryService.php';
 require_once APPPATH . 'services/shared/CodeIgniterTransactionRunner.php';
 require_once APPPATH . 'services/project/overview/CodeIgniterProjectOverviewReader.php';
 require_once APPPATH . 'services/project/planning/CodeIgniterProjectPlanningReader.php';
@@ -25,10 +25,10 @@ require_once APPPATH . 'services/project/review/CodeIgniterProjectReviewReader.p
 require_once APPPATH . 'services/project/review/ProjectReviewQueryService.php';
 require_once APPPATH . 'services/project/export/CodeIgniterProjectExportReader.php';
 require_once APPPATH . 'services/project/export/ProjectExportQueryService.php';
-require_once APPPATH . 'services/CodeIgniterProjectAdministrationReader.php';
-require_once APPPATH . 'services/ProjectAdministrationQueryService.php';
-require_once APPPATH . 'services/CodeIgniterProjectAdministrationCommandGateway.php';
-require_once APPPATH . 'services/ProjectAdministrationCommandService.php';
+require_once APPPATH . 'services/project/administration/CodeIgniterProjectAdministrationReader.php';
+require_once APPPATH . 'services/project/administration/ProjectAdministrationQueryService.php';
+require_once APPPATH . 'services/project/administration/CodeIgniterProjectAdministrationCommandGateway.php';
+require_once APPPATH . 'services/project/administration/ProjectAdministrationCommandService.php';
 
 /**
  * @property CI_Loader $load

@@ -2,8 +2,8 @@
 defined('BASEPATH') or exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
-require_once APPPATH . 'services/CodeIgniterHomeStatisticsReader.php';
-require_once APPPATH . 'services/HomeStatisticsQueryService.php';
+require_once APPPATH . 'services/project/home/CodeIgniterHomeStatisticsReader.php';
+require_once APPPATH . 'services/project/home/HomeStatisticsQueryService.php';
 
 /**
  * @property Project_Model $Project_Model

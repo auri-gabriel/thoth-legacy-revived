@@ -2,9 +2,9 @@
 
 defined('BASEPATH') or exit('No direct script access allowed');
 
-require_once APPPATH . 'services/ProjectAuthorization.php';
-require_once APPPATH . 'services/ProjectAccessService.php';
-require_once APPPATH . 'services/CodeIgniterProjectMembershipReader.php';
+require_once APPPATH . 'services/project/access/ProjectAuthorization.php';
+require_once APPPATH . 'services/project/access/ProjectAccessService.php';
+require_once APPPATH . 'services/project/access/CodeIgniterProjectMembershipReader.php';
 require_once APPPATH . 'services/shared/CodeIgniterActivityLogWriter.php';
 
 class Pattern_Controller extends CI_Controller

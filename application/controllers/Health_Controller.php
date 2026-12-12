@@ -1,9 +1,9 @@
 <?php
 defined('BASEPATH') or exit('No direct script access allowed');
 
-require_once APPPATH . 'services/HealthResponse.php';
-require_once APPPATH . 'services/CodeIgniterDatabaseAvailabilityProbe.php';
-require_once APPPATH . 'services/HealthReadinessService.php';
+require_once APPPATH . 'services/infrastructure/health/HealthResponse.php';
+require_once APPPATH . 'services/infrastructure/health/CodeIgniterDatabaseAvailabilityProbe.php';
+require_once APPPATH . 'services/infrastructure/health/HealthReadinessService.php';
 
 /** Lightweight container/load-balancer health endpoint. */
 class Health_Controller extends CI_Controller

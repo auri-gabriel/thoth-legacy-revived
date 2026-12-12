@@ -2,8 +2,8 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/../../application/services/ProjectAccessService.php';
-require_once __DIR__ . '/../../application/services/CodeIgniterProjectMembershipReader.php';
+require_once __DIR__ . '/../../application/services/project/access/ProjectAccessService.php';
+require_once __DIR__ . '/../../application/services/project/access/CodeIgniterProjectMembershipReader.php';
 require_once __DIR__ . '/../../application/services/selection/SelectionConflictReader.php';
 require_once __DIR__ . '/../../application/services/selection/CodeIgniterSelectionConflictReader.php';
 require_once __DIR__ . '/../../application/services/selection/SelectionConflictQueryService.php';

@@ -2,8 +2,8 @@
 defined('BASEPATH') or exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
-require_once APPPATH . 'services/CodeIgniterProjectSearchReader.php';
-require_once APPPATH . 'services/ProjectSearchQueryService.php';
+require_once APPPATH . 'services/project/search/CodeIgniterProjectSearchReader.php';
+require_once APPPATH . 'services/project/search/ProjectSearchQueryService.php';
 
 class Search_Controller extends Pattern_Controller
 {

@@ -2,8 +2,8 @@
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
 require_once APPPATH . 'services/shared/CodeIgniterActivityLogWriter.php';
-require_once APPPATH . 'services/CodeIgniterImportCommandGateway.php';
-require_once APPPATH . 'services/ImportCommandService.php';
+require_once APPPATH . 'services/project/import/CodeIgniterImportCommandGateway.php';
+require_once APPPATH . 'services/project/import/ImportCommandService.php';
 
 class Import_Controller extends Pattern_Controller
 {
