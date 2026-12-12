@@ -44,6 +44,8 @@ The conducting tabs returned HTTP 200 from their AJAX endpoints:
 
 The browser reported zero console errors during tab navigation.
 
+The authenticated `/projects/new` page rendered the project creation form with required Title, Description, and Objectives fields. Submitting the empty form was blocked by browser validation and kept the user on the form without console errors. This is form smoke coverage, not a full mutation E2E journey.
+
 ## Limitations and outstanding work
 
 - The smoke verification does not replace full mutation journeys for project creation, study selection, quality assessment, and data extraction.
