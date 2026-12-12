@@ -6,6 +6,8 @@ CodeIgniter controllers handle HTTP input, authorization, redirects, and respons
 
 Project access now has an explicit application boundary. `ProjectAccessService` evaluates membership through the `ProjectMembershipReader` contract, while `CodeIgniterProjectMembershipReader` adapts the existing `Project_Model` method. `Pattern_Controller` remains responsible for session state and redirect behavior.
 
+Application operations use `ApplicationError` for safe, categorized failures and explicit input objects such as `CreateProjectInput` for validation at the application boundary. Controllers remain responsible for mapping these failures to the existing HTTP messages and redirects.
+
 The LaTeX export flow uses this boundary:
 
 1. `Project_Export_Controller` validates the request and project access.

@@ -12,10 +12,10 @@ Introduce safe application-level error categories and explicit input objects for
 
 ## Subtasks
 
-- [ ] 2.1 Define safe application error categories.
-- [ ] 2.2 Define the first project operation input contract.
-- [ ] 2.3 Add unit tests for construction and invalid input.
-- [ ] 2.4 Document controller mapping rules.
+- [x] 2.1 Define safe application error categories.
+- [x] 2.2 Define the first project operation input contract.
+- [x] 2.3 Add unit tests for construction and invalid input.
+- [x] 2.4 Document controller mapping rules.
 
 ## Implementation details
 
@@ -29,8 +29,8 @@ Follow the TechSpec `Implementation design` and `Security and operations` sectio
 
 ## Task tests
 
-- [ ] TU-04 — Invalid input produces a safe validation error.
-- [ ] TU-05 — Application errors do not contain secrets or framework details.
+- [x] TU-04 — Invalid input produces a safe validation error.
+- [x] TU-05 — Application errors do not contain secrets or framework details.
 
 ## Relevant files
 
