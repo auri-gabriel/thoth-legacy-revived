@@ -6,6 +6,9 @@ require_once APPPATH . 'services/CodeIgniterQualityEvaluationGateway.php';
 require_once APPPATH . 'services/QualityEvaluationService.php';
 require_once APPPATH . 'services/CodeIgniterQualityCommandGateway.php';
 require_once APPPATH . 'services/QualityCommandService.php';
+require_once APPPATH . 'services/CodeIgniterActivityLogWriter.php';
+require_once APPPATH . 'services/CodeIgniterQualityPlanningCommandGateway.php';
+require_once APPPATH . 'services/QualityPlanningCommandService.php';
 require_once APPPATH . 'services/CodeIgniterQualityConflictReader.php';
 require_once APPPATH . 'services/QualityConflictQueryService.php';
 require_once APPPATH . 'services/CodeIgniterQualityPaperReader.php';
@@ -28,10 +31,8 @@ class Quality_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Quality_Model");
-			$this->Quality_Model->add_qa($id, $qa, $weight, $id_project);
-
-			$activity = "Added the question quality " . $id;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->planning_command_service()->addQuestion($id, $qa, $weight, (int) $id_project);
 
 
 		} catch (Exception $e) {
@@ -58,10 +59,8 @@ class Quality_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Quality_Model");
-			$this->Quality_Model->delete_qa($id, $id_project);
-
-			$activity = "Deleted the question quality " . $id;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->planning_command_service()->deleteQuestion($id, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -89,10 +88,8 @@ class Quality_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Quality_Model");
-			$this->Quality_Model->add_score_quality($score_rule, $score, $description, $id_project, $id_qa);
-
-			$activity = "Added the score quality " . $score_rule;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->planning_command_service()->addScore($score_rule, $score, $description, (int) $id_project, $id_qa);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -118,10 +115,8 @@ class Quality_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Quality_Model");
-			$this->Quality_Model->edit_min_score_qa($score, $id, $id_project);
-
-			$activity = "Edited the minimum score quality " . $id;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->planning_command_service()->editMinimumQuestionScore($score, $id, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -147,10 +142,8 @@ class Quality_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Quality_Model");
-			$this->Quality_Model->delete_score_quality($score, $id, $id_project);
-
-			$activity = "Deletes the score quality " . $score;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->planning_command_service()->deleteScore($score, $id, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -178,10 +171,8 @@ class Quality_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Quality_Model");
-			$this->Quality_Model->edit_qa($id, $qa, $weight, $old_id, $id_project);
-
-			$activity = "Edited the question quality " . $id;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->planning_command_service()->editQuestion($id, $qa, $weight, $old_id, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -210,10 +201,16 @@ class Quality_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Quality_Model");
-			$this->Quality_Model->edit_score_quality($score_rule, $old_score_rule, $score, $description, $id_project, $id_qa);
-
-			$activity = $this->session->name . "Edited the score quality " . $score_rule;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->planning_command_service()->editScore(
+				$score_rule,
+				$old_score_rule,
+				$score,
+				$description,
+				(int) $id_project,
+				$id_qa,
+				(string) $this->session->name
+			);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -240,10 +237,8 @@ class Quality_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Quality_Model");
-			$this->Quality_Model->add_general_quality_score($start_interval, $end_interval, $general_score_desc, $id_project);
-
-			$activity = "Added general quality score " . $general_score_desc;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->planning_command_service()->addGeneralScore($start_interval, $end_interval, $general_score_desc, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -268,10 +263,8 @@ class Quality_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Quality_Model");
-			$this->Quality_Model->delete_general_quality_score($description, $id_project);
-
-			$activity = "Deleted general quality score " . $description;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->planning_command_service()->deleteGeneralScore($description, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -299,10 +292,8 @@ class Quality_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Quality_Model");
-			$this->Quality_Model->edit_general_score($description, $start, $end, $old_desc, $id_project);
-
-			$activity = "Edited general quality score " . $description;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->planning_command_service()->editGeneralScore($description, $start, $end, $old_desc, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -327,10 +318,8 @@ class Quality_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Quality_Model");
-			$this->Quality_Model->edit_min_score($score, $id_project);
-
-			$activity = "Edited min general quality score to approved " . $score;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->planning_command_service()->editMinimumGeneralScore($score, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -526,6 +515,14 @@ class Quality_Controller extends Pattern_Controller
 	{
 		return new QualityCommandService(
 			new CodeIgniterQualityCommandGateway($this->Quality_Model)
+		);
+	}
+
+	private function planning_command_service(): QualityPlanningCommandService
+	{
+		return new QualityPlanningCommandService(
+			new CodeIgniterQualityPlanningCommandGateway($this->Quality_Model),
+			new CodeIgniterActivityLogWriter($this->User_Model)
 		);
 	}
 }
