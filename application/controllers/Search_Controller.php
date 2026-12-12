@@ -2,6 +2,8 @@
 defined('BASEPATH') or exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
+require_once APPPATH . 'services/CodeIgniterProjectSearchReader.php';
+require_once APPPATH . 'services/ProjectSearchQueryService.php';
 
 class Search_Controller extends Pattern_Controller
 {
@@ -12,11 +14,10 @@ class Search_Controller extends Pattern_Controller
 	{
 		$data['search'] = $this->input->get('search');
 		$this->load->model("User_Model");
-		if (!$this->session->logged_in) {
-			$data['projects'] = $this->User_Model->search_project($data['search']);
-		} else {
-			$data['projects'] = $this->User_Model->search_project_logged($data['search'], $this->session->email);
-		}
+		$email = $this->session->logged_in ? $this->session->email : null;
+		$data['projects'] = (new ProjectSearchQueryService(
+			new CodeIgniterProjectSearchReader($this->User_Model)
+		))->search($data['search'], $email);
 		$this->render(
 			'pages/search',
 			['data' => $data]
