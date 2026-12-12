@@ -12,7 +12,7 @@ Move quality scoring, thresholds, member evaluations, status transitions, and co
 
 ## Subtasks
 
-- [ ] 7.1 Add characterization coverage for current quality behavior.
+- [x] 7.1 Add characterization coverage for current quality behavior. Covered by `QualityScoreCalculatorTest`, `QualityEvaluationServiceTest`, `QualityCommandServiceTest`, and conflict query tests.
 - [x] 7.2 Extract score and threshold calculations.
 - [x] 7.3 Extract quality commands and queries.
 - [x] 7.4 Update controllers and preserve current responses.

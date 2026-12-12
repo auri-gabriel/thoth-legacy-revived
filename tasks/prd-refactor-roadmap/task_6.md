@@ -12,7 +12,7 @@ Move study-selection authorization, criteria evaluation, status transitions, not
 
 ## Subtasks
 
-- [ ] 6.1 Add characterization coverage for current selection behavior.
+- [x] 6.1 Add characterization coverage for current selection behavior. Covered by `SelectionStatusResolverTest`, `SelectionEvaluationServiceTest`, `SelectionCommandServiceTest`, and conflict query tests.
 - [x] 6.2 Extract selection status and eligibility rules.
 - [x] 6.3 Extract selection commands and queries.
 - [x] 6.4 Update controllers and preserve AJAX responses.

@@ -12,6 +12,7 @@ The current modernization branch passed `npm run validate` on 2026-12-12.
 - PHPUnit passed 93 tests and 166 assertions.
 - `npm run test:integration` passed. It created project 82 through the real model and service boundary, verified the project and owner membership inside the transaction, and rolled the transaction back.
 - The same integration command passed the workflow boundary check. It verified project-scoped selection and quality conflict reads, accepted-quality extraction eligibility, and authorization rejection for a non-member.
+- Existing unit coverage characterizes selection status and evaluation, quality scoring and evaluation, and extraction answer/status behavior through focused service and resolver tests.
 
 The production image build also completed successfully with:
 
