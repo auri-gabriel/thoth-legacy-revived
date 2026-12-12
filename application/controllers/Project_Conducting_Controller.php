@@ -20,7 +20,6 @@ class Project_Conducting_Controller extends Pattern_Controller
 	private function load_project_model_for_tab(int $id): void
 	{
 		$this->validate_level($id, [1, 2, 3, 4]);
-		$this->load->model('Project_Model');
 	}
 
 	private function render_ajax_error(Exception $e): void
