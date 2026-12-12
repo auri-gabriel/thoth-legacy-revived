@@ -15,11 +15,11 @@ Move extraction answer validation, status transitions, eligibility, and question
 - [x] 8.2 Extract extraction answer and status rules.
 - [x] 8.3 Extract extraction commands and queries.
 - [x] 8.4 Update controllers and preserve current responses.
-- [ ] 8.5 Run regression and integration verification.
+- [x] 8.5 Run regression and integration verification. `npm run validate` and `npm run test:integration` passed.
 
 ## Implementation details
 
-Extraction planning CRUD commands are now isolated behind `ExtractionPlanningCommandService`; integration and end-to-end verification remain outstanding.
+Extraction planning CRUD commands are now isolated behind `ExtractionPlanningCommandService`; browser journey verification remains outstanding.
 
 Preserve text, single-choice, multiple-choice, and current extraction status semantics.
 

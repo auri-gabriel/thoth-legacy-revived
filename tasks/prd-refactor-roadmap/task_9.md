@@ -15,7 +15,7 @@ Move reporting and export data assembly into focused query services while preser
 - [x] 9.2 Complete explicit export data contracts.
 - [x] 9.3 Preserve DOCX, LaTeX, and BibTeX output (verified against the seeded project runtime).
 - [x] 9.4 Add project isolation and failure-path tests.
-- [ ] 9.5 Run regression and integration verification.
+- [x] 9.5 Run regression and integration verification. `npm run validate` and `npm run test:integration` passed.
 
 ## Implementation details
 
