@@ -34,6 +34,8 @@ User dashboard, profile, project search, home statistics, and project-creation s
 
 Authentication and password-reset flows now use `AuthenticationService` and `AuthenticationGateway`. Activity logging uses the existing `ActivityLogWriter` port through the shared controller adapter. CodeIgniter models remain infrastructure adapters at these boundaries.
 
+Health readiness uses `HealthReadinessService` and `DatabaseAvailabilityProbe`; the CodeIgniter database object is isolated in the infrastructure adapter while the response and status-code contract remains framework-independent.
+
 Study-selection status evaluation now uses `SelectionStatusResolver`, which is framework-independent and preserves the current `All`, `At Least`, and `Any` rules. Exclusion matches take precedence over inclusion matches, and Duplicate/Removed statuses remain unchanged. Persistence and conflict resolution remain in the existing model adapter.
 
 Criteria evaluation now uses `SelectionEvaluationService` and `SelectionEvaluationGateway`. The service coordinates select/deselect persistence, status resolution, and conditional status persistence. HTTP and activity-log handling remain in the controller.
