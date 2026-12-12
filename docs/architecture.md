@@ -26,6 +26,8 @@ Quality score calculation now uses `QualityScoreCalculator` for weighted scores,
 
 Quality evaluation commands now use `QualityEvaluationService` and `QualityEvaluationGateway`. The service coordinates member and conflict score selection, calculation, and member status checks while preserving the existing controller response and activity-log behavior.
 
+Quality status, note, and conflict-resolution commands now use `QualityCommandService` and `QualityCommandGateway`. The CodeIgniter gateway adapts the existing model persistence methods while the controller retains authorization, logging, and response handling.
+
 Extraction completion now uses `ExtractionStatusResolver` to decide whether all configured questions have answers. `Extraction_Model` retains question-type-specific persistence queries and status updates.
 
 Extraction answer commands now use `ExtractionAnswerService` and `ExtractionAnswerGateway`. The CodeIgniter gateway delegates text, single-choice, and multiple-choice persistence to the existing model methods. The controller retains authorization, activity logging, and JSON response handling.

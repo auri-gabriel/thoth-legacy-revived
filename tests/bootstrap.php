@@ -51,5 +51,8 @@ require_once APPPATH . 'services/CodeIgniterExtractionAnswerGateway.php';
 require_once APPPATH . 'services/SelectionCommandGateway.php';
 require_once APPPATH . 'services/SelectionCommandService.php';
 require_once APPPATH . 'services/CodeIgniterSelectionCommandGateway.php';
+require_once APPPATH . 'services/QualityCommandGateway.php';
+require_once APPPATH . 'services/QualityCommandService.php';
+require_once APPPATH . 'services/CodeIgniterQualityCommandGateway.php';
 require_once APPPATH . 'services/HealthResponse.php';
 require_once APPPATH . 'services/exports/LatexExportDataService.php';

@@ -4,6 +4,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 require_once APPPATH . 'controllers/Pattern_Controller.php';
 require_once APPPATH . 'services/CodeIgniterQualityEvaluationGateway.php';
 require_once APPPATH . 'services/QualityEvaluationService.php';
+require_once APPPATH . 'services/CodeIgniterQualityCommandGateway.php';
+require_once APPPATH . 'services/QualityCommandService.php';
 
 class Quality_Controller extends Pattern_Controller
 {
@@ -370,7 +372,7 @@ class Quality_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Quality_Model");
-			$this->Quality_Model->edit_status_qa($id_paper, $status, $id_project);
+			$this->command_service()->editStatus($id_paper, $status, $id_project);
 
 			$activity = "Edited status quality to paper " . $id_paper;
 			$this->insert_log($activity, 3, $id_project);
@@ -458,7 +460,7 @@ class Quality_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 2, 3, 4));
 
 			$this->load->model("Quality_Model");
-			$this->Quality_Model->update_note_qa($id_paper, $note, $id_project);
+			$this->command_service()->updateNote($id_paper, $note, $id_project);
 
 			$activity = "Update note to paper " . $id_paper;
 			$this->insert_log($activity, 3, $id_project);
@@ -503,13 +505,20 @@ class Quality_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Quality_Model");
-			$this->Quality_Model->edit_status_paper($id_paper, $status, $id_project);
+			$this->command_service()->resolveConflict($id_paper, $status, $id_project);
 
 			$activity = "Resolved conflict to paper " . $id_paper;
 			$this->insert_log($activity, 3, $id_project);
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
 		}
+	}
+
+	private function command_service(): QualityCommandService
+	{
+		return new QualityCommandService(
+			new CodeIgniterQualityCommandGateway($this->Quality_Model)
+		);
 	}
 }
 
