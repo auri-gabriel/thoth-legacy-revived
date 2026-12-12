@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/ProjectProtocolGateway.php';
+require_once __DIR__ . '/CodeIgniterProjectProtocolSource.php';
 
 /**
  * Adapts the existing CodeIgniter models to the protocol gateway contract.
@@ -25,9 +26,11 @@ final class CodeIgniterProjectProtocolGateway implements ProjectProtocolGateway
         }
     }
 
-    public function getPlanning(int $projectId): object
+    public function getPlanning(int $projectId): ProjectProtocolSource
     {
-        return $this->codeIgniter->Project_Model->get_project_planning($projectId);
+		return new CodeIgniterProjectProtocolSource(
+			$this->codeIgniter->Project_Model->get_project_planning($projectId)
+		);
     }
 
     public function addDomain(string $domain, int $projectId): void

@@ -13,6 +13,7 @@ require_once APPPATH . 'services/ProjectMembershipReader.php';
 require_once APPPATH . 'services/ProjectAccessService.php';
 require_once APPPATH . 'services/ApplicationError.php';
 require_once APPPATH . 'services/CreateProjectInput.php';
+require_once APPPATH . 'services/ProjectProtocolSource.php';
 require_once APPPATH . 'services/ProjectProtocolGateway.php';
 require_once APPPATH . 'services/ProjectProtocolCopier.php';
 require_once APPPATH . 'services/ProjectProtocolService.php';

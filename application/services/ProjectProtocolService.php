@@ -27,44 +27,44 @@ final class ProjectProtocolService implements ProjectProtocolCopier
 		$this->copyExtraction($source, $targetId);
 	}
 
-	private function copyOverall(object $source, int $targetId): void
+	private function copyOverall(ProjectProtocolSource $source, int $targetId): void
 	{
-		foreach ($source->get_domains() as $domain) {
+		foreach ($source->getDomains() as $domain) {
 		$this->gateway->addDomain($domain, $targetId);
 		}
 
-		foreach ($source->get_languages() as $language) {
+		foreach ($source->getLanguages() as $language) {
 		$this->gateway->addLanguage($language, $targetId);
 		}
 
-		foreach ($source->get_study_types() as $studyType) {
+		foreach ($source->getStudyTypes() as $studyType) {
 		$this->gateway->addStudyType($studyType, $targetId);
 		}
 
-		foreach ($source->get_keywords() as $keyword) {
+		foreach ($source->getKeywords() as $keyword) {
 		$this->gateway->addKeyword($keyword, $targetId);
 		}
 
-		$this->gateway->addDate($source->get_start_date(), $source->get_end_date(), $targetId);
+		$this->gateway->addDate($source->getStartDate(), $source->getEndDate(), $targetId);
 	}
 
-	private function copyResearchQuestions(object $source, int $targetId): void
+	private function copyResearchQuestions(ProjectProtocolSource $source, int $targetId): void
 	{
-		foreach ($source->get_research_questions() as $question) {
+		foreach ($source->getResearchQuestions() as $question) {
 		$this->gateway->addResearchQuestion($question->get_id(), $question->get_description(), $targetId);
 		}
 	}
 
-	private function copyDatabases(object $source, int $targetId): void
+	private function copyDatabases(ProjectProtocolSource $source, int $targetId): void
 	{
-		foreach ($source->get_databases() as $database) {
+		foreach ($source->getDatabases() as $database) {
 		$this->gateway->addDatabase($database->get_name(), $targetId);
 		}
 	}
 
-	private function copySearchStrings(object $source, int $targetId): void
+	private function copySearchStrings(ProjectProtocolSource $source, int $targetId): void
 	{
-		foreach ($source->get_terms() as $term) {
+		foreach ($source->getTerms() as $term) {
 		$this->gateway->addTerm($term->get_description(), $targetId);
 
 		foreach ($term->get_synonyms() as $synonym) {
@@ -73,7 +73,7 @@ final class ProjectProtocolService implements ProjectProtocolCopier
 		}
 
 		$first = true;
-		foreach ($source->get_search_strings() as $searchString) {
+		foreach ($source->getSearchStrings() as $searchString) {
 		if ($first) {
 		$this->gateway->generateGenericSearchString($searchString->get_description(), $targetId);
 		$first = false;
@@ -85,32 +85,32 @@ final class ProjectProtocolService implements ProjectProtocolCopier
 		$this->gateway->generateSearchString($searchString->get_description(), $projectDatabaseId);
 		}
 
-		$this->gateway->editSearchStrategy($source->get_search_strategy(), $targetId);
+		$this->gateway->editSearchStrategy($source->getSearchStrategy(), $targetId);
 	}
 
-	private function copyCriteria(object $source, int $targetId): void
+	private function copyCriteria(ProjectProtocolSource $source, int $targetId): void
 	{
-		$this->gateway->editInclusionRule($source->get_inclusion_rule(), $targetId);
-		$this->gateway->editExclusionRule($source->get_exclusion_rule(), $targetId);
+		$this->gateway->editInclusionRule($source->getInclusionRule(), $targetId);
+		$this->gateway->editExclusionRule($source->getExclusionRule(), $targetId);
 
-		foreach ($source->get_inclusion_criteria() as $criterion) {
+		foreach ($source->getInclusionCriteria() as $criterion) {
 		$this->gateway->addCriteria($criterion->get_id(), $criterion->get_description(), $criterion->get_pre_selected(), $targetId, 'Inclusion');
 		}
 
-		foreach ($source->get_exclusion_criteria() as $criterion) {
+		foreach ($source->getExclusionCriteria() as $criterion) {
 		$this->gateway->addCriteria($criterion->get_id(), $criterion->get_description(), $criterion->get_pre_selected(), $targetId, 'Exclusion');
 		}
 	}
 
-	private function copyQuality(object $source, int $targetId): void
+	private function copyQuality(ProjectProtocolSource $source, int $targetId): void
 	{
-		foreach ($source->get_quality_scores() as $score) {
+		foreach ($source->getQualityScores() as $score) {
 		$this->gateway->addGeneralQualityScore($score->get_start_interval(), $score->get_end_interval(), $score->get_description(), $targetId);
 		}
 
-		$this->gateway->editMinimumQualityScore($source->get_score_min()->get_description(), $targetId);
+		$this->gateway->editMinimumQualityScore($source->getMinimumQualityScore()->get_description(), $targetId);
 
-		foreach ($source->get_questions_quality() as $question) {
+		foreach ($source->getQualityQuestions() as $question) {
 		$this->gateway->addQualityQuestion($question->get_id(), $question->get_description(), $question->get_weight(), $targetId);
 
 		foreach ($question->get_scores() as $score) {
@@ -123,9 +123,9 @@ final class ProjectProtocolService implements ProjectProtocolCopier
 		}
 	}
 
-	private function copyExtraction(object $source, int $targetId): void
+	private function copyExtraction(ProjectProtocolSource $source, int $targetId): void
 	{
-		foreach ($source->get_questions_extraction() as $question) {
+		foreach ($source->getExtractionQuestions() as $question) {
 		$this->gateway->addExtractionQuestion($question->get_id(), $question->get_description(), $question->get_type(), $targetId);
 
 		foreach ($question->get_options() as $option) {

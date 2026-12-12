@@ -2,12 +2,14 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/ProjectProtocolSource.php';
+
 /**
  * Persistence operations required to copy a project planning protocol.
  */
 interface ProjectProtocolGateway
 {
-    public function getPlanning(int $projectId): object;
+    public function getPlanning(int $projectId): ProjectProtocolSource;
 
     public function addDomain(string $domain, int $projectId): void;
     public function addLanguage(string $language, int $projectId): void;
