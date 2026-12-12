@@ -2,7 +2,10 @@
 defined('BASEPATH') or exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
+require_once APPPATH . 'services/CodeIgniterActivityLogWriter.php';
+require_once APPPATH . 'services/CodeIgniterProjectCreationGateway.php';
 require_once APPPATH . 'services/CodeIgniterProjectProtocolGateway.php';
+require_once APPPATH . 'services/ProjectCreationService.php';
 
 /**
  * @property CI_Loader $load
@@ -314,21 +317,21 @@ class Project_Controller extends Pattern_Controller
 			$protocol    = $this->input->post('protocol');
 
 			$this->load->model('Project_Model');
-			$id_project = $this->Project_Model->create_project(
+			$this->load->model('User_Model');
+
+			$input = new CreateProjectInput(
 				$title,
 				$description,
 				$objectives,
-				$this->session->email
+				$protocol === '' ? null : (int) $protocol
 			);
 
-			if ($protocol !== '') {
-				$service = new ProjectProtocolService(
-					new CodeIgniterProjectProtocolGateway($this)
-				);
-				$service->copy($protocol, $id_project);
-			}
-
-			$this->insert_log('Created the project ' . $title, 1, $id_project);
+			$service = new ProjectCreationService(
+				new CodeIgniterProjectCreationGateway($this->Project_Model),
+				new ProjectProtocolService(new CodeIgniterProjectProtocolGateway($this)),
+				new CodeIgniterActivityLogWriter($this->User_Model)
+			);
+			$id_project = $service->create($input, $this->session->email);
 
 			redirect('projects/' . $id_project);
 		} catch (Exception $e) {

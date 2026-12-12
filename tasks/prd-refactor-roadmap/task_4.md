@@ -12,11 +12,11 @@ Move project creation orchestration and protocol copying behind explicit applica
 
 ## Subtasks
 
-- [ ] 4.1 Define project creation input and output.
+- [x] 4.1 Define project creation input and output.
 - [x] 4.2 Extract protocol-copy orchestration from CodeIgniter globals.
-- [ ] 4.3 Add transaction handling or document the existing transaction limitation.
-- [ ] 4.4 Update the controller to map HTTP input and output only.
-- [ ] 4.5 Run regression tests and preserve route behavior.
+- [x] 4.3 Add transaction handling or document the existing transaction limitation.
+- [x] 4.4 Update the controller to map HTTP input and output only.
+- [x] 4.5 Run regression tests and preserve route behavior.
 
 ## Implementation details
 
@@ -31,7 +31,7 @@ Follow the TechSpec application, domain, and adapter boundaries. Existing models
 
 ## Task tests
 
-- [ ] TU-08 — Valid project creation input produces the expected application command.
+- [x] TU-08 — Valid project creation input produces the expected application command.
 - [ ] TI-03 — Project creation persists the project and initial membership.
 - [ ] E2E-01 — Existing project creation journey remains functional.
 
