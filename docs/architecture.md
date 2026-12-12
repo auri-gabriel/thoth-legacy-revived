@@ -24,6 +24,8 @@ Project edit and member-management page reads now use `ProjectAdministrationQuer
 
 Planning writes for quality, extraction, research questions, selection criteria, overall metadata, and database sources now use application command services and persistence gateway adapters. These services preserve legacy activity messages while controllers retain HTTP input mapping, authorization, and error handling.
 
+Search-term and synonym commands now use `SearchStringCommandService`. Database-specific search-string formatting now uses the framework-independent `SearchStringGenerator`, while `SearchStringGenerationService` coordinates term reads, persistence, and activity logging.
+
 Study-selection status evaluation now uses `SelectionStatusResolver`, which is framework-independent and preserves the current `All`, `At Least`, and `Any` rules. Exclusion matches take precedence over inclusion matches, and Duplicate/Removed statuses remain unchanged. Persistence and conflict resolution remain in the existing model adapter.
 
 Criteria evaluation now uses `SelectionEvaluationService` and `SelectionEvaluationGateway`. The service coordinates select/deselect persistence, status resolution, and conditional status persistence. HTTP and activity-log handling remain in the controller.

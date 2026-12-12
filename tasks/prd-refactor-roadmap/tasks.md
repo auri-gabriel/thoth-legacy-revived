@@ -11,4 +11,4 @@
 - [ ] 7.0 Extract quality assessment workflow rules (partial: score calculation, evaluation, commands, and conflict queries extracted; integration and browser verification remain)
 - [ ] 8.0 Extract data extraction workflow rules (partial: completion resolver and answer commands extracted; eligibility integration and browser verification remain)
 - [ ] 9.0 Extract reporting and export query preparation (partial: reporting and export query preparation extracted and export runtime verified; integration verification remains)
-- [ ] 10.0 Remove obsolete orchestration and complete modernization verification (partial: major read orchestration and planning command boundaries extracted; deeper static analysis and end-to-end verification remain)
+- [ ] 10.0 Remove obsolete orchestration and complete modernization verification (partial: major read orchestration, planning commands, and search-string generation extracted; deeper static analysis and end-to-end verification remain)
