@@ -12,7 +12,7 @@ Remove verified duplicate orchestration, strengthen static checks, update archit
 
 ## Subtasks
 
-- [ ] 10.1 Remove obsolete code only after replacement coverage passes. Project, member, quality, extraction, research, criteria, overall metadata, database, and search-string orchestration now uses application services; broader legacy write-side cleanup remains.
+- [ ] 10.1 Remove obsolete code only after replacement coverage passes. Project, member, quality, extraction, research, criteria, overall metadata, database, search-string orchestration, user dashboard/profile paths, search, home statistics, and project-creation source reads now use application services; broader legacy write-side cleanup remains.
 - [x] 10.2 Add or improve static analysis and dependency checks where justified. Composer manifest and locked-advisory checks are part of validation; deeper static analysis remains scoped follow-up work because the legacy framework layer has no analysis baseline.
 - [x] 10.3 Update architecture and operations documentation.
 - [x] 10.4 Run full repository validation.
@@ -31,7 +31,7 @@ Do not rewrite history or perform destructive cleanup. Keep legacy adapters only
 
 ## Task tests
 
-- [x] TI-08 — Full regression and compatibility suite. `npm run validate` passed with 81 tests and 146 assertions.
+- [x] TI-08 — Full regression and compatibility suite. `npm run validate` passed with 89 tests and 158 assertions.
 - [ ] E2E-07 — Critical user journeys.
 
 ## Relevant files

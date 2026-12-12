@@ -8,7 +8,7 @@ The current modernization branch passed `npm run validate` on 2026-12-12.
 - `composer validate --strict` passed.
 - `composer audit --locked` reported no security advisories.
 - PHP syntax validation passed for the application.
-- PHPUnit passed 81 tests and 146 assertions.
+- PHPUnit passed 89 tests and 158 assertions.
 - `npm run test:integration` passed. It created project 82 through the real model and service boundary, verified the project and owner membership inside the transaction, and rolled the transaction back.
 
 The production image build also completed successfully with:
@@ -46,5 +46,5 @@ The browser reported zero console errors during tab navigation.
 - The smoke verification does not replace full mutation journeys for project creation, study selection, quality assessment, and data extraction.
 - Integration fixtures for transaction rollback, project scoping, and eligibility rules are not yet part of the PHPUnit suite.
 - PHPStan or Psalm is not configured. A baseline must be established before deeper static analysis can be enforced.
-- The application still contains legacy direct model calls in authentication, user administration, and other infrastructure-facing controllers.
+- The application still contains legacy direct model calls in authentication, activity logging, and the user email-uniqueness path. The latter calls a model method that is not currently implemented and requires a separate behavior decision.
 - Search-string formatting preserves legacy output, including the current Engineering Village parenthesis shape. A product decision is required before changing it.

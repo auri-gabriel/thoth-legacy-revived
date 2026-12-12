@@ -30,6 +30,8 @@ Bibliography import and deletion now use `ImportCommandService` and its gateway 
 
 Search-term and synonym commands now use `SearchStringCommandService`. Database-specific search-string formatting now uses the framework-independent `SearchStringGenerator`, while `SearchStringGenerationService` coordinates term reads, persistence, and activity logging.
 
+User dashboard, profile, project search, home statistics, and project-creation source reads now use focused query services and CodeIgniter reader adapters. Profile updates use `UserProfileCommandService` and a persistence gateway. These boundaries preserve the existing controller payloads while keeping model calls out of the application-facing orchestration.
+
 Study-selection status evaluation now uses `SelectionStatusResolver`, which is framework-independent and preserves the current `All`, `At Least`, and `Any` rules. Exclusion matches take precedence over inclusion matches, and Duplicate/Removed statuses remain unchanged. Persistence and conflict resolution remain in the existing model adapter.
 
 Criteria evaluation now uses `SelectionEvaluationService` and `SelectionEvaluationGateway`. The service coordinates select/deselect persistence, status resolution, and conditional status persistence. HTTP and activity-log handling remain in the controller.
