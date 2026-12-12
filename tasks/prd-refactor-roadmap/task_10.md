@@ -31,7 +31,7 @@ Do not rewrite history or perform destructive cleanup. Keep legacy adapters only
 
 ## Task tests
 
-- [x] TI-08 — Full regression and compatibility suite. `npm run validate` passed with 69 tests and 119 assertions.
+- [x] TI-08 — Full regression and compatibility suite. `npm run validate` passed with 81 tests and 146 assertions.
 - [ ] E2E-07 — Critical user journeys.
 
 ## Relevant files
