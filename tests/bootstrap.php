@@ -39,5 +39,8 @@ require_once APPPATH . 'services/QualityEvaluationGateway.php';
 require_once APPPATH . 'services/CodeIgniterQualityEvaluationGateway.php';
 require_once APPPATH . 'services/QualityEvaluationService.php';
 require_once APPPATH . 'services/ExtractionStatusResolver.php';
+require_once APPPATH . 'services/ProjectReportingReader.php';
+require_once APPPATH . 'services/CodeIgniterProjectReportingReader.php';
+require_once APPPATH . 'services/ProjectReportingQueryService.php';
 require_once APPPATH . 'services/HealthResponse.php';
 require_once APPPATH . 'services/exports/LatexExportDataService.php';

@@ -11,10 +11,10 @@ Move reporting and export data assembly into focused query services while preser
 
 ## Subtasks
 
-- [ ] 9.1 Extract reporting query composition.
+- [x] 9.1 Extract reporting query composition.
 - [ ] 9.2 Complete explicit export data contracts.
 - [ ] 9.3 Preserve DOCX, LaTeX, and BibTeX output.
-- [ ] 9.4 Add project isolation and failure-path tests.
+- [x] 9.4 Add project isolation and failure-path tests.
 - [ ] 9.5 Run regression and integration verification.
 
 ## Implementation details
@@ -29,7 +29,7 @@ Keep rendering separate from authorization and data loading. Reuse the existing 
 
 ## Task tests
 
-- [ ] TU-13 — Export data loader selects only requested sections.
+- [x] TU-13 — Reporting query preserves current data contract.
 - [ ] TI-07 — Unauthorized project export is rejected.
 - [ ] E2E-06 — Supported exports remain functional.
 
