@@ -22,5 +22,7 @@ require_once APPPATH . 'services/ActivityLogWriter.php';
 require_once APPPATH . 'services/ProjectCreationService.php';
 require_once APPPATH . 'services/CodeIgniterProjectCreationGateway.php';
 require_once APPPATH . 'services/CodeIgniterActivityLogWriter.php';
+require_once APPPATH . 'services/TransactionRunner.php';
+require_once APPPATH . 'services/CodeIgniterTransactionRunner.php';
 require_once APPPATH . 'services/HealthResponse.php';
 require_once APPPATH . 'services/exports/LatexExportDataService.php';

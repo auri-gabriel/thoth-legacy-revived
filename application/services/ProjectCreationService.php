@@ -7,17 +7,24 @@ require_once __DIR__ . '/CreateProjectInput.php';
 require_once __DIR__ . '/ProjectCreationGateway.php';
 require_once __DIR__ . '/ProjectProtocolService.php';
 require_once __DIR__ . '/ProjectProtocolCopier.php';
+require_once __DIR__ . '/TransactionRunner.php';
 
 final class ProjectCreationService
 {
 	public function __construct(
 		private ProjectCreationGateway $projectGateway,
 		private ProjectProtocolCopier $protocolService,
-		private ActivityLogWriter $activityLog
+		private ActivityLogWriter $activityLog,
+		private TransactionRunner $transaction
 	) {
 	}
 
 	public function create(CreateProjectInput $input, string $email): int
+	{
+		return $this->transaction->run(fn (): int => $this->createWithinTransaction($input, $email));
+	}
+
+	private function createWithinTransaction(CreateProjectInput $input, string $email): int
 	{
 		$projectId = $this->projectGateway->createProject(
 			$input->title,

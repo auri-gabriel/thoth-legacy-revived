@@ -32,6 +32,7 @@ Follow the TechSpec application, domain, and adapter boundaries. Existing models
 ## Task tests
 
 - [x] TU-08 — Valid project creation input produces the expected application command.
+- [x] TU-09 — Project creation executes through the transaction boundary.
 - [ ] TI-03 — Project creation persists the project and initial membership.
 - [ ] E2E-01 — Existing project creation journey remains functional.
 

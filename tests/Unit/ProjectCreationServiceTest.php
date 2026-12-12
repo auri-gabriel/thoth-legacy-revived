@@ -4,6 +4,16 @@ declare(strict_types=1);
 
 final class ProjectCreationServiceTest extends PHPUnit\Framework\TestCase
 {
+	private function immediateTransaction(): TransactionRunner
+	{
+		return new class implements TransactionRunner {
+			public function run(callable $operation): mixed
+			{
+				return $operation();
+			}
+		};
+	}
+
 	public function testCreatePersistsProjectCopiesProtocolAndRecordsActivity(): void
 	{
 		$calls = array();
@@ -40,7 +50,7 @@ final class ProjectCreationServiceTest extends PHPUnit\Framework\TestCase
 			}
 		};
 
-		$projectId = (new ProjectCreationService($gateway, $protocol, $activity))->create(
+		$projectId = (new ProjectCreationService($gateway, $protocol, $activity, $this->immediateTransaction()))->create(
 			new CreateProjectInput('Title', 'Description', 'Objectives', 7),
 			'owner@example.test'
 		);
@@ -81,11 +91,53 @@ final class ProjectCreationServiceTest extends PHPUnit\Framework\TestCase
 			}
 		};
 
-		(new ProjectCreationService($gateway, $protocol, $activity))->create(
+		(new ProjectCreationService($gateway, $protocol, $activity, $this->immediateTransaction()))->create(
 			new CreateProjectInput('Title', 'Description', 'Objectives'),
 			'owner@example.test'
 		);
 
 		self::assertFalse($protocolCalled);
+	}
+
+	public function testCreationRunsInsideTransactionBoundary(): void
+	{
+		$transactionCalls = array();
+		$transaction = new class($transactionCalls) implements TransactionRunner {
+			public function __construct(private array &$calls)
+			{
+			}
+
+			public function run(callable $operation): mixed
+			{
+				$this->calls[] = 'begin';
+				$result = $operation();
+				$this->calls[] = 'commit';
+
+				return $result;
+			}
+		};
+		$gateway = new class implements ProjectCreationGateway {
+			public function createProject(string $title, string $description, string $objectives, string $email): int
+			{
+				return 42;
+			}
+		};
+		$protocol = new class implements ProjectProtocolCopier {
+			public function copy(int $sourceId, int $targetId): void
+			{
+			}
+		};
+		$activity = new class implements ActivityLogWriter {
+			public function record(string $activity, int $module, ?int $projectId): void
+			{
+			}
+		};
+
+		(new ProjectCreationService($gateway, $protocol, $activity, $transaction))->create(
+			new CreateProjectInput('Title', 'Description', 'Objectives'),
+			'owner@example.test'
+		);
+
+		self::assertSame(array('begin', 'commit'), $transactionCalls);
 	}
 }

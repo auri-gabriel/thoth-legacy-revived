@@ -6,6 +6,7 @@ require_once APPPATH . 'services/CodeIgniterActivityLogWriter.php';
 require_once APPPATH . 'services/CodeIgniterProjectCreationGateway.php';
 require_once APPPATH . 'services/CodeIgniterProjectProtocolGateway.php';
 require_once APPPATH . 'services/ProjectCreationService.php';
+require_once APPPATH . 'services/CodeIgniterTransactionRunner.php';
 
 /**
  * @property CI_Loader $load
@@ -329,7 +330,8 @@ class Project_Controller extends Pattern_Controller
 			$service = new ProjectCreationService(
 				new CodeIgniterProjectCreationGateway($this->Project_Model),
 				new ProjectProtocolService(new CodeIgniterProjectProtocolGateway($this)),
-				new CodeIgniterActivityLogWriter($this->User_Model)
+				new CodeIgniterActivityLogWriter($this->User_Model),
+				new CodeIgniterTransactionRunner($this->db)
 			);
 			$id_project = $service->create($input, $this->session->email);
 

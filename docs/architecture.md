@@ -12,7 +12,7 @@ The protocol-copy path has characterization coverage in `ProjectProtocolServiceT
 
 `ProjectProtocolService` now depends on `ProjectProtocolGateway`. `CodeIgniterProjectProtocolGateway` owns model loading and persistence adaptation. This keeps protocol orchestration independent from CodeIgniter while the project-creation use case remains on the legacy controller path until its transaction boundary is defined.
 
-Project creation now uses `ProjectCreationService`, `CreateProjectInput`, and explicit project, protocol, and activity-log ports. The current persistence path still performs project creation, optional protocol copying, and activity logging as separate writes. A transaction boundary remains a documented follow-up because the existing model contract does not expose one.
+Project creation now uses `ProjectCreationService`, `CreateProjectInput`, explicit project, protocol, activity-log, and transaction ports. The CodeIgniter transaction adapter wraps project creation, optional protocol copying, and activity logging in one database transaction and converts failed transaction status to a safe infrastructure error.
 
 The LaTeX export flow uses this boundary:
 
