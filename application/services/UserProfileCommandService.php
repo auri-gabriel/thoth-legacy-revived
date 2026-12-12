@@ -10,6 +10,11 @@ final class UserProfileCommandService
 	{
 	}
 
+	public function isEmailUnique(string $email): bool
+	{
+		return $this->gateway->isEmailUnique($email);
+	}
+
 	public function update(string $email, array $data): bool
 	{
 		return $this->gateway->update($email, $data);

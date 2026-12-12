@@ -73,8 +73,11 @@ class User_Controller extends Pattern_Controller
 
 		if ($this->form_validation->run() === TRUE) {
 			$new_email = $this->input->post('email');
+			$profileCommands = new UserProfileCommandService(
+				new CodeIgniterUserProfileCommandGateway($this->User_Model)
+			);
 			// Check if email is unique if changed
-			if ($email !== $new_email && !$this->User_Model->is_email_unique($new_email)) {
+			if ($email !== $new_email && !$profileCommands->isEmailUnique($new_email)) {
 				$this->session->set_flashdata('basic_info_error', 'Email is already in use.');
 				redirect('user/profile');
 			}
@@ -82,9 +85,7 @@ class User_Controller extends Pattern_Controller
 				'name' => $this->input->post('name'),
 				'email' => $new_email
 			];
-			$success = (new UserProfileCommandService(
-				new CodeIgniterUserProfileCommandGateway($this->User_Model)
-			))->update($email, $update_data);
+			$success = $profileCommands->update($email, $update_data);
 			if ($success) {
 				$this->session->set_flashdata('basic_info_success', 'Basic info updated successfully.');
 				$this->session->set_userdata('name', $update_data['name']);

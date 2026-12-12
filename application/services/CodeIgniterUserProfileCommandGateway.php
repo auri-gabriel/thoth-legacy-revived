@@ -10,6 +10,11 @@ final class CodeIgniterUserProfileCommandGateway implements UserProfileCommandGa
 	{
 	}
 
+	public function isEmailUnique(string $email): bool
+	{
+		return $this->userModel->is_email_unique($email);
+	}
+
 	public function update(string $email, array $data): bool
 	{
 		return $this->userModel->update_user($email, $data);
