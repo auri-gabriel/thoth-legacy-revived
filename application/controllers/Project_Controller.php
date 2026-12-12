@@ -25,6 +25,8 @@ require_once APPPATH . 'services/CodeIgniterProjectExportReader.php';
 require_once APPPATH . 'services/ProjectExportQueryService.php';
 require_once APPPATH . 'services/CodeIgniterProjectAdministrationReader.php';
 require_once APPPATH . 'services/ProjectAdministrationQueryService.php';
+require_once APPPATH . 'services/CodeIgniterProjectAdministrationCommandGateway.php';
+require_once APPPATH . 'services/ProjectAdministrationCommandService.php';
 
 /**
  * @property CI_Loader $load
@@ -356,9 +358,14 @@ class Project_Controller extends Pattern_Controller
 
 			$this->validate_level($id_project, [1]);
 			$this->load->model('Project_Model');
-			$this->Project_Model->edit_project($title, $description, $objectives, $id_project);
+			$this->load->model('User_Model');
 
-			$this->insert_log('Edited project', 1, $id_project);
+			$this->administration_command_service()->editProject(
+				(string) $title,
+				(string) $description,
+				(string) $objectives,
+				(int) $id_project
+			);
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
 			redirect(base_url());
@@ -376,12 +383,20 @@ class Project_Controller extends Pattern_Controller
 
 			$this->validate_level($id_project, [1]);
 			$this->load->model('Project_Model');
-			$this->Project_Model->delete_project($id_project);
+			$this->load->model('User_Model');
 
-			$this->insert_log('Deleted project ' . $id_project, 1, null);
+			$this->administration_command_service()->deleteProject((int) $id_project);
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
 			redirect(base_url());
 		}
+	}
+
+	private function administration_command_service(): ProjectAdministrationCommandService
+	{
+		return new ProjectAdministrationCommandService(
+			new CodeIgniterProjectAdministrationCommandGateway($this->Project_Model),
+			new CodeIgniterActivityLogWriter($this->User_Model)
+		);
 	}
 }

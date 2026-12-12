@@ -1,0 +1,27 @@
+<?php
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/ActivityLogWriter.php';
+require_once __DIR__ . '/ProjectAdministrationCommandGateway.php';
+
+final class ProjectAdministrationCommandService
+{
+	public function __construct(
+		private ProjectAdministrationCommandGateway $gateway,
+		private ActivityLogWriter $activityLog
+	) {
+	}
+
+	public function editProject(string $title, string $description, string $objectives, int $projectId): void
+	{
+		$this->gateway->editProject($title, $description, $objectives, $projectId);
+		$this->activityLog->record('Edited project', 1, $projectId);
+	}
+
+	public function deleteProject(int $projectId): void
+	{
+		$this->gateway->deleteProject($projectId);
+		$this->activityLog->record('Deleted project ' . $projectId, 1, null);
+	}
+}
