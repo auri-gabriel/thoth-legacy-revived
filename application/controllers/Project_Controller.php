@@ -55,7 +55,6 @@ class Project_Controller extends Pattern_Controller
 	{
 		try {
 			$this->validate_level($id, [1, 2, 3, 4]);
-			$this->load->model('Project_Model');
 
 			$data = (new ProjectOverviewQueryService(
 				new CodeIgniterProjectOverviewReader($this->Project_Model)
@@ -79,7 +78,6 @@ class Project_Controller extends Pattern_Controller
 	{
 		try {
 			$this->validate_level($id, [1, 2, 3, 4]);
-			$this->load->model('Project_Model');
 
 			$data = (new ProjectPlanningQueryService(
 				new CodeIgniterProjectPlanningReader($this->Project_Model)
@@ -105,7 +103,6 @@ class Project_Controller extends Pattern_Controller
 	{
 		try {
 			$this->validate_level($id, [1, 2, 3, 4]);
-			$this->load->model('Project_Model');
 
 			$data = (new ProjectConductingQueryService(
 				new CodeIgniterProjectConductingReader($this->Project_Model)
@@ -128,7 +125,6 @@ class Project_Controller extends Pattern_Controller
 	{
 		try {
 			$this->validate_level($id, [1, 2, 3, 4]);
-			$this->load->model('Project_Model');
 
 
 			$data = (new ProjectReportingQueryService(
@@ -153,7 +149,6 @@ class Project_Controller extends Pattern_Controller
 	{
 		try {
 			$this->validate_level($id, [1, 2, 3, 4]);
-			$this->load->model('Project_Model');
 			$this->load->model('Selection_Model');
 			$this->load->model('Quality_Model');
 
@@ -185,7 +180,6 @@ class Project_Controller extends Pattern_Controller
 	{
 		try {
 			$this->validate_level($id, [1, 2, 3, 4]);
-			$this->load->model('Project_Model');
 			$this->load->model('Selection_Model');
 			$this->load->model('Quality_Model');
 
@@ -217,7 +211,6 @@ class Project_Controller extends Pattern_Controller
 	{
 		try {
 			$this->validate_level($id, [1, 2, 3, 4]);
-			$this->load->model('Project_Model');
 
 			$data['project'] = (new ProjectExportQueryService(
 				new CodeIgniterProjectExportReader($this->Project_Model)
@@ -265,7 +258,6 @@ class Project_Controller extends Pattern_Controller
 	{
 		try {
 			$this->validate_level($id, [1]);
-			$this->load->model('Project_Model');
 
 			$data['project'] = (new ProjectAdministrationQueryService(
 				new CodeIgniterProjectAdministrationReader($this->Project_Model)
@@ -289,7 +281,6 @@ class Project_Controller extends Pattern_Controller
 	{
 		try {
 			$this->validate_level($id, [1]);
-			$this->load->model('Project_Model');
 
 			$data = (new ProjectAdministrationQueryService(
 				new CodeIgniterProjectAdministrationReader($this->Project_Model)
@@ -361,7 +352,6 @@ class Project_Controller extends Pattern_Controller
 			$objectives  = $this->input->post('objectives');
 
 			$this->validate_level($id_project, [1]);
-			$this->load->model('Project_Model');
 			$this->load->model('User_Model');
 
 			$this->administration_command_service()->editProject(
@@ -386,7 +376,6 @@ class Project_Controller extends Pattern_Controller
 			$id_project = $this->input->post('id_project');
 
 			$this->validate_level($id_project, [1]);
-			$this->load->model('Project_Model');
 			$this->load->model('User_Model');
 
 			$this->administration_command_service()->deleteProject((int) $id_project);

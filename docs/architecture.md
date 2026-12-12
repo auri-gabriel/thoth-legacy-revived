@@ -6,6 +6,8 @@ CodeIgniter controllers handle HTTP input, authorization, redirects, and respons
 
 Project access now has an explicit application boundary. `ProjectAccessService` evaluates membership through the `ProjectMembershipReader` contract, while `CodeIgniterProjectMembershipReader` adapts the existing `Project_Model` method. `Pattern_Controller` remains responsible for session state and redirect behavior.
 
+`Pattern_Controller::validate_level()` loads the project persistence adapter before evaluating access. Project-scoped controllers reuse that loaded adapter when composing readers and command gateways; they MUST NOT load `Project_Model` again in the same request.
+
 Application operations use `ApplicationError` for safe, categorized failures and explicit input objects such as `CreateProjectInput` for validation at the application boundary. Controllers remain responsible for mapping these failures to the existing HTTP messages and redirects.
 
 The protocol-copy path has characterization coverage in `ProjectProtocolServiceTest`. The coverage uses explicit fakes for the current CodeIgniter service locator and records the existing planning-section mapping before dependency extraction.

@@ -34,7 +34,6 @@ class Project_Export_Controller extends Pattern_Controller
 			$id_project = $this->input->post('id_project');
 
 			$this->validate_level($id_project, [1, 2, 3, 4]);
-			$this->load->model('Project_Model');
 
 			$query = new ProjectExportQueryService(
 				new CodeIgniterProjectExportReader($this->Project_Model)
@@ -69,7 +68,6 @@ class Project_Export_Controller extends Pattern_Controller
 			$steps      = $this->input->post('steps');
 
 			$this->validate_level($id_project, [1, 3, 4]);
-			$this->load->model('Project_Model');
 
 			$query = new ProjectExportQueryService(
 				new CodeIgniterProjectExportReader($this->Project_Model)
@@ -98,7 +96,6 @@ class Project_Export_Controller extends Pattern_Controller
 			$step       = $this->input->post('step');
 
 			$this->validate_level($id_project, [1, 2, 3, 4]);
-			$this->load->model('Project_Model');
 
 			$query = new ProjectExportQueryService(
 				new CodeIgniterProjectExportReader($this->Project_Model)

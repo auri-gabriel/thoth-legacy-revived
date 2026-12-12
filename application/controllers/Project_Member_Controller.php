@@ -32,7 +32,6 @@ class Project_Member_Controller extends Pattern_Controller
             $level      = $this->input->post('level');
 
             $this->validate_level($id_project, [1]);
-            $this->load->model('Project_Model');
 
 			$this->load->model('User_Model');
 			$name = $this->member_command_service()->addMember((string) $email, (string) $level, (int) $id_project);
@@ -56,7 +55,6 @@ class Project_Member_Controller extends Pattern_Controller
             $email      = $this->input->post('email');
 
             $this->validate_level($id_project, [1]);
-            $this->load->model('Project_Model');
 
 			$this->load->model('User_Model');
 			$this->member_command_service()->deleteMember((string) $email, (int) $id_project);
@@ -78,7 +76,6 @@ class Project_Member_Controller extends Pattern_Controller
             $level      = $this->input->post('level');
 
             $this->validate_level($id_project, [1]);
-            $this->load->model('Project_Model');
 
 			$this->load->model('User_Model');
 			$this->member_command_service()->editLevel((string) $email, (string) $level, (int) $id_project);
