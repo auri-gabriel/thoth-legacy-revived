@@ -20,7 +20,7 @@ The conducting page now uses `ProjectConductingQueryService` and `ProjectConduct
 
 Reviewer selection and quality pages now use `ProjectReviewQueryService` and `ProjectReviewReader`. Their conflict reads remain explicit dependencies, and the existing view data keys are preserved.
 
-Project edit and member-management page reads now use `ProjectAdministrationQueryService` and `ProjectAdministrationReader`, preserving the existing project, user, and level data keys.
+Project edit and member-management page reads now use `ProjectAdministrationQueryService` and `ProjectAdministrationReader`, preserving the existing project, user, and level data keys. Project and member-management writes now use command services and CodeIgniter gateway adapters; authorization remains at the controller boundary during migration.
 
 Study-selection status evaluation now uses `SelectionStatusResolver`, which is framework-independent and preserves the current `All`, `At Least`, and `Any` rules. Exclusion matches take precedence over inclusion matches, and Duplicate/Removed statuses remain unchanged. Persistence and conflict resolution remain in the existing model adapter.
 
