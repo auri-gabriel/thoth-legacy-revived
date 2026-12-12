@@ -10,7 +10,7 @@ final class AuthenticationService
 	{
 	}
 
-	public function login(string $email, string $password): ?object
+	public function login(string $email, string $password): ?UserIdentity
 	{
 		return $this->gateway->login($email, $password);
 	}
@@ -20,12 +20,12 @@ final class AuthenticationService
 		return $this->gateway->isEmailUnique($email);
 	}
 
-	public function createUser(string $email, string $password, string $name): object
+	public function createUser(string $email, string $password, string $name): UserIdentity
 	{
 		return $this->gateway->createUser($email, $password, $name);
 	}
 
-	public function findByEmail(string $email): ?object
+	public function findByEmail(string $email): ?UserIdentity
 	{
 		return $this->gateway->findByEmail($email);
 	}

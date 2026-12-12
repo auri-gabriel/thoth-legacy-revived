@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/AuthenticationGateway.php';
+require_once __DIR__ . '/CodeIgniterUserIdentity.php';
 
 final class CodeIgniterAuthenticationGateway implements AuthenticationGateway
 {
@@ -10,9 +11,9 @@ final class CodeIgniterAuthenticationGateway implements AuthenticationGateway
 	{
 	}
 
-	public function login(string $email, string $password): ?object
+	public function login(string $email, string $password): ?UserIdentity
 	{
-		return $this->loginModel->check_login($email, $password);
+		return $this->mapUser($this->loginModel->check_login($email, $password));
 	}
 
 	public function isEmailUnique(string $email): bool
@@ -20,14 +21,14 @@ final class CodeIgniterAuthenticationGateway implements AuthenticationGateway
 		return $this->loginModel->check_email_unique($email);
 	}
 
-	public function createUser(string $email, string $password, string $name): object
+	public function createUser(string $email, string $password, string $name): UserIdentity
 	{
-		return $this->loginModel->new_user($email, $password, $name);
+		return $this->mapUser($this->loginModel->new_user($email, $password, $name));
 	}
 
-	public function findByEmail(string $email): ?object
+	public function findByEmail(string $email): ?UserIdentity
 	{
-		return $this->loginModel->find_by_email($email);
+		return $this->mapUser($this->loginModel->find_by_email($email));
 	}
 
 	public function storeResetToken(int $userId, string $token): void
@@ -55,5 +56,10 @@ final class CodeIgniterAuthenticationGateway implements AuthenticationGateway
 	public function invalidateResetToken(string $token): void
 	{
 		$this->loginModel->invalidate_token($token);
+	}
+
+	private function mapUser(?object $user): ?UserIdentity
+	{
+		return $user === null ? null : new CodeIgniterUserIdentity($user);
 	}
 }

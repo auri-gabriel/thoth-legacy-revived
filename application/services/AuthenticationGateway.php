@@ -2,15 +2,17 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/UserIdentity.php';
+
 interface AuthenticationGateway
 {
-	public function login(string $email, string $password): ?object;
+	public function login(string $email, string $password): ?UserIdentity;
 
 	public function isEmailUnique(string $email): bool;
 
-	public function createUser(string $email, string $password, string $name): object;
+	public function createUser(string $email, string $password, string $name): UserIdentity;
 
-	public function findByEmail(string $email): ?object;
+	public function findByEmail(string $email): ?UserIdentity;
 
 	public function storeResetToken(int $userId, string $token): void;
 

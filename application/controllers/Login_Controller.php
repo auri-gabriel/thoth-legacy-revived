@@ -42,8 +42,8 @@ class Login_Controller extends Pattern_Controller
 			}
 
 			$session = array(
-				'name' => $user->get_name(),
-				'email' => $user->get_email(),
+				'name' => $user->getName(),
+				'email' => $user->getEmail(),
 				'logged_in' => true,
 				'level' => null
 			);
@@ -81,8 +81,8 @@ class Login_Controller extends Pattern_Controller
 			$user = $authentication->createUser($email, $password, $name);
 
 			$session = array(
-				'name' => $user->get_name(),
-				'email' => $user->get_email(),
+				'name' => $user->getName(),
+				'email' => $user->getEmail(),
 				'logged_in' => true,
 				'level' => null
 			);

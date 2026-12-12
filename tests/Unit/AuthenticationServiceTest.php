@@ -4,15 +4,34 @@ declare(strict_types=1);
 
 final class AuthenticationServiceTest extends PHPUnit\Framework\TestCase
 {
+	public function testUserIdentityAdapterMapsLegacyUserGetters(): void
+	{
+		$legacyUser = new class {
+			public function get_id(): string { return '12'; }
+			public function get_name(): string { return 'Legacy User'; }
+			public function get_email(): string { return 'legacy@example.test'; }
+		};
+
+		$identity = new CodeIgniterUserIdentity($legacyUser);
+
+		self::assertSame(12, $identity->getId());
+		self::assertSame('Legacy User', $identity->getName());
+		self::assertSame('legacy@example.test', $identity->getEmail());
+	}
+
 	public function testAuthenticationServiceDelegatesLoginAndRegistration(): void
 	{
-		$user = new stdClass();
+		$user = new class implements UserIdentity {
+			public function getId(): ?int { return 7; }
+			public function getName(): string { return 'User'; }
+			public function getEmail(): string { return 'user@example.test'; }
+		};
 		$gateway = new class($user) implements AuthenticationGateway {
-			public function __construct(private object $user)
+			public function __construct(private UserIdentity $user)
 			{
 			}
 
-			public function login(string $email, string $password): ?object
+			public function login(string $email, string $password): ?UserIdentity
 			{
 				return $this->user;
 			}
@@ -22,12 +41,12 @@ final class AuthenticationServiceTest extends PHPUnit\Framework\TestCase
 				return true;
 			}
 
-			public function createUser(string $email, string $password, string $name): object
+			public function createUser(string $email, string $password, string $name): UserIdentity
 			{
 				return $this->user;
 			}
 
-			public function findByEmail(string $email): ?object
+			public function findByEmail(string $email): ?UserIdentity
 			{
 				return $this->user;
 			}
@@ -64,10 +83,14 @@ final class AuthenticationServiceTest extends PHPUnit\Framework\TestCase
 	public function testAuthenticationServiceDelegatesResetTokenOperations(): void
 	{
 		$gateway = new class implements AuthenticationGateway {
-			public function login(string $email, string $password): ?object { return null; }
+			public function login(string $email, string $password): ?UserIdentity { return null; }
 			public function isEmailUnique(string $email): bool { return true; }
-			public function createUser(string $email, string $password, string $name): object { return new stdClass(); }
-			public function findByEmail(string $email): ?object { return null; }
+			public function createUser(string $email, string $password, string $name): UserIdentity { return new class implements UserIdentity {
+				public function getId(): ?int { return null; }
+				public function getName(): string { return 'User'; }
+				public function getEmail(): string { return 'user@example.test'; }
+			}; }
+			public function findByEmail(string $email): ?UserIdentity { return null; }
 			public function storeResetToken(int $userId, string $token): void { }
 			public function isValidResetToken(string $token): bool { return true; }
 			public function getUserIdByResetToken(string $token): ?int { return 7; }
