@@ -3,6 +3,8 @@ defined('BASEPATH') or exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
 require_once APPPATH . 'services/PasswordVerifier.php';
+require_once APPPATH . 'services/CodeIgniterUserDashboardReader.php';
+require_once APPPATH . 'services/UserDashboardQueryService.php';
 
 /**
  * @property User_Model $User_Model
@@ -21,9 +23,9 @@ class User_Controller extends Pattern_Controller
 			$this->logged_in();
 
 			$this->load->model("User_Model");
-			$data['projects'] = $this->User_Model->get_projects($this->session->email);
-
-			$data['recent_activity'] = $this->User_Model->get_recent_activities($this->session->email);
+			$data = (new UserDashboardQueryService(
+				new CodeIgniterUserDashboardReader($this->User_Model)
+			))->get($this->session->email);
 			$this->render(
 				'pages/dashboard',
 				['data' => $data]
