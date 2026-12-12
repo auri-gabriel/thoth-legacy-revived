@@ -22,6 +22,8 @@ Criteria evaluation now uses `SelectionEvaluationService` and `SelectionEvaluati
 
 Quality score calculation now uses `QualityScoreCalculator` for weighted scores, per-question minimums, project minimums, and incomplete-answer status. `Quality_Model` remains responsible for loading answers and persisting the calculated result.
 
+Quality evaluation commands now use `QualityEvaluationService` and `QualityEvaluationGateway`. The service coordinates member and conflict score selection, calculation, and member status checks while preserving the existing controller response and activity-log behavior.
+
 The LaTeX export flow uses this boundary:
 
 1. `Project_Export_Controller` validates the request and project access.

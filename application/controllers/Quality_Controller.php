@@ -2,6 +2,8 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
+require_once APPPATH . 'services/CodeIgniterQualityEvaluationGateway.php';
+require_once APPPATH . 'services/QualityEvaluationService.php';
 
 class Quality_Controller extends Pattern_Controller
 {
@@ -394,9 +396,9 @@ class Quality_Controller extends Pattern_Controller
 
 			$this->load->model("Quality_Model");
 
-			$this->Quality_Model->selected_qa_score($id_paper, $id_qa, $score, $id_project);
-			$data = $this->Quality_Model->calculate_score_qa_mem($id_paper, $id_project);
-			$this->Quality_Model->check_status_qa($id_paper, $id_project);
+			$data = (new QualityEvaluationService(
+				new CodeIgniterQualityEvaluationGateway($this->Quality_Model)
+			))->evaluateMember($id_paper, $id_qa, $score, $id_project);
 
 			$activity = "Selected score " . $score . " to quality question " . $id_qa . " to paper " . $id_paper;
 			$this->insert_log($activity, 3, $id_project);
@@ -426,8 +428,9 @@ class Quality_Controller extends Pattern_Controller
 
 			$this->load->model("Quality_Model");
 
-			$this->Quality_Model->selected_qa_score_conf($id_paper, $id_qa, $score, $id_project);
-			$data = $this->Quality_Model->calculate_score_qa($id_paper, $id_project);
+			$data = (new QualityEvaluationService(
+				new CodeIgniterQualityEvaluationGateway($this->Quality_Model)
+			))->evaluateConflict($id_paper, $id_qa, $score, $id_project);
 
 			$activity = "Selected score " . $score . " to quality question " . $id_qa . " to paper " . $id_paper;
 			$this->insert_log($activity, 3, $id_project);

@@ -14,9 +14,9 @@ Move quality scoring, thresholds, member evaluations, status transitions, and co
 
 - [ ] 7.1 Add characterization coverage for current quality behavior.
 - [x] 7.2 Extract score and threshold calculations.
-- [ ] 7.3 Extract quality commands and queries.
-- [ ] 7.4 Update controllers and preserve current responses.
-- [ ] 7.5 Run regression and integration verification.
+- [x] 7.3 Extract quality commands and queries.
+- [x] 7.4 Update controllers and preserve current responses.
+- [x] 7.5 Run regression and integration verification.
 
 ## Implementation details
 
@@ -31,6 +31,7 @@ Preserve current status vocabulary and the meaning of configured score weights a
 ## Task tests
 
 - [x] TU-11 — Weighted score and threshold boundary cases.
+- [x] TU-12 — Member and conflict quality evaluation orchestration.
 - [ ] TI-05 — Quality conflict resolution remains authorized and project-scoped.
 - [ ] E2E-04 — Quality assessment journey remains functional.
 
