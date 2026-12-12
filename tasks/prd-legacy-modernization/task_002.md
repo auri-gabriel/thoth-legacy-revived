@@ -12,11 +12,11 @@ Commit appropriate dependency lock metadata, define supported PHP and Node runti
 
 ## Subtasks
 
-- [ ] 2.1 Inventory Composer and npm dependency sources and current lock state.
-- [ ] 2.2 Add or restore lockfiles using the existing package managers.
-- [ ] 2.3 Define supported PHP, Node, npm, Composer, and MySQL versions.
-- [ ] 2.4 Update Docker and setup documentation to match the supported versions.
-- [ ] 2.5 Run clean-install and build checks where the environment permits.
+- [x] 2.1 Inventory Composer and npm dependency sources and current lock state.
+- [x] 2.2 Add or restore lockfiles using the existing package managers.
+- [x] 2.3 Define supported PHP, Node, npm, Composer, and MySQL versions.
+- [x] 2.4 Update Docker and setup documentation to match the supported versions.
+- [x] 2.5 Run clean-install and build checks where the environment permits.
 
 ## Implementation details
 
@@ -29,9 +29,9 @@ Follow the TechSpec external interface and dependency constraints. Record compat
 
 ## Task tests
 
-- [ ] TU-01 — Clean dependency install uses committed lock metadata.
-- [ ] TI-01 — Application dependencies load after installation.
-- [ ] E2E-01 — N/A; no user journey change.
+- [x] TU-01 — Clean dependency install uses committed lock metadata. Composer and npm lockfiles were used by the production image build and `npm ci`.
+- [x] TI-01 — Application dependencies load after installation. The production image build completed Composer installation and optimized autoload generation.
+- [x] E2E-01 — N/A; no user journey change.
 
 ## Relevant files
 

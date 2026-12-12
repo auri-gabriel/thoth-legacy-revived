@@ -21,6 +21,10 @@
 	"author": "",
 	"license": "ISC",
 	"type": "commonjs",
+	"engines": {
+		"node": ">=22 <23",
+		"npm": ">=10 <11"
+	},
 	"bugs": {
 		"url": "https://github.com/auri-gabriel/Thoth/issues"
 	},

@@ -49,7 +49,7 @@ npm run watch-scss
 
 ### Docker and PHP upgrade
 
-The project was fully Dockerized using Docker Compose, making local setup reproducible without any manual PHP/Apache configuration. The PHP runtime was upgraded from the original **PHP 5.x** to **PHP 8.1** (`php:8.1-apache`), bringing modern language features, improved performance, and continued security support.
+The project was fully Dockerized using Docker Compose, making local setup reproducible without any manual PHP/Apache configuration. The PHP runtime was upgraded from the original **PHP 5.x** to **PHP 8.1** (`php:8.1-apache`).
 
 ## Screenshot
 
@@ -68,8 +68,10 @@ The project was fully Dockerized using Docker Compose, making local setup reprod
 | Styling | Bootstrap 5 · SCSS · Sass CLI |
 | Front-end libs | DataTables · Highcharts · Quill · Select2 · SweetAlert2 |
 | Package manager | npm (front-end) · Composer (PHP) |
-| Database | MySQL |
+| Database | MySQL 5.7 |
 | Runtime | Docker / Docker Compose (`php:8.1-apache`) |
+
+Supported tool versions are PHP 8.1, Composer 2.8, Node.js 22, npm 10, and MySQL 5.7. The version ranges are enforced by Composer, npm, and the Docker definitions.
 
 ## Getting started (Docker)
 
@@ -80,25 +82,19 @@ git clone https://github.com/auri-gabriel/thoth.git
 cd thoth
 ```
 
-### 2) Install PHP dependencies
+### 2) Install Node.js dependencies
 
 ```sh
-composer install
+npm ci
 ```
 
-### 3) Install Node.js dependencies
-
-```sh
-npm install
-```
-
-### 4) Build CSS
+### 3) Build CSS
 
 ```sh
 npm run build-css
 ```
 
-### 5) Configure application files
+### 4) Configure application files
 
 ```sh
 cp application/config/database_sample.php application/config/database.php
@@ -107,7 +103,7 @@ cp application/config/config_sample.php application/config/config.php
 
 Optionally edit these files to match your local database settings.
 
-### 6) Start containers
+### 5) Start containers
 
 ```sh
 docker compose up --build
@@ -131,7 +127,7 @@ npm test
 
 The host environment does not need PHP or Composer installed. Docker is required for PHP validation. The PHPUnit configuration is stored in `phpunit.xml.dist`, and project tests are stored in `tests/`.
 
-### 7) Initialize the database
+### 6) Initialize the database
 
 ```sh
 docker exec -i <mysql_container_name> mysql -uthoth -pthoth thoth < docs/database/thoth.sql
@@ -139,7 +135,7 @@ docker exec -i <mysql_container_name> mysql -uthoth -pthoth thoth < docs/databas
 
 Replace `<mysql_container_name>` with your actual container name (for example, `thoth-db-1`).
 
-### 8) Session directory permissions (if needed)
+### 7) Session directory permissions (if needed)
 
 If you get session path/permission errors:
 
@@ -148,17 +144,17 @@ mkdir -p application/cache/sessions
 chmod 777 application/cache/sessions
 ```
 
-### 9) Default credentials
+### 8) Default credentials
 
 Check the database seed data (or ask your admin) for available default users.
 
-### 10) Stop containers
+### 9) Stop containers
 
 ```sh
 docker compose down -v
 ```
 
-### 11) Xdebug (optional)
+### 10) Xdebug (optional)
 
 Xdebug is installed in the `web` container and is disabled by default.
 
