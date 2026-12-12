@@ -105,15 +105,6 @@ class Project_Model extends Pattern_Model
 	// Public — get_project_* methods
 	// =========================================================================
 
-	public function get_project_import($id_project)
-	{
-		$project = $this->fetch_base_project($id_project, ['planning']);
-		$project->set_errors($this->update_progress_up_to($id_project, 'planning'));
-		$project->set_databases($this->get_databases($id_project));
-
-		return $project;
-	}
-
 	public function get_project_reviewer_selection($id_project)
 	{
 		$project = $this->fetch_base_project($id_project, ['planning', 'import']);
