@@ -3,7 +3,7 @@
 | Check | Result | Evidence |
 | --- | --- | --- |
 | Health response unit tests | PASS | 3 health tests included in the 19-test, 32-assertion suite. |
-| Liveness HTTP check | PASS | /health.html returned HTTP 200 and the safe status body. |
+| Liveness HTTP check | PASS | /health returned HTTP 200 with application/json and the safe status body. |
 | Readiness healthy check | PASS | /health/readiness returned HTTP 200 with status ready after MySQL became available. |
 | Readiness failure check | PASS | With the temporary database stopped, /health/readiness returned HTTP 503 with status unavailable and no diagnostics. |
 | Browser flow | NOT RUN | Not applicable to endpoint-level changes. |

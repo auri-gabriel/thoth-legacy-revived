@@ -30,7 +30,7 @@ Follow the health/readiness contract in the TechSpec. Do not expose connection d
 ## Task tests
 
 - [x] TU-02 — Health response serialization is safe. HealthResponseTest covers safe liveness and readiness payloads.
-- [x] TI-02 — Liveness returns 200 JSON. The static health.html probe returned HTTP 200 and the documented body.
+- [x] TI-02 — Liveness returns 200 JSON. The framework-independent /health probe returns HTTP 200 with application/json and the documented body.
 - [x] TI-03 — Readiness returns 503 when the database is unavailable. The framework-independent probe returned HTTP 503 and a safe JSON body.
 - [x] E2E-01 — N/A; endpoint-level checks are sufficient.
 

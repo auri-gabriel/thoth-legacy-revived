@@ -2,7 +2,7 @@
 
 ## Findings
 
-- Liveness remains dependency-free through the existing static health.html response.
+- Liveness is dependency-free through the framework-independent /health probe. The existing health.html response remains available for compatibility.
 - Readiness bypasses CodeIgniter and its autoloaded database connection, which prevents framework database errors from leaking.
 - The readiness connection timeout is bounded to two seconds.
 - Healthy and unavailable responses expose only status and service fields.
