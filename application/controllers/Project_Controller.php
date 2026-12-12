@@ -23,6 +23,8 @@ require_once APPPATH . 'services/CodeIgniterProjectReviewReader.php';
 require_once APPPATH . 'services/ProjectReviewQueryService.php';
 require_once APPPATH . 'services/CodeIgniterProjectExportReader.php';
 require_once APPPATH . 'services/ProjectExportQueryService.php';
+require_once APPPATH . 'services/CodeIgniterProjectAdministrationReader.php';
+require_once APPPATH . 'services/ProjectAdministrationQueryService.php';
 
 /**
  * @property CI_Loader $load
@@ -259,7 +261,9 @@ class Project_Controller extends Pattern_Controller
 			$this->validate_level($id, [1]);
 			$this->load->model('Project_Model');
 
-			$data['project'] = $this->Project_Model->get_project_edit($id);
+			$data['project'] = (new ProjectAdministrationQueryService(
+				new CodeIgniterProjectAdministrationReader($this->Project_Model)
+			))->getEditProject((int) $id);
 
 			$this->render(
 				'pages/project/edit',
@@ -281,9 +285,9 @@ class Project_Controller extends Pattern_Controller
 			$this->validate_level($id, [1]);
 			$this->load->model('Project_Model');
 
-			$data['project'] = $this->Project_Model->get_project_members($id);
-			$data['users']   = $this->Project_Model->get_users($id);
-			$data['levels']  = $this->Project_Model->get_levels();
+			$data = (new ProjectAdministrationQueryService(
+				new CodeIgniterProjectAdministrationReader($this->Project_Model)
+			))->getMembersPage((int) $id);
 
 			$this->render(
 				'pages/project/add_member',

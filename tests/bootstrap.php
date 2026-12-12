@@ -78,5 +78,8 @@ require_once APPPATH . 'services/CodeIgniterSelectionPaperReader.php';
 require_once APPPATH . 'services/QualityPaperReader.php';
 require_once APPPATH . 'services/QualityPaperQueryService.php';
 require_once APPPATH . 'services/CodeIgniterQualityPaperReader.php';
+require_once APPPATH . 'services/ProjectAdministrationReader.php';
+require_once APPPATH . 'services/ProjectAdministrationQueryService.php';
+require_once APPPATH . 'services/CodeIgniterProjectAdministrationReader.php';
 require_once APPPATH . 'services/HealthResponse.php';
 require_once APPPATH . 'services/exports/LatexExportDataService.php';

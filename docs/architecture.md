@@ -20,6 +20,8 @@ The conducting page now uses `ProjectConductingQueryService` and `ProjectConduct
 
 Reviewer selection and quality pages now use `ProjectReviewQueryService` and `ProjectReviewReader`. Their conflict reads remain explicit dependencies, and the existing view data keys are preserved.
 
+Project edit and member-management page reads now use `ProjectAdministrationQueryService` and `ProjectAdministrationReader`, preserving the existing project, user, and level data keys.
+
 Study-selection status evaluation now uses `SelectionStatusResolver`, which is framework-independent and preserves the current `All`, `At Least`, and `Any` rules. Exclusion matches take precedence over inclusion matches, and Duplicate/Removed statuses remain unchanged. Persistence and conflict resolution remain in the existing model adapter.
 
 Criteria evaluation now uses `SelectionEvaluationService` and `SelectionEvaluationGateway`. The service coordinates select/deselect persistence, status resolution, and conditional status persistence. HTTP and activity-log handling remain in the controller.
