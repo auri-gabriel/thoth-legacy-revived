@@ -19,6 +19,8 @@ Neither endpoint returns database hostnames, credentials, SQL, or stack traces.
 
 Run `npm run validate` from the repository root. It builds CSS, validates the Composer manifest and locked dependency advisories, runs PHP syntax validation, and runs the PHPUnit suite in the Docker web service. Run `docker build -f Dockerfile.production -t thoth:local .` to validate the production dependency and asset stages.
 
+Run `npm run test:integration` when the local Docker database contains the application schema and seed data. The current integration check exercises project creation and initial owner membership inside a transaction and rolls the transaction back.
+
 See [`docs/verification.md`](verification.md) for the latest repository and runtime smoke evidence, limitations, and outstanding work.
 
 ## Rollback
