@@ -20,6 +20,7 @@
 	"scripts": {
 		"test": "phpunit --configuration phpunit.xml.dist",
 		"test:integration": "php tests/Integration/project_creation.php && php tests/Integration/workflow_boundaries.php",
+		"architecture:check": "php tests/Architecture/application_boundaries.php",
 		"lint": "find application -path application/third_party/vendor -prune -o -type f -name '*.php' -print0 | xargs -0 -n1 php -l && php -l readiness.php",
 		"test:coverage": [
 			"@putenv XDEBUG_MODE=coverage",

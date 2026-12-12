@@ -12,7 +12,8 @@
 		"lint": "docker compose run --rm web composer lint",
 		"dependency-check": "docker compose run --rm web composer validate --strict && docker compose run --rm web composer audit --locked",
 		"test:integration": "docker compose run --rm web composer test:integration",
-		"validate": "npm run build-css && npm run dependency-check && npm run lint && npm test",
+    "validate": "npm run build-css && npm run dependency-check && npm run lint && npm run architecture-check && npm test",
+    "architecture-check": "docker compose run --rm web composer architecture:check",
 		"build-css": "sass --load-path=node_modules assets/scss/main.scss assets/css/theme.css --no-source-map --style=compressed",
 		"watch-scss": "sass --load-path=node_modules --watch assets/scss/main.scss:assets/css/theme.css --no-source-map --style=compressed"
 	},
