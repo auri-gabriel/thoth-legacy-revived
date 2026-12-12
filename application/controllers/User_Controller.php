@@ -7,6 +7,8 @@ require_once APPPATH . 'services/CodeIgniterUserDashboardReader.php';
 require_once APPPATH . 'services/UserDashboardQueryService.php';
 require_once APPPATH . 'services/CodeIgniterUserProfileReader.php';
 require_once APPPATH . 'services/UserProfileQueryService.php';
+require_once APPPATH . 'services/CodeIgniterUserProfileCommandGateway.php';
+require_once APPPATH . 'services/UserProfileCommandService.php';
 
 /**
  * @property User_Model $User_Model
@@ -80,7 +82,9 @@ class User_Controller extends Pattern_Controller
 				'name' => $this->input->post('name'),
 				'email' => $new_email
 			];
-			$success = $this->User_Model->update_user($email, $update_data);
+			$success = (new UserProfileCommandService(
+				new CodeIgniterUserProfileCommandGateway($this->User_Model)
+			))->update($email, $update_data);
 			if ($success) {
 				$this->session->set_flashdata('basic_info_success', 'Basic info updated successfully.');
 				$this->session->set_userdata('name', $update_data['name']);
@@ -123,7 +127,9 @@ class User_Controller extends Pattern_Controller
 			$update_data = [
 				'password' => PasswordVerifier::hash($this->input->post('new_password'))
 			];
-			$success = $this->User_Model->update_user($email, $update_data);
+			$success = (new UserProfileCommandService(
+				new CodeIgniterUserProfileCommandGateway($this->User_Model)
+			))->update($email, $update_data);
 			if ($success) {
 				$this->session->set_flashdata('password_success', 'Password updated successfully.');
 			} else {
@@ -152,7 +158,9 @@ class User_Controller extends Pattern_Controller
 				'institution' => $this->input->post('institution'),
 				'lattes_link' => $this->input->post('lattes_link')
 			];
-			$success = $this->User_Model->update_user($email, $update_data);
+			$success = (new UserProfileCommandService(
+				new CodeIgniterUserProfileCommandGateway($this->User_Model)
+			))->update($email, $update_data);
 			if ($success) {
 				$this->session->set_flashdata('institution_success', 'Institution and Lattes updated successfully.');
 			} else {

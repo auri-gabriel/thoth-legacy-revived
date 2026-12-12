@@ -34,6 +34,8 @@ require_once APPPATH . 'services/UserDashboardReader.php';
 require_once APPPATH . 'services/UserDashboardQueryService.php';
 require_once APPPATH . 'services/UserProfileReader.php';
 require_once APPPATH . 'services/UserProfileQueryService.php';
+require_once APPPATH . 'services/UserProfileCommandGateway.php';
+require_once APPPATH . 'services/UserProfileCommandService.php';
 require_once APPPATH . 'services/SelectionStatusResolver.php';
 require_once APPPATH . 'services/SelectionEvaluationGateway.php';
 require_once APPPATH . 'services/CodeIgniterSelectionEvaluationGateway.php';
