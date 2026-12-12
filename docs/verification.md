@@ -46,6 +46,8 @@ The browser reported zero console errors during tab navigation.
 
 The authenticated `/projects/new` page rendered the project creation form with required Title, Description, and Objectives fields. Submitting the empty form was blocked by browser validation and kept the user on the form without console errors. This is form smoke coverage, not a full mutation E2E journey.
 
+An authenticated browser journey created temporary project 86, verified the redirect to its overview and owner access, then deleted it through the dashboard confirmation flow. A read-only database check confirmed that project 86, its membership, and its activity records were removed. This verifies project creation E2E coverage; selection, quality, and extraction mutation journeys remain outstanding.
+
 ## Limitations and outstanding work
 
 - The smoke verification does not replace full mutation journeys for project creation, study selection, quality assessment, and data extraction.

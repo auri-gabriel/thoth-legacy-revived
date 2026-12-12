@@ -34,7 +34,7 @@ Follow the TechSpec application, domain, and adapter boundaries. Existing models
 - [x] TU-08 — Valid project creation input produces the expected application command.
 - [x] TU-09 — Project creation executes through the transaction boundary.
 - [x] TI-03 — Project creation persists the project and initial membership inside a transaction-scoped integration check; the check rolls back all writes.
-- [ ] E2E-01 — Existing project creation journey remains functional.
+- [x] E2E-01 — Existing project creation journey remains functional. The authenticated browser created temporary project 86, verified the overview redirect and owner access, then deleted it through the dashboard; database verification found no remaining project, membership, or activity records.
 
 ## Relevant files
 
