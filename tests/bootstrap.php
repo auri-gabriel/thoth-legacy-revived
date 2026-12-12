@@ -99,5 +99,8 @@ require_once APPPATH . 'services/DatabaseCommandGateway.php';
 require_once APPPATH . 'services/DatabaseCommandService.php';
 require_once APPPATH . 'services/SearchStringCommandGateway.php';
 require_once APPPATH . 'services/SearchStringCommandService.php';
+require_once APPPATH . 'services/SearchStringGenerator.php';
+require_once APPPATH . 'services/SearchStringGenerationGateway.php';
+require_once APPPATH . 'services/SearchStringGenerationService.php';
 require_once APPPATH . 'services/HealthResponse.php';
 require_once APPPATH . 'services/exports/LatexExportDataService.php';
