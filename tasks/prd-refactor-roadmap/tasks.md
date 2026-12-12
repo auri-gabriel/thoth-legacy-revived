@@ -7,7 +7,7 @@
 - [x] 3.0 Add characterization coverage for project creation and protocol copying
 - [ ] 4.0 Extract project creation and protocol copying use cases (partial: protocol and creation orchestration extracted; transaction and integration verification remain)
 - [ ] 5.0 Extract project planning query services (implementation complete; browser verification remains)
-- [ ] 6.0 Extract study selection workflow rules
+- [ ] 6.0 Extract study selection workflow rules (partial: status resolver extracted; persistence and conflict workflow remain)
 - [ ] 7.0 Extract quality assessment workflow rules
 - [ ] 8.0 Extract data extraction workflow rules
 - [ ] 9.0 Extract reporting and export query preparation

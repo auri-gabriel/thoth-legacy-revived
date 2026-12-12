@@ -30,5 +30,6 @@ require_once APPPATH . 'services/ProjectPlanningQueryService.php';
 require_once APPPATH . 'services/ProjectOverviewReader.php';
 require_once APPPATH . 'services/CodeIgniterProjectOverviewReader.php';
 require_once APPPATH . 'services/ProjectOverviewQueryService.php';
+require_once APPPATH . 'services/SelectionStatusResolver.php';
 require_once APPPATH . 'services/HealthResponse.php';
 require_once APPPATH . 'services/exports/LatexExportDataService.php';

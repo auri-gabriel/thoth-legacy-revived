@@ -3,6 +3,7 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
+require_once APPPATH . 'services/SelectionStatusResolver.php';
 
 class Selection_Controller extends Pattern_Controller
 {
@@ -108,30 +109,6 @@ class Selection_Controller extends Pattern_Controller
 	}
 
 	/**
-	 * @param $criterias
-	 * @param $criterias_ev
-	 * @return bool
-	 */
-	private function criteriaEquals($criterias, $criterias_ev)
-	{
-		$pre = 0;
-		$sel = 0;
-		foreach ($criterias as $ce) {
-			if ($ce->get_pre_selected()) {
-				$pre++;
-				foreach ($criterias_ev as $ev) {
-					if ($ce->get_id() == $ev->get_id()) {
-						$sel++;
-					}
-				}
-			}
-		}
-
-		return $pre == $sel;
-
-	}
-
-	/**
 	 * @param $id_project
 	 * @param $id_paper
 	 * @param $old_status
@@ -144,73 +121,18 @@ class Selection_Controller extends Pattern_Controller
 		$criterias_ev = $this->Selection_Model->get_evaluation_criteria($id_paper, $id_project);
 		$in_rule = $this->Selection_Model->get_inclusion_rule($id_project);
 		$ex_rule = $this->Selection_Model->get_exclusion_rule($id_project);
-		$inclusion = false;
-		$exclusion = false;
+		$data = (new SelectionStatusResolver())->resolve(
+			$criterias['inclusion'],
+			$criterias['exclusion'],
+			$criterias_ev,
+			$in_rule,
+			$ex_rule,
+			$old_status
+		);
 
-		switch ($in_rule) {
-			case 'All':
-				if (sizeof($criterias['inclusion']) == sizeof($criterias_ev['inclusion'])) {
-					$inclusion = true;
-				}
-				break;
-			case 'At Least':
-				if ($this->criteriaEquals($criterias['inclusion'], $criterias_ev['inclusion'])) {
-					$inclusion = true;
-				}
-				break;
-			case 'Any':
-				if (sizeof($criterias_ev['inclusion']) > 0) {
-					$inclusion = true;
-				}
-				break;
+		if ($data['change']) {
+			$this->Selection_Model->edit_status_selection($id_paper, $data['status'], $id_project);
 		}
-
-		switch ($ex_rule) {
-			case 'All':
-				if (sizeof($criterias['exclusion']) == sizeof($criterias_ev['exclusion'])) {
-					$inclusion = false;
-					$exclusion = true;
-				}
-				break;
-			case 'At Least':
-				if ($this->criteriaEquals($criterias['exclusion'], $criterias_ev['exclusion'])) {
-					$exclusion = true;
-					$inclusion = false;
-
-				}
-				break;
-			case 'Any':
-				if (sizeof($criterias_ev['exclusion'])) {
-					$exclusion = true;
-					$inclusion = false;
-				}
-				break;
-		}
-
-		$change = false;
-		$data['status'] = $old_status;
-		if ($old_status != 4 && $old_status != 5) {
-			if ($inclusion && !$exclusion) {
-				if ($old_status != 1) {
-					$this->Selection_Model->edit_status_selection($id_paper, 1, $id_project);
-					$change = true;
-					$data['status'] = 1;
-				}
-			} elseif (!$inclusion && $exclusion) {
-				if ($old_status != 2) {
-					$this->Selection_Model->edit_status_selection($id_paper, 2, $id_project);
-					$change = true;
-					$data['status'] = 2;
-				}
-			} else {
-				if ($old_status != 3) {
-					$this->Selection_Model->edit_status_selection($id_paper, 3, $id_project);
-					$change = true;
-					$data['status'] = 3;
-				}
-			}
-		}
-		$data['change'] = $change;
 
 		return $data;
 	}

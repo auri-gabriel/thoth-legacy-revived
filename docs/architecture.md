@@ -16,6 +16,8 @@ Project creation now uses `ProjectCreationService`, `CreateProjectInput`, explic
 
 Project overview and planning pages now use focused query services. Their CodeIgniter readers adapt the existing `Project_Model` methods, while the query services preserve the arrays and domain objects expected by Twig. Controllers no longer coordinate those page reads directly.
 
+Study-selection status evaluation now uses `SelectionStatusResolver`, which is framework-independent and preserves the current `All`, `At Least`, and `Any` rules. Exclusion matches take precedence over inclusion matches, and Duplicate/Removed statuses remain unchanged. Persistence and conflict resolution remain in the existing model adapter.
+
 The LaTeX export flow uses this boundary:
 
 1. `Project_Export_Controller` validates the request and project access.
