@@ -14,7 +14,7 @@ The protocol-copy path has characterization coverage in `ProjectProtocolServiceT
 
 Project creation now uses `ProjectCreationService`, `CreateProjectInput`, explicit project, protocol, activity-log, and transaction ports. The CodeIgniter transaction adapter wraps project creation, optional protocol copying, and activity logging in one database transaction and converts failed transaction status to a safe infrastructure error.
 
-The unused `created_project` and `deleted_project` model aliases were removed. The canonical CRUD methods remain available to the application gateways.
+The unused `created_project`, `deleted_project`, and `get_researchs` model aliases were removed. The canonical methods remain available to the application gateways.
 
 Project overview and planning pages now use focused query services. Their CodeIgniter readers adapt the existing `Project_Model` methods, while the query services preserve the arrays and domain objects expected by Twig. Controllers no longer coordinate those page reads directly.
 
