@@ -13,7 +13,7 @@ Move project creation orchestration and protocol copying behind explicit applica
 ## Subtasks
 
 - [ ] 4.1 Define project creation input and output.
-- [ ] 4.2 Extract protocol-copy orchestration from CodeIgniter globals.
+- [x] 4.2 Extract protocol-copy orchestration from CodeIgniter globals.
 - [ ] 4.3 Add transaction handling or document the existing transaction limitation.
 - [ ] 4.4 Update the controller to map HTTP input and output only.
 - [ ] 4.5 Run regression tests and preserve route behavior.

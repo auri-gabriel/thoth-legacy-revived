@@ -10,6 +10,8 @@ Application operations use `ApplicationError` for safe, categorized failures and
 
 The protocol-copy path has characterization coverage in `ProjectProtocolServiceTest`. The coverage uses explicit fakes for the current CodeIgniter service locator and records the existing planning-section mapping before dependency extraction.
 
+`ProjectProtocolService` now depends on `ProjectProtocolGateway`. `CodeIgniterProjectProtocolGateway` owns model loading and persistence adaptation. This keeps protocol orchestration independent from CodeIgniter while the project-creation use case remains on the legacy controller path until its transaction boundary is defined.
+
 The LaTeX export flow uses this boundary:
 
 1. `Project_Export_Controller` validates the request and project access.

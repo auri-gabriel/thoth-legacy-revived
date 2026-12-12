@@ -2,6 +2,7 @@
 defined('BASEPATH') or exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
+require_once APPPATH . 'services/CodeIgniterProjectProtocolGateway.php';
 
 /**
  * @property CI_Loader $load
@@ -321,7 +322,9 @@ class Project_Controller extends Pattern_Controller
 			);
 
 			if ($protocol !== '') {
-				$service = new ProjectProtocolService();
+				$service = new ProjectProtocolService(
+					new CodeIgniterProjectProtocolGateway($this)
+				);
 				$service->copy($protocol, $id_project);
 			}
 

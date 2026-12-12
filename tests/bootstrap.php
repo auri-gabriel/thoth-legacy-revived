@@ -13,5 +13,8 @@ require_once APPPATH . 'services/ProjectMembershipReader.php';
 require_once APPPATH . 'services/ProjectAccessService.php';
 require_once APPPATH . 'services/ApplicationError.php';
 require_once APPPATH . 'services/CreateProjectInput.php';
+require_once APPPATH . 'services/ProjectProtocolGateway.php';
+require_once APPPATH . 'services/ProjectProtocolService.php';
+require_once APPPATH . 'services/CodeIgniterProjectProtocolGateway.php';
 require_once APPPATH . 'services/HealthResponse.php';
 require_once APPPATH . 'services/exports/LatexExportDataService.php';
