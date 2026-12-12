@@ -12,7 +12,7 @@ Move extraction answer validation, status transitions, eligibility, and question
 ## Subtasks
 
 - [ ] 8.1 Add characterization coverage for extraction behavior.
-- [ ] 8.2 Extract extraction answer and status rules.
+- [x] 8.2 Extract extraction answer and status rules.
 - [ ] 8.3 Extract extraction commands and queries.
 - [ ] 8.4 Update controllers and preserve current responses.
 - [ ] 8.5 Run regression and integration verification.
@@ -29,7 +29,7 @@ Preserve text, single-choice, multiple-choice, and current extraction status sem
 
 ## Task tests
 
-- [ ] TU-12 — Extraction answer validation by question type.
+- [x] TU-12 — Extraction answer validation by question type.
 - [ ] TI-06 — Extraction eligibility uses accepted quality records.
 - [ ] E2E-05 — Data extraction journey remains functional.
 

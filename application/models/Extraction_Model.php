@@ -2,6 +2,8 @@
 
 defined('BASEPATH') OR exit('No direct script access allowed');
 
+require_once APPPATH . 'services/ExtractionStatusResolver.php';
+
 class Extraction_Model extends Pattern_Model
 {
 	public function add_question_extraction($id, $desc, $type, $id_project)
@@ -502,7 +504,7 @@ class Extraction_Model extends Pattern_Model
 
 		$id_paper = $this->get_id_paper($num_paper, $id_bibs);
 
-		$status = 1;
+		$answered = 0;
 
 		foreach ($qes as $qe) {
 			if ($qe->get_type() == "Text") {
@@ -513,9 +515,9 @@ class Extraction_Model extends Pattern_Model
 				$this->db->where('id_qe', $id_qe);
 				$query = $this->db->get();
 
-				if ($query->num_rows() == 0) {
-					$status = 2;
-				};
+				if ($query->num_rows() > 0) {
+					$answered++;
+				}
 			} else {
 				$id_qe = $this->get_id_qe($qe->get_id(), $id_project);
 				$this->db->select('*');
@@ -524,18 +526,15 @@ class Extraction_Model extends Pattern_Model
 				$this->db->where('id_qe', $id_qe);
 				$query = $this->db->get();
 
-				if ($query->num_rows() == 0) {
-					$status = 2;
-				};
+				if ($query->num_rows() > 0) {
+					$answered++;
+				}
 			}
 		}
 
-		$this->edit_status_ex($num_paper, $status, $id_project);
+		$status = (new ExtractionStatusResolver())->resolve(count($qes), $answered, $old);
+		$this->edit_status_ex($num_paper, $status['status'], $id_project);
 
-		if ($status == $old) {
-			return array('change' => false, 'status' => $status);
-		} else {
-			return array('change' => true, 'status' => $status);
-		}
+		return $status;
 	}
 }

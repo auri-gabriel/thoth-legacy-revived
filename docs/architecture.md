@@ -24,6 +24,8 @@ Quality score calculation now uses `QualityScoreCalculator` for weighted scores,
 
 Quality evaluation commands now use `QualityEvaluationService` and `QualityEvaluationGateway`. The service coordinates member and conflict score selection, calculation, and member status checks while preserving the existing controller response and activity-log behavior.
 
+Extraction completion now uses `ExtractionStatusResolver` to decide whether all configured questions have answers. `Extraction_Model` retains question-type-specific persistence queries and status updates.
+
 The LaTeX export flow uses this boundary:
 
 1. `Project_Export_Controller` validates the request and project access.

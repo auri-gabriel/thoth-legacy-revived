@@ -9,6 +9,6 @@
 - [ ] 5.0 Extract project planning query services (implementation complete; browser verification remains)
 - [ ] 6.0 Extract study selection workflow rules (partial: criteria evaluation extracted; remaining commands and conflict workflow remain)
 - [ ] 7.0 Extract quality assessment workflow rules (partial: score and evaluation orchestration extracted; status persistence and conflict queries remain)
-- [ ] 8.0 Extract data extraction workflow rules
+- [ ] 8.0 Extract data extraction workflow rules (partial: completion resolver extracted; answer persistence remains)
 - [ ] 9.0 Extract reporting and export query preparation
 - [ ] 10.0 Remove obsolete orchestration and complete modernization verification
