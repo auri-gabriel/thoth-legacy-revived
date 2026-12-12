@@ -2,6 +2,8 @@
 defined('BASEPATH') or exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
+require_once APPPATH . 'services/CodeIgniterHomeStatisticsReader.php';
+require_once APPPATH . 'services/HomeStatisticsQueryService.php';
 
 /**
  * @property Project_Model $Project_Model
@@ -25,15 +27,9 @@ class Home_Controller extends Pattern_Controller
 		$this->load->model('Project_Model');
 		$this->load->model('User_Model');
 
-		// Fetch counts
-		$project_count = $this->Project_Model->get_total_projects();
-		$user_count = $this->User_Model->get_total_users();
-
-		// Pass counts to view
-		$data = [
-			'project_count' => $project_count,
-			'user_count' => $user_count
-		];
+		$data = (new HomeStatisticsQueryService(
+			new CodeIgniterHomeStatisticsReader($this->Project_Model, $this->User_Model)
+		))->get();
 		$this->render(
 			'home',
 			['data' => $data]
