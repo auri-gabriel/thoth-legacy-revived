@@ -8,9 +8,9 @@ final class LatexExportDataServiceTest extends TestCase
 {
     public function testLoadsDataForSelectedSections(): void
     {
-        $model = new FakeLatexExportModel();
+		$reader = new FakeLatexExportDataReader();
 
-        $result = (new LatexExportDataService())->load($model, 42, array('Import', 'Selection', 'Quality'));
+		$result = (new LatexExportDataService($reader))->load(42, array('Import', 'Selection', 'Quality'));
 
         self::assertSame(
             array(
@@ -21,42 +21,42 @@ final class LatexExportDataServiceTest extends TestCase
             ),
             $result
         );
-        self::assertSame(array(42, 42, 42, 42), $model->projectIds);
+		self::assertSame(array(42, 42, 42, 42), $reader->projectIds);
     }
 
     public function testIgnoresUnknownSectionsAndReturnsEmptyDataWhenNoneAreSelected(): void
     {
-        $model = new FakeLatexExportModel();
+		$reader = new FakeLatexExportDataReader();
 
-        self::assertSame(array(), (new LatexExportDataService())->load($model, 42, array('Unknown')));
-        self::assertSame(array(), $model->projectIds);
+		self::assertSame(array(), (new LatexExportDataService($reader))->load(42, array('Unknown')));
+		self::assertSame(array(), $reader->projectIds);
     }
 }
 
-final class FakeLatexExportModel
+final class FakeLatexExportDataReader implements LatexExportDataReader
 {
     /** @var int[] */
     public array $projectIds = array();
 
-    public function get_num_papers(int $projectId): int
+	public function getPaperCount(int $projectId): int
     {
         $this->projectIds[] = $projectId;
         return 7;
     }
 
-    public function count_papers_by_status_sel(int $projectId): array
+	public function getSelectionPaperCounts(int $projectId): array
     {
         $this->projectIds[] = $projectId;
         return array('accepted' => 3);
     }
 
-    public function get_papers_qa_latex(int $projectId): array
+	public function getQualityPapers(int $projectId): array
     {
         $this->projectIds[] = $projectId;
         return array('paper-1');
     }
 
-    public function get_evaluation_qa_latex(int $projectId): array
+	public function getQualityScores(int $projectId): array
     {
         $this->projectIds[] = $projectId;
         return array('score-1');

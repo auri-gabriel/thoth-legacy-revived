@@ -126,3 +126,4 @@ require_once APPPATH . 'services/ImportCommandGateway.php';
 require_once APPPATH . 'services/ImportCommandService.php';
 require_once APPPATH . 'services/HealthResponse.php';
 require_once APPPATH . 'services/exports/LatexExportDataService.php';
+require_once APPPATH . 'services/exports/LatexExportDataReader.php';

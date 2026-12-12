@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/ProjectExportReader.php';
 require_once __DIR__ . '/exports/LatexExportDataService.php';
+require_once __DIR__ . '/exports/CodeIgniterLatexExportDataReader.php';
 
 final class CodeIgniterProjectExportReader implements ProjectExportReader
 {
@@ -28,6 +29,8 @@ final class CodeIgniterProjectExportReader implements ProjectExportReader
 
 	public function getLatexExtra(int $projectId, array $steps): array
 	{
-		return (new LatexExportDataService())->load($this->projectModel, $projectId, $steps);
+		return (new LatexExportDataService(
+			new CodeIgniterLatexExportDataReader($this->projectModel)
+		))->load($projectId, $steps);
 	}
 }
