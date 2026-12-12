@@ -20,7 +20,7 @@ Move study-selection authorization, criteria evaluation, status transitions, not
 
 ## Implementation details
 
-Preserve Accepted, Rejected, Unclassified, Duplicate, and Removed semantics and existing role permissions.
+Preserve Accepted, Rejected, Unclassified, Duplicate, and Removed semantics and existing role permissions. Project-scoped integration verification passes; the browser journey remains outstanding.
 
 ## Related acceptance criteria
 
