@@ -73,8 +73,9 @@ Reporting page composition now uses `ProjectReportingQueryService` and `ProjectR
 The export flow uses `ProjectExportQueryService` and `ProjectExportReader` for data preparation:
 
 1. `CodeIgniterProjectExportReader` adapts the existing `Project_Model` export reads.
-2. `ProjectExportQueryService` exposes DOCX, LaTeX, BibTeX, and conditional LaTeX data reads.
-3. The existing export services render the response or file.
+2. `LatexExportDataService` depends on the explicit `LatexExportDataReader` port; `CodeIgniterLatexExportDataReader` adapts the legacy model methods required for optional LaTeX sections.
+3. `ProjectExportQueryService` exposes DOCX, LaTeX, BibTeX, and conditional LaTeX data reads.
+4. The existing export services render the response or file.
 
 The query boundary preserves the existing export data shape. It does not change authorization or rendering behaviour.
 
@@ -84,4 +85,4 @@ This extraction preserves existing route names, response generation, and model m
 
 ## Trade-off
 
-The service accepts the existing model object as an adapter instead of introducing a new repository interface. This keeps the change reversible and avoids a broad persistence rewrite. A repository port MAY be introduced when more export operations require the same boundary.
+The export boundary introduces a small reader port for optional LaTeX data while keeping the existing model methods inside a CodeIgniter adapter. This avoids a broad persistence rewrite and allows the framework-independent data service to be tested with an explicit fake.
