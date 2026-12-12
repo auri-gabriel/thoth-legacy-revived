@@ -10,6 +10,8 @@ require_once APPPATH . 'services/CodeIgniterSelectionCommandGateway.php';
 require_once APPPATH . 'services/SelectionCommandService.php';
 require_once APPPATH . 'services/CodeIgniterSelectionConflictReader.php';
 require_once APPPATH . 'services/SelectionConflictQueryService.php';
+require_once APPPATH . 'services/CodeIgniterSelectionPaperReader.php';
+require_once APPPATH . 'services/SelectionPaperQueryService.php';
 
 class Selection_Controller extends Pattern_Controller
 {
@@ -169,7 +171,9 @@ class Selection_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 2, 3, 4));
 
 			$this->load->model("Selection_Model");
-			$data = $this->Selection_Model->get_paper_selection($id, $id_project);
+			$data = (new SelectionPaperQueryService(
+				new CodeIgniterSelectionPaperReader($this->Selection_Model)
+			))->getPaper((int) $id, (int) $id_project);
 
 			echo json_encode($data);
 		} catch (Exception $e) {

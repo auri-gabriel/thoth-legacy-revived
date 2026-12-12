@@ -72,5 +72,8 @@ require_once APPPATH . 'services/CodeIgniterExtractionPaperReader.php';
 require_once APPPATH . 'services/ExtractionStatusGateway.php';
 require_once APPPATH . 'services/ExtractionStatusService.php';
 require_once APPPATH . 'services/CodeIgniterExtractionStatusGateway.php';
+require_once APPPATH . 'services/SelectionPaperReader.php';
+require_once APPPATH . 'services/SelectionPaperQueryService.php';
+require_once APPPATH . 'services/CodeIgniterSelectionPaperReader.php';
 require_once APPPATH . 'services/HealthResponse.php';
 require_once APPPATH . 'services/exports/LatexExportDataService.php';
