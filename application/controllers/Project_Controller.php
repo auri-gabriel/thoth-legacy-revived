@@ -13,6 +13,8 @@ require_once APPPATH . 'services/ProjectOverviewQueryService.php';
 require_once APPPATH . 'services/ProjectPlanningQueryService.php';
 require_once APPPATH . 'services/CodeIgniterProjectReportingReader.php';
 require_once APPPATH . 'services/ProjectReportingQueryService.php';
+require_once APPPATH . 'services/CodeIgniterSelectionConflictReader.php';
+require_once APPPATH . 'services/SelectionConflictQueryService.php';
 
 /**
  * @property CI_Loader $load
@@ -160,7 +162,9 @@ class Project_Controller extends Pattern_Controller
 			$data['count_project'] = $this->Project_Model->count_papers_by_status_sel($id);
 			$data['count_papers']  = $this->Project_Model->count_papers_reviewer($id);
 			$data['status']        = $this->Project_Model->get_status();
-			$data['conflicts']     = $this->Selection_Model->get_conflicts($id);
+			$data['conflicts']     = (new SelectionConflictQueryService(
+				new CodeIgniterSelectionConflictReader($this->Selection_Model)
+			))->getConflicts((int) $id);
 
 			$this->render(
 				'pages/project/reviewer/study_selection',
