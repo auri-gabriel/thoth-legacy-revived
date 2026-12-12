@@ -8,5 +8,5 @@
 - [x] 4.0 Migrate legacy password verification safely
 - [x] 5.0 Extract and test project authorization rules
 - [x] 6.0 Improve health and readiness checks
-- [ ] 7.0 Refactor high-risk controllers behind tested application operations
+- [x] 7.0 Refactor high-risk controllers behind tested application operations
 - [ ] 8.0 Complete cross-cutting review, QA, and modernization documentation

@@ -12,11 +12,11 @@ Use evidence from prior cycles to refactor the highest-risk multi-responsibility
 
 ## Subtasks
 
-- [ ] 7.1 Select the next controller from complexity, defect, and authorization evidence.
-- [ ] 7.2 Extract one cohesive application operation.
-- [ ] 7.3 Add regression tests before and after the extraction.
-- [ ] 7.4 Preserve route, response, and persistence contracts.
-- [ ] 7.5 Update architecture documentation and record trade-offs.
+- [x] 7.1 Select the next controller from complexity, defect, and authorization evidence. The LaTeX export path was selected because its controller mixed request handling with section-specific model orchestration.
+- [x] 7.2 Extract one cohesive application operation into LatexExportDataService.
+- [x] 7.3 Add regression tests before and after the extraction. The service has isolated tests with a fake model adapter.
+- [x] 7.4 Preserve route, response, and persistence contracts. Existing route names, output keys, and model methods remain unchanged.
+- [x] 7.5 Update architecture documentation and record trade-offs in docs/architecture.md.
 
 ## Implementation details
 
@@ -29,9 +29,9 @@ Do not perform a broad rewrite. Each extraction MUST be independently deployable
 
 ## Task tests
 
-- [ ] TU-01 — Extracted operation covers business rules.
-- [ ] TI-01 — Persistence contract remains compatible.
-- [ ] E2E-01 — Critical user journey remains compatible.
+- [x] TU-01 — Extracted operation covers the section-to-model business rules. 2 tests pass.
+- [x] TI-01 — Persistence contract remains compatible. The operation calls the existing model read methods and preserves their result keys.
+- [ ] E2E-01 — Critical user journey remains compatible. Browser automation is not configured; route-level smoke validation remains follow-up work.
 
 ## Relevant files
 

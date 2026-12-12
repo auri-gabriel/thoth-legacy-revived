@@ -1,0 +1,17 @@
+# Thoth Architecture Notes
+
+## Application operation boundaries
+
+CodeIgniter controllers handle HTTP input, authorization, redirects, and response rendering. Application services handle reusable business operations and orchestration. Services MUST NOT depend on CodeIgniter globals when a model adapter can be passed explicitly.
+
+The LaTeX export flow uses this boundary:
+
+1. `Project_Export_Controller` validates the request and project access.
+2. `LatexExportDataService` loads only the additional data required by the selected export sections.
+3. `LatexExportService` renders the export response.
+
+This extraction preserves existing route names, response generation, and model method contracts. It also makes the section-to-data mapping testable without a database.
+
+## Trade-off
+
+The service accepts the existing model object as an adapter instead of introducing a new repository interface. This keeps the change reversible and avoids a broad persistence rewrite. A repository port MAY be introduced when more export operations require the same boundary.

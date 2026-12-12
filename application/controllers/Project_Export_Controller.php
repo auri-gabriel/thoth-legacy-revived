@@ -3,6 +3,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
 require_once APPPATH . 'services/exports/LatexExportService.php';
+require_once APPPATH . 'services/exports/LatexExportDataService.php';
 require_once APPPATH . 'services/exports/BibExportService.php';
 require_once APPPATH . 'services/exports/DocxExportService.php';
 
@@ -60,7 +61,11 @@ class Project_Export_Controller extends Pattern_Controller
             $project = $this->Project_Model->get_project_export_latex($id_project);
 
             // Some steps require extra data fetched here to keep services stateless
-            $extra = $this->fetch_latex_extra_data($id_project, $steps);
+            $extra = (new LatexExportDataService())->load(
+                $this->Project_Model,
+                (int) $id_project,
+                is_array($steps) ? $steps : array()
+            );
 
             $service = new LatexExportService();
             echo $service->generate($project, $steps, $extra);
@@ -94,32 +99,4 @@ class Project_Export_Controller extends Pattern_Controller
         }
     }
 
-    /**
-     * Fetch any per-step extra data that the LaTeX service needs.
-     * Keeping model calls in the controller preserves the service's
-     * independence from CI's model-loading mechanism.
-     */
-    private function fetch_latex_extra_data(int $id_project, array $steps): array
-    {
-        $extra = [];
-
-        foreach ($steps as $step) {
-            switch ($step) {
-                case 'Import':
-                    $extra['num_papers'] = $this->Project_Model->get_num_papers($id_project);
-                    break;
-
-                case 'Selection':
-                    $extra['cont_papers'] = $this->Project_Model->count_papers_by_status_sel($id_project);
-                    break;
-
-                case 'Quality':
-                    $extra['papers']    = $this->Project_Model->get_papers_qa_latex($id_project);
-                    $extra['qas_score'] = $this->Project_Model->get_evaluation_qa_latex($id_project);
-                    break;
-            }
-        }
-
-        return $extra;
-    }
 }
