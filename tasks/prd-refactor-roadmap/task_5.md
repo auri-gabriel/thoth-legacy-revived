@@ -11,10 +11,10 @@ Move planning page data assembly from controllers and the general project model 
 
 ## Subtasks
 
-- [ ] 5.1 Define planning read model boundaries.
-- [ ] 5.2 Extract overview, protocol, and planning lookup queries.
-- [ ] 5.3 Update controllers without changing rendered view data.
-- [ ] 5.4 Add query-service tests and regression coverage.
+- [x] 5.1 Define planning read model boundaries.
+- [x] 5.2 Extract overview, protocol, and planning lookup queries.
+- [x] 5.3 Update controllers without changing rendered view data.
+- [x] 5.4 Add query-service tests and regression coverage.
 
 ## Implementation details
 
@@ -28,7 +28,7 @@ Preserve the current arrays and domain objects consumed by Twig until a separate
 
 ## Task tests
 
-- [ ] TU-09 — Planning query returns the current required sections.
+- [x] TU-09 — Planning query returns the current required sections.
 - [ ] E2E-02 — Planning page remains functional.
 
 ## Relevant files

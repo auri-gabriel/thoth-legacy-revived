@@ -7,6 +7,10 @@ require_once APPPATH . 'services/CodeIgniterProjectCreationGateway.php';
 require_once APPPATH . 'services/CodeIgniterProjectProtocolGateway.php';
 require_once APPPATH . 'services/ProjectCreationService.php';
 require_once APPPATH . 'services/CodeIgniterTransactionRunner.php';
+require_once APPPATH . 'services/CodeIgniterProjectOverviewReader.php';
+require_once APPPATH . 'services/CodeIgniterProjectPlanningReader.php';
+require_once APPPATH . 'services/ProjectOverviewQueryService.php';
+require_once APPPATH . 'services/ProjectPlanningQueryService.php';
 
 /**
  * @property CI_Loader $load
@@ -35,8 +39,9 @@ class Project_Controller extends Pattern_Controller
 			$this->validate_level($id, [1, 2, 3, 4]);
 			$this->load->model('Project_Model');
 
-			$data['project'] = $this->Project_Model->get_project_overview($id);
-			$data['logs']    = $this->Project_Model->get_logs_project($id);
+			$data = (new ProjectOverviewQueryService(
+				new CodeIgniterProjectOverviewReader($this->Project_Model)
+			))->get((int) $id);
 
 			$this->render(
 				'pages/project/index',
@@ -58,12 +63,9 @@ class Project_Controller extends Pattern_Controller
 			$this->validate_level($id, [1, 2, 3, 4]);
 			$this->load->model('Project_Model');
 
-			$data['project']        = $this->Project_Model->get_project_planning($id);
-			$data['languages']      = $this->Project_Model->get_all_languages();
-			$data['study_types']    = $this->Project_Model->get_all_study_types();
-			$data['databases']      = $this->Project_Model->get_all_databases();
-			$data['rules']          = $this->Project_Model->get_all_rules();
-			$data['question_types'] = $this->Project_Model->get_all_types();
+			$data = (new ProjectPlanningQueryService(
+				new CodeIgniterProjectPlanningReader($this->Project_Model)
+			))->get((int) $id);
 
 			$this->render(
 				'pages/project/planning/index',

@@ -14,6 +14,8 @@ The protocol-copy path has characterization coverage in `ProjectProtocolServiceT
 
 Project creation now uses `ProjectCreationService`, `CreateProjectInput`, explicit project, protocol, activity-log, and transaction ports. The CodeIgniter transaction adapter wraps project creation, optional protocol copying, and activity logging in one database transaction and converts failed transaction status to a safe infrastructure error.
 
+Project overview and planning pages now use focused query services. Their CodeIgniter readers adapt the existing `Project_Model` methods, while the query services preserve the arrays and domain objects expected by Twig. Controllers no longer coordinate those page reads directly.
+
 The LaTeX export flow uses this boundary:
 
 1. `Project_Export_Controller` validates the request and project access.
