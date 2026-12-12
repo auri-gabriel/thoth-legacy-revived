@@ -1,0 +1,42 @@
+# Task 10.0: Remove obsolete orchestration and complete modernization verification
+
+## Overview
+
+Remove verified duplicate orchestration, strengthen static checks, update architecture documentation, and report remaining risks without changing supported behavior.
+
+## Requirements
+
+- FR-01: Maintain architecture and migration documentation.
+- FR-10: Maintain automated coverage.
+- FR-11: Complete verification and focused delivery.
+
+## Subtasks
+
+- [ ] 10.1 Remove obsolete code only after replacement coverage passes.
+- [ ] 10.2 Add or improve static analysis and dependency checks where justified.
+- [ ] 10.3 Update architecture and operations documentation.
+- [ ] 10.4 Run full repository validation.
+- [ ] 10.5 Record limitations, risks, and outstanding product decisions.
+
+## Implementation details
+
+Do not rewrite history or perform destructive cleanup. Keep legacy adapters only where migration evidence requires them.
+
+## Related acceptance criteria
+
+- CA-01
+- CA-02
+- CA-08
+- CA-09
+
+## Task tests
+
+- [ ] TI-08 — Full regression and compatibility suite.
+- [ ] E2E-07 — Critical user journeys.
+
+## Relevant files
+
+- `docs/architecture.md`
+- `docs/operations.md`
+- `README.md`
+- `tests/`

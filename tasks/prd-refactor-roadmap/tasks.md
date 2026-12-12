@@ -1,0 +1,14 @@
+# Implementation tasks for refactor-roadmap
+
+## Tasks
+
+- [ ] 1.0 Introduce an explicit project access application boundary
+- [ ] 2.0 Add framework-independent application errors and input contracts
+- [ ] 3.0 Add characterization coverage for project creation and protocol copying
+- [ ] 4.0 Extract project creation and protocol copying use cases
+- [ ] 5.0 Extract project planning query services
+- [ ] 6.0 Extract study selection workflow rules
+- [ ] 7.0 Extract quality assessment workflow rules
+- [ ] 8.0 Extract data extraction workflow rules
+- [ ] 9.0 Extract reporting and export query preparation
+- [ ] 10.0 Remove obsolete orchestration and complete modernization verification
