@@ -10,7 +10,7 @@ Application operations use `ApplicationError` for safe, categorized failures and
 
 The protocol-copy path has characterization coverage in `ProjectProtocolServiceTest`. The coverage uses explicit fakes for the current CodeIgniter service locator and records the existing planning-section mapping before dependency extraction.
 
-`ProjectProtocolService` now depends on `ProjectProtocolGateway`. `CodeIgniterProjectProtocolGateway` owns model loading and persistence adaptation. This keeps protocol orchestration independent from CodeIgniter while the project-creation use case remains on the legacy controller path until its transaction boundary is defined.
+`ProjectProtocolService` now depends on `ProjectProtocolGateway` and the explicit `ProjectProtocolSource` planning-data port. `CodeIgniterProjectProtocolGateway` owns model loading and persistence adaptation, while `CodeIgniterProjectProtocolSource` adapts the legacy project object getter names. This keeps protocol orchestration independent from CodeIgniter while the project-creation use case remains on the legacy controller path until its transaction boundary is defined.
 
 Project creation now uses `ProjectCreationService`, `CreateProjectInput`, explicit project, protocol, activity-log, and transaction ports. The CodeIgniter transaction adapter wraps project creation, optional protocol copying, and activity logging in one database transaction and converts failed transaction status to a safe infrastructure error.
 
