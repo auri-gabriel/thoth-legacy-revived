@@ -8,6 +8,9 @@ require_once APPPATH . 'services/CodeIgniterExtractionPaperReader.php';
 require_once APPPATH . 'services/ExtractionPaperQueryService.php';
 require_once APPPATH . 'services/CodeIgniterExtractionStatusGateway.php';
 require_once APPPATH . 'services/ExtractionStatusService.php';
+require_once APPPATH . 'services/CodeIgniterActivityLogWriter.php';
+require_once APPPATH . 'services/CodeIgniterExtractionPlanningCommandGateway.php';
+require_once APPPATH . 'services/ExtractionPlanningCommandService.php';
 
 class Extraction_Controller extends Pattern_Controller
 {
@@ -26,10 +29,8 @@ class Extraction_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Extraction_Model");
-			$this->Extraction_Model->add_question_extraction($id, $desc, $type, $id_project);
-
-			$activity = "Added question extraction " . $id;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->planning_command_service()->addQuestion($id, $desc, $type, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -55,10 +56,8 @@ class Extraction_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Extraction_Model");
-			$this->Extraction_Model->add_option($id_qe, $desc, $id_project);
-
-			$activity = "Added option to question extraction " . $id_qe;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->planning_command_service()->addOption($id_qe, $desc, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -83,10 +82,8 @@ class Extraction_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Extraction_Model");
-			$this->Extraction_Model->delete_extraction($id, $id_project);
-
-			$activity = "Deleted question extraction " . $id;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->planning_command_service()->deleteQuestion($id, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -112,10 +109,8 @@ class Extraction_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Extraction_Model");
-			$this->Extraction_Model->delete_option($id_qe, $desc, $id_project);
-
-			$activity = "Deleted option to question extraction " . $id_qe;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->planning_command_service()->deleteOption($id_qe, $desc, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -144,10 +139,8 @@ class Extraction_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Extraction_Model");
-			$this->Extraction_Model->edit_de($id, $desc, $type, $old_id, $old_type, $id_project);
-
-			$activity = "Edited question extraction " . $id;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->planning_command_service()->editQuestion($id, $desc, $type, $old_id, $old_type, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -174,10 +167,8 @@ class Extraction_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Extraction_Model");
-			$this->Extraction_Model->edit_option($id_qe, $op, $old_op, $id_project);
-
-			$activity = "Edited option to question extraction" . $id_qe;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->planning_command_service()->editOption($id_qe, $op, $old_op, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -334,6 +325,14 @@ class Extraction_Controller extends Pattern_Controller
 	{
 		return new ExtractionStatusService(
 			new CodeIgniterExtractionStatusGateway($this->Extraction_Model)
+		);
+	}
+
+	private function planning_command_service(): ExtractionPlanningCommandService
+	{
+		return new ExtractionPlanningCommandService(
+			new CodeIgniterExtractionPlanningCommandGateway($this->Extraction_Model),
+			new CodeIgniterActivityLogWriter($this->User_Model)
 		);
 	}
 

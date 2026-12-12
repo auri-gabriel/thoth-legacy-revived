@@ -1,0 +1,51 @@
+<?php
+
+declare(strict_types=1);
+
+require_once __DIR__ . '/ActivityLogWriter.php';
+require_once __DIR__ . '/ExtractionPlanningCommandGateway.php';
+
+final class ExtractionPlanningCommandService
+{
+	public function __construct(
+		private ExtractionPlanningCommandGateway $gateway,
+		private ActivityLogWriter $activityLog
+	) {
+	}
+
+	public function addQuestion(mixed $id, mixed $description, mixed $type, int $projectId): void
+	{
+		$this->gateway->addQuestion($id, $description, $type, $projectId);
+		$this->activityLog->record('Added question extraction ' . $id, 1, $projectId);
+	}
+
+	public function addOption(mixed $questionId, mixed $description, int $projectId): void
+	{
+		$this->gateway->addOption($questionId, $description, $projectId);
+		$this->activityLog->record('Added option to question extraction ' . $questionId, 1, $projectId);
+	}
+
+	public function deleteQuestion(mixed $id, int $projectId): void
+	{
+		$this->gateway->deleteQuestion($id, $projectId);
+		$this->activityLog->record('Deleted question extraction ' . $id, 1, $projectId);
+	}
+
+	public function deleteOption(mixed $questionId, mixed $description, int $projectId): void
+	{
+		$this->gateway->deleteOption($questionId, $description, $projectId);
+		$this->activityLog->record('Deleted option to question extraction ' . $questionId, 1, $projectId);
+	}
+
+	public function editQuestion(mixed $id, mixed $description, mixed $type, mixed $oldId, mixed $oldType, int $projectId): void
+	{
+		$this->gateway->editQuestion($id, $description, $type, $oldId, $oldType, $projectId);
+		$this->activityLog->record('Edited question extraction ' . $id, 1, $projectId);
+	}
+
+	public function editOption(mixed $questionId, mixed $option, mixed $oldOption, int $projectId): void
+	{
+		$this->gateway->editOption($questionId, $option, $oldOption, $projectId);
+		$this->activityLog->record('Edited option to question extraction' . $questionId, 1, $projectId);
+	}
+}

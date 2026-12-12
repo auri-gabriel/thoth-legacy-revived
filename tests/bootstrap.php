@@ -87,5 +87,7 @@ require_once APPPATH . 'services/ProjectMemberCommandGateway.php';
 require_once APPPATH . 'services/ProjectMemberCommandService.php';
 require_once APPPATH . 'services/QualityPlanningCommandGateway.php';
 require_once APPPATH . 'services/QualityPlanningCommandService.php';
+require_once APPPATH . 'services/ExtractionPlanningCommandGateway.php';
+require_once APPPATH . 'services/ExtractionPlanningCommandService.php';
 require_once APPPATH . 'services/HealthResponse.php';
 require_once APPPATH . 'services/exports/LatexExportDataService.php';
