@@ -19,6 +19,8 @@ require_once APPPATH . 'services/CodeIgniterQualityConflictReader.php';
 require_once APPPATH . 'services/QualityConflictQueryService.php';
 require_once APPPATH . 'services/CodeIgniterProjectConductingReader.php';
 require_once APPPATH . 'services/ProjectConductingQueryService.php';
+require_once APPPATH . 'services/CodeIgniterProjectReviewReader.php';
+require_once APPPATH . 'services/ProjectReviewQueryService.php';
 
 /**
  * @property CI_Loader $load
@@ -145,14 +147,17 @@ class Project_Controller extends Pattern_Controller
 			$this->validate_level($id, [1, 2, 3, 4]);
 			$this->load->model('Project_Model');
 			$this->load->model('Selection_Model');
+			$this->load->model('Quality_Model');
 
-			$data['project']       = $this->Project_Model->get_project_reviewer_selection($id);
-			$data['count_project'] = $this->Project_Model->count_papers_by_status_sel($id);
-			$data['count_papers']  = $this->Project_Model->count_papers_reviewer($id);
-			$data['status']        = $this->Project_Model->get_status();
-			$data['conflicts']     = (new SelectionConflictQueryService(
+			$data = (new ProjectReviewQueryService(new CodeIgniterProjectReviewReader(
+				$this->Project_Model,
+				new SelectionConflictQueryService(
 				new CodeIgniterSelectionConflictReader($this->Selection_Model)
-			))->getConflicts((int) $id);
+				),
+				new QualityConflictQueryService(
+					new CodeIgniterQualityConflictReader($this->Quality_Model)
+				)
+			)))->getSelectionReview((int) $id);
 
 			$this->render(
 				'pages/project/reviewer/study_selection',
@@ -173,15 +178,18 @@ class Project_Controller extends Pattern_Controller
 		try {
 			$this->validate_level($id, [1, 2, 3, 4]);
 			$this->load->model('Project_Model');
+			$this->load->model('Selection_Model');
 			$this->load->model('Quality_Model');
 
-			$data['project']       = $this->Project_Model->get_project_quality($id);
-			$data['count_project'] = $this->Project_Model->count_papers_by_status_qa($id);
-			$data['count_papers']  = $this->Project_Model->count_papers_reviewer_qa($id);
-			$data['status']        = $this->Project_Model->get_status_qa();
-			$data['conflicts']     = (new QualityConflictQueryService(
-				new CodeIgniterQualityConflictReader($this->Quality_Model)
-			))->getConflicts((int) $id);
+			$data = (new ProjectReviewQueryService(new CodeIgniterProjectReviewReader(
+				$this->Project_Model,
+				new SelectionConflictQueryService(
+					new CodeIgniterSelectionConflictReader($this->Selection_Model)
+				),
+				new QualityConflictQueryService(
+					new CodeIgniterQualityConflictReader($this->Quality_Model)
+				)
+			)))->getQualityReview((int) $id);
 
 			$this->render(
 				'pages/project/reviewer/quality_assessment',

@@ -63,5 +63,8 @@ require_once APPPATH . 'services/CodeIgniterQualityConflictReader.php';
 require_once APPPATH . 'services/ProjectConductingReader.php';
 require_once APPPATH . 'services/ProjectConductingQueryService.php';
 require_once APPPATH . 'services/CodeIgniterProjectConductingReader.php';
+require_once APPPATH . 'services/ProjectReviewReader.php';
+require_once APPPATH . 'services/ProjectReviewQueryService.php';
+require_once APPPATH . 'services/CodeIgniterProjectReviewReader.php';
 require_once APPPATH . 'services/HealthResponse.php';
 require_once APPPATH . 'services/exports/LatexExportDataService.php';
