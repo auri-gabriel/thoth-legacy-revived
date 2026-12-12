@@ -57,5 +57,8 @@ require_once APPPATH . 'services/CodeIgniterQualityCommandGateway.php';
 require_once APPPATH . 'services/SelectionConflictReader.php';
 require_once APPPATH . 'services/SelectionConflictQueryService.php';
 require_once APPPATH . 'services/CodeIgniterSelectionConflictReader.php';
+require_once APPPATH . 'services/QualityConflictReader.php';
+require_once APPPATH . 'services/QualityConflictQueryService.php';
+require_once APPPATH . 'services/CodeIgniterQualityConflictReader.php';
 require_once APPPATH . 'services/HealthResponse.php';
 require_once APPPATH . 'services/exports/LatexExportDataService.php';

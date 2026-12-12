@@ -15,6 +15,8 @@ require_once APPPATH . 'services/CodeIgniterProjectReportingReader.php';
 require_once APPPATH . 'services/ProjectReportingQueryService.php';
 require_once APPPATH . 'services/CodeIgniterSelectionConflictReader.php';
 require_once APPPATH . 'services/SelectionConflictQueryService.php';
+require_once APPPATH . 'services/CodeIgniterQualityConflictReader.php';
+require_once APPPATH . 'services/QualityConflictQueryService.php';
 
 /**
  * @property CI_Loader $load
@@ -191,7 +193,9 @@ class Project_Controller extends Pattern_Controller
 			$data['count_project'] = $this->Project_Model->count_papers_by_status_qa($id);
 			$data['count_papers']  = $this->Project_Model->count_papers_reviewer_qa($id);
 			$data['status']        = $this->Project_Model->get_status_qa();
-			$data['conflicts']     = $this->Quality_Model->get_conflicts($id);
+			$data['conflicts']     = (new QualityConflictQueryService(
+				new CodeIgniterQualityConflictReader($this->Quality_Model)
+			))->getConflicts((int) $id);
 
 			$this->render(
 				'pages/project/reviewer/quality_assessment',
