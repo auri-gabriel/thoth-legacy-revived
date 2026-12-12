@@ -6,6 +6,8 @@ require_once APPPATH . 'services/CodeIgniterActivityLogWriter.php';
 require_once APPPATH . 'services/CodeIgniterProjectCreationGateway.php';
 require_once APPPATH . 'services/CodeIgniterProjectProtocolGateway.php';
 require_once APPPATH . 'services/ProjectCreationService.php';
+require_once APPPATH . 'services/CodeIgniterProjectCreationSourceReader.php';
+require_once APPPATH . 'services/ProjectCreationSourceQueryService.php';
 require_once APPPATH . 'services/CodeIgniterTransactionRunner.php';
 require_once APPPATH . 'services/CodeIgniterProjectOverviewReader.php';
 require_once APPPATH . 'services/CodeIgniterProjectPlanningReader.php';
@@ -241,7 +243,9 @@ class Project_Controller extends Pattern_Controller
 			$this->logged_in();
 			$this->load->model('User_Model');
 
-			$data['projects'] = $this->User_Model->get_projects_new($this->session->email);
+			$data['projects'] = (new ProjectCreationSourceQueryService(
+				new CodeIgniterProjectCreationSourceReader($this->User_Model)
+			))->getAvailableProjects($this->session->email);
 
 			$this->render(
 				'pages/project/new',

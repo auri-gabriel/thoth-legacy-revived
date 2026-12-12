@@ -40,6 +40,8 @@ require_once APPPATH . 'services/ProjectSearchReader.php';
 require_once APPPATH . 'services/ProjectSearchQueryService.php';
 require_once APPPATH . 'services/HomeStatisticsReader.php';
 require_once APPPATH . 'services/HomeStatisticsQueryService.php';
+require_once APPPATH . 'services/ProjectCreationSourceReader.php';
+require_once APPPATH . 'services/ProjectCreationSourceQueryService.php';
 require_once APPPATH . 'services/SelectionStatusResolver.php';
 require_once APPPATH . 'services/SelectionEvaluationGateway.php';
 require_once APPPATH . 'services/CodeIgniterSelectionEvaluationGateway.php';
