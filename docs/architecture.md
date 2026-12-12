@@ -34,7 +34,7 @@ Search-term and synonym commands now use `SearchStringCommandService`. Database-
 
 User dashboard, profile, project search, home statistics, and project-creation source reads now use focused query services and CodeIgniter reader adapters. Profile updates use `UserProfileCommandService` and a persistence gateway. These boundaries preserve the existing controller payloads while keeping model calls out of the application-facing orchestration.
 
-Authentication and password-reset flows now use `AuthenticationService` and `AuthenticationGateway`. Activity logging uses the existing `ActivityLogWriter` port through the shared controller adapter. CodeIgniter models remain infrastructure adapters at these boundaries.
+Authentication and password-reset flows now use `AuthenticationService` and `AuthenticationGateway`. `AuthenticationGateway` exposes the framework-independent `UserIdentity` port, while `CodeIgniterUserIdentity` adapts the legacy user object and getter names. Activity logging uses the existing `ActivityLogWriter` port through the shared controller adapter. CodeIgniter models remain infrastructure adapters at these boundaries.
 
 Health readiness uses `HealthReadinessService` and `DatabaseAvailabilityProbe`; the CodeIgniter database object is isolated in the infrastructure adapter while the response and status-code contract remains framework-independent.
 
