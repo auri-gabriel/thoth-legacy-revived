@@ -866,7 +866,7 @@ class Quality_Model extends Pattern_Model
 		}
 
 		$calculation = (new QualityScoreCalculator())->calculate(
-			array_merge($qa_ev_not_null, $qa_ev_null),
+			$qa_ev_not_null + $qa_ev_null,
 			$weights,
 			$min_to_app,
 			$start,
@@ -929,7 +929,7 @@ class Quality_Model extends Pattern_Model
 		}
 
 		$calculation = (new QualityScoreCalculator())->calculate(
-			array_merge($qa_ev_not_null, $qa_ev_null),
+			$qa_ev_not_null + $qa_ev_null,
 			$weights,
 			$min_to_app,
 			$start,
