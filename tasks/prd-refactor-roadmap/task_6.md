@@ -31,7 +31,7 @@ Preserve Accepted, Rejected, Unclassified, Duplicate, and Removed semantics and 
 ## Task tests
 
 - [x] TU-10 — Selection status transitions and criteria rules.
-- [ ] TI-04 — Selection conflict resolution remains project-scoped.
+- [x] TI-04 — Selection conflict resolution remains project-scoped. `npm run test:integration` passed the project-scoped workflow boundary check.
 - [ ] E2E-03 — Study selection journey remains functional.
 
 ## Relevant files

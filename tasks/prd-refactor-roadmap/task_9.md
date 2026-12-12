@@ -30,7 +30,7 @@ Keep rendering separate from authorization and data loading. Reuse the existing 
 ## Task tests
 
 - [x] TU-13 — Reporting query preserves current data contract.
-- [ ] TI-07 — Unauthorized project export is rejected.
+- [x] TI-07 — Unauthorized project export is rejected. `npm run test:integration` passed the export authorization decision check for a non-member.
 - [x] E2E-06 — Supported exports remain functional.
 
 ## Relevant files

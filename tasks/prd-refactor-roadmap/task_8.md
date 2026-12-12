@@ -32,7 +32,7 @@ Preserve text, single-choice, multiple-choice, and current extraction status sem
 ## Task tests
 
 - [x] TU-12 — Extraction answer validation by question type.
-- [ ] TI-06 — Extraction eligibility uses accepted quality records.
+- [x] TI-06 — Extraction eligibility uses accepted quality records. `npm run test:integration` passed the extraction eligibility check.
 - [ ] E2E-05 — Data extraction journey remains functional.
 
 ## Relevant files

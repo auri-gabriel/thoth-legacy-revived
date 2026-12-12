@@ -34,7 +34,7 @@ Preserve current status vocabulary and the meaning of configured score weights a
 
 - [x] TU-11 — Weighted score and threshold boundary cases.
 - [x] TU-12 — Member and conflict quality evaluation orchestration.
-- [ ] TI-05 — Quality conflict resolution remains authorized and project-scoped.
+- [x] TI-05 — Quality conflict resolution remains authorized and project-scoped. `npm run test:integration` passed the project-scoped workflow boundary check.
 - [ ] E2E-04 — Quality assessment journey remains functional.
 
 ## Relevant files
