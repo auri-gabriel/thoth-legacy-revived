@@ -8,6 +8,7 @@ $forbiddenPatterns = array(
 	'/\bbase_url\s*\(/',
 	'/\$this->(?:load|input|session|db)\b/',
 	'/\bCI_[A-Za-z_]+\b/',
+	'/\b[A-Za-z][A-Za-z0-9]*_Model\b/',
 );
 
 $violations = array();
