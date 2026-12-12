@@ -23,7 +23,7 @@
 
 | Layer or check | ID | Result | Command | Notes |
 |---|---|---|---|---|
-| Unit/integration | TU-01–TU-08 | PASS | npm run validate | 21 tests, 36 assertions. |
+| Unit/integration | TU-01–TU-08 | PASS | npm run validate | CSS build, PHP syntax lint, and 21 tests with 36 assertions passed. |
 | Failure propagation | TU-02 | PASS | docker compose run --rm web composer test -- --configuration tests/missing-configuration.xml | Exit status 1 was verified in Task 1. |
 | PHP syntax | TI-01 | PASS WITH RESERVATION | docker compose run --rm web sh -c 'find application ... php -l' | All application sources pass when the known legacy bundled vendor tree is excluded. |
 | Liveness HTTP | TI-02 | PASS | curl -i http://localhost:8080/health | HTTP 200, application/json. |

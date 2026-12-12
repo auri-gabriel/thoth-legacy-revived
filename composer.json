@@ -19,6 +19,7 @@
 	},
 	"scripts": {
 		"test": "phpunit --configuration phpunit.xml.dist",
+		"lint": "find application -path application/third_party/vendor -prune -o -type f -name '*.php' -print0 | xargs -0 -n1 php -l && php -l readiness.php",
 		"test:coverage": [
 			"@putenv XDEBUG_MODE=coverage",
 			"phpunit --color=always --coverage-text --configuration tests/travis/sqlite.phpunit.xml"

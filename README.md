@@ -122,10 +122,16 @@ Run the project validation command from the repository root:
 npm run validate
 ```
 
-This command builds the CSS and runs the PHP test suite in the Docker `web` service. Run only the PHP tests with:
+This command builds the CSS, runs PHP syntax validation, and runs the PHP test suite in the Docker `web` service. The syntax check excludes only the tracked legacy vendor tree documented in the operations runbook. Run only the PHP tests with:
 
 ```sh
 npm test
+```
+
+Run only the PHP syntax check with:
+
+```sh
+npm run lint
 ```
 
 The host environment does not need PHP or Composer installed. Docker is required for PHP validation. The PHPUnit configuration is stored in `phpunit.xml.dist`, and project tests are stored in `tests/`.
