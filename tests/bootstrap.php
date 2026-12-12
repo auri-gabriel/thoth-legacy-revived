@@ -104,5 +104,7 @@ require_once APPPATH . 'services/SearchStringGenerationGateway.php';
 require_once APPPATH . 'services/SearchStringGenerationService.php';
 require_once APPPATH . 'services/ProjectConductingTabReader.php';
 require_once APPPATH . 'services/ProjectConductingTabQueryService.php';
+require_once APPPATH . 'services/ImportCommandGateway.php';
+require_once APPPATH . 'services/ImportCommandService.php';
 require_once APPPATH . 'services/HealthResponse.php';
 require_once APPPATH . 'services/exports/LatexExportDataService.php';
