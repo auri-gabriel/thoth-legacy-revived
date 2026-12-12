@@ -19,6 +19,8 @@ Move extraction answer validation, status transitions, eligibility, and question
 
 ## Implementation details
 
+Extraction planning CRUD commands are now isolated behind `ExtractionPlanningCommandService`; integration and end-to-end verification remain outstanding.
+
 Preserve text, single-choice, multiple-choice, and current extraction status semantics.
 
 ## Related acceptance criteria
