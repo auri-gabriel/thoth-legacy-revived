@@ -46,6 +46,8 @@ require_once APPPATH . 'services/ProjectCreationSourceQueryService.php';
 require_once APPPATH . 'services/AuthenticationGateway.php';
 require_once APPPATH . 'services/AuthenticationService.php';
 require_once APPPATH . 'services/CodeIgniterAuthenticationGateway.php';
+require_once APPPATH . 'services/DatabaseAvailabilityProbe.php';
+require_once APPPATH . 'services/HealthReadinessService.php';
 require_once APPPATH . 'services/SelectionStatusResolver.php';
 require_once APPPATH . 'services/SelectionEvaluationGateway.php';
 require_once APPPATH . 'services/CodeIgniterSelectionEvaluationGateway.php';
