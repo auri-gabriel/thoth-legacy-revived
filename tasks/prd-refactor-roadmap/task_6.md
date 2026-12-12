@@ -20,7 +20,7 @@ Move study-selection authorization, criteria evaluation, status transitions, not
 
 ## Implementation details
 
-Preserve Accepted, Rejected, Unclassified, Duplicate, and Removed semantics and existing role permissions. Project-scoped integration verification passes; the browser journey remains outstanding.
+Preserve Accepted, Rejected, Unclassified, Duplicate, and Removed semantics and existing role permissions. Project-scoped integration verification and the isolated browser journey pass.
 
 ## Related acceptance criteria
 
@@ -32,7 +32,7 @@ Preserve Accepted, Rejected, Unclassified, Duplicate, and Removed semantics and 
 
 - [x] TU-10 — Selection status transitions and criteria rules.
 - [x] TI-04 — Selection conflict resolution remains project-scoped. `npm run test:integration` passed the project-scoped workflow boundary check.
-- [ ] E2E-03 — Study selection journey remains functional.
+- [x] E2E-03 — Study selection journey remains functional. The isolated project 89 browser journey imported one synthetic paper, selected the inclusion criterion, and observed `Accepted`.
 
 ## Relevant files
 

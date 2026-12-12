@@ -20,7 +20,7 @@ Move quality scoring, thresholds, member evaluations, status transitions, and co
 
 ## Implementation details
 
-Quality planning CRUD commands are now isolated behind `QualityPlanningCommandService`; authorized project-scoped integration verification passes, while the browser journey remains outstanding.
+Quality planning CRUD commands are now isolated behind `QualityPlanningCommandService`; authorized project-scoped integration verification and the isolated browser journey pass.
 
 Preserve current status vocabulary and the meaning of configured score weights and thresholds until product decisions approve changes.
 
@@ -35,7 +35,7 @@ Preserve current status vocabulary and the meaning of configured score weights a
 - [x] TU-11 — Weighted score and threshold boundary cases.
 - [x] TU-12 — Member and conflict quality evaluation orchestration.
 - [x] TI-05 — Quality conflict resolution remains authorized and project-scoped. `npm run test:integration` passed the project-scoped workflow boundary check.
-- [ ] E2E-04 — Quality assessment journey remains functional.
+- [x] E2E-04 — Quality assessment journey remains functional. The isolated project 89 browser journey selected the `Yes` score for Q1 and observed `Accepted` with a valid JSON response.
 
 ## Relevant files
 

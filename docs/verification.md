@@ -10,8 +10,8 @@ The current modernization branch passed `npm run validate` on 2026-12-12.
 - The application boundary check passed. It rejects framework globals in non-CodeIgniter services and direct model method calls from controllers.
 - PHP syntax validation passed for the application.
 - PHPUnit passed 95 tests and 168 assertions.
-- `npm run test:integration` passed. It created project 82 through the real model and service boundary, verified the project and owner membership inside the transaction, and rolled the transaction back.
-- The same integration command passed the workflow boundary check. It verified project-scoped selection and quality conflict reads, accepted-quality extraction eligibility, and authorization rejection for a non-member.
+- `npm run test:integration` passed. It created project 90 through the real model and service boundary, verified the project and owner membership inside the transaction, and rolled the transaction back.
+- The same integration command passed the workflow boundary check for project 9 and paper 2525. It verified project-scoped selection and quality conflict reads, accepted-quality extraction eligibility, and authorization rejection for a non-member.
 - Existing unit coverage characterizes selection status and evaluation, quality scoring and evaluation, and extraction answer/status behavior through focused service and resolver tests.
 
 The production image build also completed successfully with:
@@ -37,10 +37,10 @@ An authenticated seeded browser session opened restored QA fixture project 87 an
 
 The conducting tabs returned HTTP 200 from their AJAX endpoints:
 
-- `/projects/conducting/import-studies?id=79`
-- `/projects/conducting/study-selection?id=79`
-- `/projects/conducting/quality-assessment?id=79`
-- `/projects/conducting/data-extraction?id=79`
+- `/projects/conducting/import-studies?id=87`
+- `/projects/conducting/study-selection?id=87`
+- `/projects/conducting/quality-assessment?id=87`
+- `/projects/conducting/data-extraction?id=87`
 
 The browser reported zero console errors during tab navigation.
 
@@ -48,11 +48,14 @@ The QA fixture used for earlier browser checks was replaced by equivalent projec
 
 The authenticated `/projects/new` page rendered the project creation form with required Title, Description, and Objectives fields. Submitting the empty form was blocked by browser validation and kept the user on the form without console errors. This is form smoke coverage, not a full mutation E2E journey.
 
-An authenticated browser journey created temporary project 86, verified the redirect to its overview and owner access, then deleted it through the dashboard confirmation flow. A read-only database check confirmed that project 86, its membership, and its activity records were removed. This verifies project creation E2E coverage; selection, quality, and extraction mutation journeys remain outstanding.
+An authenticated browser journey created temporary project 86, verified the redirect to its overview and owner access, then deleted it through the dashboard confirmation flow. A read-only database check confirmed that project 86, its membership, and its activity records were removed.
+
+A second isolated browser journey created temporary project 89 and completed the planning prerequisites through the UI, imported one synthetic BibTeX paper, accepted it in study selection, scored it in quality assessment, and saved a text extraction answer. The quality evaluation returned valid JSON and the extraction row changed to `Done`. The journey also verified the progress-boundary fix for persisted values such as `100.00`. Project 89 was then deleted through its exact dashboard row; a read-only database check confirmed zero project, membership, database, bibliography, paper, and activity rows remain.
+
+The journey exposed and fixed two compatibility defects: conducting views compared formatted progress strings too strictly, and quality evaluation reindexed sparse question IDs with `array_merge()`, producing a PHP warning and invalid JSON. The fixes preserve the existing status and scoring contracts.
 
 ## Limitations and outstanding work
 
-- The smoke verification does not replace full mutation journeys for project creation, study selection, quality assessment, and data extraction.
 - Integration fixtures for transaction rollback, project scoping, and eligibility rules are not yet part of the PHPUnit suite.
 - PHPStan or Psalm is not configured. A baseline must be established before deeper static analysis can be enforced.
 - Persistence access remains in explicit CodeIgniter adapters for authentication and activity logging; application controllers no longer call those models directly.
