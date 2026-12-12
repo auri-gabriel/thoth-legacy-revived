@@ -2,6 +2,8 @@
 defined('BASEPATH') or exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
+require_once APPPATH . 'services/CodeIgniterProjectConductingTabReader.php';
+require_once APPPATH . 'services/ProjectConductingTabQueryService.php';
 
 /**
  * Handles AJAX requests for each tab on the Conducting page.
@@ -37,9 +39,7 @@ class Project_Conducting_Controller extends Pattern_Controller
 		try {
 			$this->load_project_model_for_tab($id);
 
-			$data['project']    = $this->Project_Model->get_project_selection($id);
-			$data['bib']        = $this->Project_Model->get_name_bibs($id);
-			$data['num_papers'] = $this->Project_Model->get_num_papers($id);
+			$data = $this->tab_query_service()->getImportTab((int) $id);
 
 			$this->render(
 				'pages/project/conducting/tabs/tab_import_studies',
@@ -60,9 +60,7 @@ class Project_Conducting_Controller extends Pattern_Controller
 		try {
 			$this->load_project_model_for_tab($id);
 
-			$data['project']      = $this->Project_Model->get_project_selection($id);
-			$data['count_papers'] = $this->Project_Model->count_papers_sel_by_user($id);
-			$data['criterias']    = $this->Project_Model->get_evaluation_selection($id);
+			$data = $this->tab_query_service()->getSelectionTab((int) $id);
 
 			$this->render(
 				'pages/project/conducting/tabs/tab_study_selection',
@@ -83,9 +81,7 @@ class Project_Conducting_Controller extends Pattern_Controller
 		try {
 			$this->load_project_model_for_tab($id);
 
-			$data['project_quality']  = $this->Project_Model->get_project_quality($id);
-			$data['count_papers_qa']  = $this->Project_Model->count_papers_qa_by_user($id);
-			$data['qas_score']        = $this->Project_Model->get_evaluation_qa($id);
+			$data = $this->tab_query_service()->getQualityTab((int) $id);
 
 			$this->render(
 				'pages/project/conducting/tabs/tab_quality_assessment',
@@ -106,8 +102,7 @@ class Project_Conducting_Controller extends Pattern_Controller
 		try {
 			$this->load_project_model_for_tab($id);
 
-			$data['project']      = $this->Project_Model->get_project_extraction($id);
-			$data['count_papers'] = $this->Project_Model->count_papers_extraction($id);
+			$data = $this->tab_query_service()->getExtractionTab((int) $id);
 
 			$this->render(
 				'pages/project/conducting/tabs/tab_data_extraction',
@@ -116,5 +111,12 @@ class Project_Conducting_Controller extends Pattern_Controller
 		} catch (Exception $e) {
 			$this->render_ajax_error($e);
 		}
+	}
+
+	private function tab_query_service(): ProjectConductingTabQueryService
+	{
+		return new ProjectConductingTabQueryService(
+			new CodeIgniterProjectConductingTabReader($this->Project_Model)
+		);
 	}
 }
