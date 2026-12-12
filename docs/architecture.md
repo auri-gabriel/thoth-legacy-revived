@@ -20,6 +20,8 @@ Study-selection status evaluation now uses `SelectionStatusResolver`, which is f
 
 Criteria evaluation now uses `SelectionEvaluationService` and `SelectionEvaluationGateway`. The service coordinates select/deselect persistence, status resolution, and conditional status persistence. HTTP and activity-log handling remain in the controller; bulk status changes and conflict queries remain legacy paths.
 
+Selection status, bulk status, conflict resolution, and note updates now use `SelectionCommandService` and `SelectionCommandGateway`. The CodeIgniter gateway adapts the existing model persistence methods while the controller retains authorization, logging, and response handling.
+
 Quality score calculation now uses `QualityScoreCalculator` for weighted scores, per-question minimums, project minimums, and incomplete-answer status. `Quality_Model` remains responsible for loading answers and persisting the calculated result.
 
 Quality evaluation commands now use `QualityEvaluationService` and `QualityEvaluationGateway`. The service coordinates member and conflict score selection, calculation, and member status checks while preserving the existing controller response and activity-log behavior.

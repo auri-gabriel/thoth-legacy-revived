@@ -6,6 +6,8 @@ require_once APPPATH . 'controllers/Pattern_Controller.php';
 require_once APPPATH . 'services/SelectionStatusResolver.php';
 require_once APPPATH . 'services/CodeIgniterSelectionEvaluationGateway.php';
 require_once APPPATH . 'services/SelectionEvaluationService.php';
+require_once APPPATH . 'services/CodeIgniterSelectionCommandGateway.php';
+require_once APPPATH . 'services/SelectionCommandService.php';
 
 class Selection_Controller extends Pattern_Controller
 {
@@ -22,7 +24,7 @@ class Selection_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Selection_Model");
-			$this->Selection_Model->edit_status_selection($id_paper, $status, $id_project);
+			$this->command_service()->editStatus($id_paper, $status, $id_project);
 
 			$activity = "Edited status selection to paper " . $id_paper;
 			$this->insert_log($activity, 3, $id_project);
@@ -44,7 +46,7 @@ class Selection_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Selection_Model");
-			$this->Selection_Model->edit_status_selection_papers($ids_paper, $status, $id_project);
+			$this->command_service()->editStatusForPapers($ids_paper, $status, $id_project);
 
 			$activity = "Edited status selection " . sizeof($ids_paper) . " papers";
 			$this->insert_log($activity, 3, $id_project);
@@ -67,7 +69,7 @@ class Selection_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Selection_Model");
-			$this->Selection_Model->edit_status_paper($id_paper, $status, $id_project);
+			$this->command_service()->resolveConflict($id_paper, $status, $id_project);
 
 			$activity = "Resolved conflict to paper " . $id_paper;
 			$this->insert_log($activity, 3, $id_project);
@@ -119,7 +121,7 @@ class Selection_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 2, 3, 4));
 
 			$this->load->model("Selection_Model");
-			$this->Selection_Model->update_note_selection($id_paper, $note, $id_project);
+			$this->command_service()->updateNote($id_paper, $note, $id_project);
 
 			$activity = "Update note to paper " . $id_paper;
 			$this->insert_log($activity, 3, $id_project);
@@ -170,5 +172,12 @@ class Selection_Controller extends Pattern_Controller
 			$this->session->set_flashdata('error', $e->getMessage());
 			redirect(base_url());
 		}
+	}
+
+	private function command_service(): SelectionCommandService
+	{
+		return new SelectionCommandService(
+			new CodeIgniterSelectionCommandGateway($this->Selection_Model)
+		);
 	}
 }

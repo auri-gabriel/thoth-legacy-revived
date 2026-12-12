@@ -14,7 +14,7 @@ Move study-selection authorization, criteria evaluation, status transitions, not
 
 - [ ] 6.1 Add characterization coverage for current selection behavior.
 - [x] 6.2 Extract selection status and eligibility rules.
-- [ ] 6.3 Extract selection commands and queries.
+- [x] 6.3 Extract selection commands and queries.
 - [x] 6.4 Update controllers and preserve AJAX responses.
 - [x] 6.5 Run regression and integration verification.
 
