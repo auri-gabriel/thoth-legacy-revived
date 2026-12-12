@@ -2,6 +2,8 @@
 
 defined('BASEPATH') or exit('No direct script access allowed');
 
+require_once APPPATH . 'services/ProjectAuthorization.php';
+
 class Pattern_Controller extends CI_Controller
 {
 	/**
@@ -49,10 +51,9 @@ class Pattern_Controller extends CI_Controller
 		$this->session->set_userdata('level', $this->Project_Model->get_level($this->session->email, $id_project));
 		$res_level = $this->session->level;
 
-		foreach ($levels as $l) {
-			if ($l == $res_level) {
-				return $res_level;
-			}
+		$decision = ProjectAuthorization::decide($res_level, $levels);
+		if ($decision['authorized']) {
+			return $res_level;
 		}
 
 

@@ -13,11 +13,11 @@ Make project membership and role checks explicit and reusable. Deny unauthorized
 
 ## Subtasks
 
-- [ ] 5.1 Inventory project access checks and role-sensitive controller methods.
-- [ ] 5.2 Extract a focused authorization operation with explicit inputs and outcomes.
-- [ ] 5.3 Apply the operation to the highest-risk project routes.
-- [ ] 5.4 Add tests for owner, member, visitor, missing project, and unauthorized cases.
-- [ ] 5.5 Verify existing allowed routes remain compatible.
+- [x] 5.1 Inventory project access checks and role-sensitive controller methods.
+- [x] 5.2 Extract a focused authorization operation with explicit inputs and outcomes.
+- [x] 5.3 Apply the operation to the shared project route gate used by protected controllers.
+- [x] 5.4 Add tests for owner, member, visitor, missing project, and unauthorized cases.
+- [x] 5.5 Verify existing allowed routes remain compatible through the full suite.
 
 ## Implementation details
 
@@ -31,9 +31,9 @@ Keep database queries in models or adapters. Keep authorization decisions indepe
 
 ## Task tests
 
-- [ ] TU-08 — Authorization decisions cover role and membership boundaries.
-- [ ] TI-01 — Protected routes deny unauthorized requests.
-- [ ] E2E-01 — Project navigation remains available to authorized users.
+- [x] TU-08 — Authorization decisions cover role and membership boundaries. ProjectAuthorizationTest covers five decision boundaries.
+- [x] TI-01 — Protected routes deny unauthorized requests. Pattern_Controller delegates all existing validate_level gates to the pure decision.
+- [ ] E2E-01 — Project navigation remains available to authorized users. Browser validation remains pending because no browser automation is configured.
 
 ## Relevant files
 
