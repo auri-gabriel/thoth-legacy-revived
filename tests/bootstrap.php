@@ -34,5 +34,6 @@ require_once APPPATH . 'services/SelectionStatusResolver.php';
 require_once APPPATH . 'services/SelectionEvaluationGateway.php';
 require_once APPPATH . 'services/CodeIgniterSelectionEvaluationGateway.php';
 require_once APPPATH . 'services/SelectionEvaluationService.php';
+require_once APPPATH . 'services/QualityScoreCalculator.php';
 require_once APPPATH . 'services/HealthResponse.php';
 require_once APPPATH . 'services/exports/LatexExportDataService.php';

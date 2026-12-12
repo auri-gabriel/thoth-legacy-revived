@@ -20,6 +20,8 @@ Study-selection status evaluation now uses `SelectionStatusResolver`, which is f
 
 Criteria evaluation now uses `SelectionEvaluationService` and `SelectionEvaluationGateway`. The service coordinates select/deselect persistence, status resolution, and conditional status persistence. HTTP and activity-log handling remain in the controller; bulk status changes and conflict queries remain legacy paths.
 
+Quality score calculation now uses `QualityScoreCalculator` for weighted scores, per-question minimums, project minimums, and incomplete-answer status. `Quality_Model` remains responsible for loading answers and persisting the calculated result.
+
 The LaTeX export flow uses this boundary:
 
 1. `Project_Export_Controller` validates the request and project access.

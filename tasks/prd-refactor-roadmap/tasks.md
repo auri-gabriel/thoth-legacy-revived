@@ -8,7 +8,7 @@
 - [ ] 4.0 Extract project creation and protocol copying use cases (partial: protocol and creation orchestration extracted; transaction and integration verification remain)
 - [ ] 5.0 Extract project planning query services (implementation complete; browser verification remains)
 - [ ] 6.0 Extract study selection workflow rules (partial: criteria evaluation extracted; remaining commands and conflict workflow remain)
-- [ ] 7.0 Extract quality assessment workflow rules
+- [ ] 7.0 Extract quality assessment workflow rules (partial: score calculator extracted; evaluation persistence and conflicts remain)
 - [ ] 8.0 Extract data extraction workflow rules
 - [ ] 9.0 Extract reporting and export query preparation
 - [ ] 10.0 Remove obsolete orchestration and complete modernization verification
