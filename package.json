@@ -10,7 +10,8 @@
 		"test": "npm run test:php",
 		"test:php": "docker compose run --rm web composer test",
 		"lint": "docker compose run --rm web composer lint",
-		"validate": "npm run build-css && npm run lint && npm test",
+		"dependency-check": "docker compose run --rm web composer validate --strict && docker compose run --rm web composer audit --locked",
+		"validate": "npm run build-css && npm run dependency-check && npm run lint && npm test",
 		"build-css": "sass --load-path=node_modules assets/scss/main.scss assets/css/theme.css --no-source-map --style=compressed",
 		"watch-scss": "sass --load-path=node_modules --watch assets/scss/main.scss:assets/css/theme.css --no-source-map --style=compressed"
 	},
