@@ -3,8 +3,8 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/ProjectExportReader.php';
-require_once __DIR__ . '/exports/LatexExportDataService.php';
-require_once __DIR__ . '/exports/CodeIgniterLatexExportDataReader.php';
+require_once __DIR__ . '/../../exports/LatexExportDataService.php';
+require_once __DIR__ . '/../../exports/CodeIgniterLatexExportDataReader.php';
 
 final class CodeIgniterProjectExportReader implements ProjectExportReader
 {

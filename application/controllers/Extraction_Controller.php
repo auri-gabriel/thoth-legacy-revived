@@ -2,15 +2,15 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
-require_once APPPATH . 'services/CodeIgniterExtractionAnswerGateway.php';
-require_once APPPATH . 'services/ExtractionAnswerService.php';
-require_once APPPATH . 'services/CodeIgniterExtractionPaperReader.php';
-require_once APPPATH . 'services/ExtractionPaperQueryService.php';
-require_once APPPATH . 'services/CodeIgniterExtractionStatusGateway.php';
-require_once APPPATH . 'services/ExtractionStatusService.php';
-require_once APPPATH . 'services/CodeIgniterActivityLogWriter.php';
-require_once APPPATH . 'services/CodeIgniterExtractionPlanningCommandGateway.php';
-require_once APPPATH . 'services/ExtractionPlanningCommandService.php';
+require_once APPPATH . 'services/extraction/CodeIgniterExtractionAnswerGateway.php';
+require_once APPPATH . 'services/extraction/ExtractionAnswerService.php';
+require_once APPPATH . 'services/extraction/CodeIgniterExtractionPaperReader.php';
+require_once APPPATH . 'services/extraction/ExtractionPaperQueryService.php';
+require_once APPPATH . 'services/extraction/CodeIgniterExtractionStatusGateway.php';
+require_once APPPATH . 'services/extraction/ExtractionStatusService.php';
+require_once APPPATH . 'services/shared/CodeIgniterActivityLogWriter.php';
+require_once APPPATH . 'services/extraction/CodeIgniterExtractionPlanningCommandGateway.php';
+require_once APPPATH . 'services/extraction/ExtractionPlanningCommandService.php';
 
 class Extraction_Controller extends Pattern_Controller
 {

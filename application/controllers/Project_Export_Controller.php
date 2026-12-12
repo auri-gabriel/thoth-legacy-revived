@@ -6,8 +6,8 @@ require_once APPPATH . 'services/exports/LatexExportService.php';
 require_once APPPATH . 'services/exports/LatexExportDataService.php';
 require_once APPPATH . 'services/exports/BibExportService.php';
 require_once APPPATH . 'services/exports/DocxExportService.php';
-require_once APPPATH . 'services/CodeIgniterProjectExportReader.php';
-require_once APPPATH . 'services/ProjectExportQueryService.php';
+require_once APPPATH . 'services/project/export/CodeIgniterProjectExportReader.php';
+require_once APPPATH . 'services/project/export/ProjectExportQueryService.php';
 
 /**
 * Handles all project export actions: DOCX, LaTeX, and BibTeX.

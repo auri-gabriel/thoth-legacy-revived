@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/AuthenticationGateway.php';
-require_once __DIR__ . '/CodeIgniterUserIdentity.php';
+require_once __DIR__ . '/../user/CodeIgniterUserIdentity.php';
 
 final class CodeIgniterAuthenticationGateway implements AuthenticationGateway
 {

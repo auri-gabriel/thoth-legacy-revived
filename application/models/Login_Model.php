@@ -1,7 +1,7 @@
 <?php
 defined('BASEPATH') or exit('No direct script access allowed');
 
-require_once APPPATH . 'services/PasswordVerifier.php';
+require_once APPPATH . 'services/authentication/PasswordVerifier.php';
 
 class Login_Model extends CI_Model
 {

@@ -3,15 +3,15 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
-require_once APPPATH . 'services/SelectionStatusResolver.php';
-require_once APPPATH . 'services/CodeIgniterSelectionEvaluationGateway.php';
-require_once APPPATH . 'services/SelectionEvaluationService.php';
-require_once APPPATH . 'services/CodeIgniterSelectionCommandGateway.php';
-require_once APPPATH . 'services/SelectionCommandService.php';
-require_once APPPATH . 'services/CodeIgniterSelectionConflictReader.php';
-require_once APPPATH . 'services/SelectionConflictQueryService.php';
-require_once APPPATH . 'services/CodeIgniterSelectionPaperReader.php';
-require_once APPPATH . 'services/SelectionPaperQueryService.php';
+require_once APPPATH . 'services/selection/SelectionStatusResolver.php';
+require_once APPPATH . 'services/selection/CodeIgniterSelectionEvaluationGateway.php';
+require_once APPPATH . 'services/selection/SelectionEvaluationService.php';
+require_once APPPATH . 'services/selection/CodeIgniterSelectionCommandGateway.php';
+require_once APPPATH . 'services/selection/SelectionCommandService.php';
+require_once APPPATH . 'services/selection/CodeIgniterSelectionConflictReader.php';
+require_once APPPATH . 'services/selection/SelectionConflictQueryService.php';
+require_once APPPATH . 'services/selection/CodeIgniterSelectionPaperReader.php';
+require_once APPPATH . 'services/selection/SelectionPaperQueryService.php';
 
 class Selection_Controller extends Pattern_Controller
 {

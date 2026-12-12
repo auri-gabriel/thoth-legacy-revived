@@ -2,8 +2,8 @@
 defined('BASEPATH') or exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
-require_once APPPATH . 'services/CodeIgniterProjectConductingTabReader.php';
-require_once APPPATH . 'services/ProjectConductingTabQueryService.php';
+require_once APPPATH . 'services/project/conducting/CodeIgniterProjectConductingTabReader.php';
+require_once APPPATH . 'services/project/conducting/ProjectConductingTabQueryService.php';
 
 /**
  * Handles AJAX requests for each tab on the Conducting page.

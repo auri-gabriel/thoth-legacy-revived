@@ -2,11 +2,11 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
-require_once APPPATH . 'services/CodeIgniterActivityLogWriter.php';
-require_once APPPATH . 'services/CodeIgniterSearchStringCommandGateway.php';
-require_once APPPATH . 'services/SearchStringCommandService.php';
-require_once APPPATH . 'services/CodeIgniterSearchStringGenerationGateway.php';
-require_once APPPATH . 'services/SearchStringGenerationService.php';
+require_once APPPATH . 'services/shared/CodeIgniterActivityLogWriter.php';
+require_once APPPATH . 'services/search/CodeIgniterSearchStringCommandGateway.php';
+require_once APPPATH . 'services/search/SearchStringCommandService.php';
+require_once APPPATH . 'services/search/CodeIgniterSearchStringGenerationGateway.php';
+require_once APPPATH . 'services/search/SearchStringGenerationService.php';
 
 class Search_String_Controller extends Pattern_Controller
 {

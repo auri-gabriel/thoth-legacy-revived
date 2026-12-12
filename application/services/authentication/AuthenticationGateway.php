@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/UserIdentity.php';
+require_once __DIR__ . '/../user/UserIdentity.php';
 
 interface AuthenticationGateway
 {

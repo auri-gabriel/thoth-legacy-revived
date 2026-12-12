@@ -2,17 +2,17 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
-require_once APPPATH . 'services/CodeIgniterQualityEvaluationGateway.php';
-require_once APPPATH . 'services/QualityEvaluationService.php';
-require_once APPPATH . 'services/CodeIgniterQualityCommandGateway.php';
-require_once APPPATH . 'services/QualityCommandService.php';
-require_once APPPATH . 'services/CodeIgniterActivityLogWriter.php';
-require_once APPPATH . 'services/CodeIgniterQualityPlanningCommandGateway.php';
-require_once APPPATH . 'services/QualityPlanningCommandService.php';
-require_once APPPATH . 'services/CodeIgniterQualityConflictReader.php';
-require_once APPPATH . 'services/QualityConflictQueryService.php';
-require_once APPPATH . 'services/CodeIgniterQualityPaperReader.php';
-require_once APPPATH . 'services/QualityPaperQueryService.php';
+require_once APPPATH . 'services/quality/CodeIgniterQualityEvaluationGateway.php';
+require_once APPPATH . 'services/quality/QualityEvaluationService.php';
+require_once APPPATH . 'services/quality/CodeIgniterQualityCommandGateway.php';
+require_once APPPATH . 'services/quality/QualityCommandService.php';
+require_once APPPATH . 'services/shared/CodeIgniterActivityLogWriter.php';
+require_once APPPATH . 'services/quality/CodeIgniterQualityPlanningCommandGateway.php';
+require_once APPPATH . 'services/quality/QualityPlanningCommandService.php';
+require_once APPPATH . 'services/quality/CodeIgniterQualityConflictReader.php';
+require_once APPPATH . 'services/quality/QualityConflictQueryService.php';
+require_once APPPATH . 'services/quality/CodeIgniterQualityPaperReader.php';
+require_once APPPATH . 'services/quality/QualityPaperQueryService.php';
 
 class Quality_Controller extends Pattern_Controller
 {

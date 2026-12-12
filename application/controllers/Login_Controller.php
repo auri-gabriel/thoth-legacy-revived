@@ -2,9 +2,9 @@
 defined('BASEPATH') or exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
-require_once APPPATH . 'services/PasswordVerifier.php';
-require_once APPPATH . 'services/AuthenticationService.php';
-require_once APPPATH . 'services/CodeIgniterAuthenticationGateway.php';
+require_once APPPATH . 'services/authentication/PasswordVerifier.php';
+require_once APPPATH . 'services/authentication/AuthenticationService.php';
+require_once APPPATH . 'services/authentication/CodeIgniterAuthenticationGateway.php';
 
 /**
  * @property CI_Loader $load

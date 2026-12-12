@@ -2,12 +2,12 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/ActivityLogWriter.php';
+require_once __DIR__ . '/shared/ActivityLogWriter.php';
 require_once __DIR__ . '/CreateProjectInput.php';
 require_once __DIR__ . '/ProjectCreationGateway.php';
 require_once __DIR__ . '/ProjectProtocolService.php';
 require_once __DIR__ . '/ProjectProtocolCopier.php';
-require_once __DIR__ . '/TransactionRunner.php';
+require_once __DIR__ . '/shared/TransactionRunner.php';
 
 final class ProjectCreationService
 {

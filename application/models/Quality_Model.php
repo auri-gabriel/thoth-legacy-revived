@@ -2,7 +2,7 @@
 
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-require_once APPPATH . 'services/QualityScoreCalculator.php';
+require_once APPPATH . 'services/quality/QualityScoreCalculator.php';
 
 class Quality_Model extends Pattern_Model
 {

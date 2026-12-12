@@ -2,13 +2,13 @@
 defined('BASEPATH') or exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
-require_once APPPATH . 'services/PasswordVerifier.php';
-require_once APPPATH . 'services/CodeIgniterUserDashboardReader.php';
-require_once APPPATH . 'services/UserDashboardQueryService.php';
-require_once APPPATH . 'services/CodeIgniterUserProfileReader.php';
-require_once APPPATH . 'services/UserProfileQueryService.php';
-require_once APPPATH . 'services/CodeIgniterUserProfileCommandGateway.php';
-require_once APPPATH . 'services/UserProfileCommandService.php';
+require_once APPPATH . 'services/authentication/PasswordVerifier.php';
+require_once APPPATH . 'services/user/CodeIgniterUserDashboardReader.php';
+require_once APPPATH . 'services/user/UserDashboardQueryService.php';
+require_once APPPATH . 'services/user/CodeIgniterUserProfileReader.php';
+require_once APPPATH . 'services/user/UserProfileQueryService.php';
+require_once APPPATH . 'services/user/CodeIgniterUserProfileCommandGateway.php';
+require_once APPPATH . 'services/user/UserProfileCommandService.php';
 
 /**
  * @property User_Model $User_Model

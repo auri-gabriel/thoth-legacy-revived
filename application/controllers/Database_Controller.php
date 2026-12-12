@@ -2,7 +2,7 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
-require_once APPPATH . 'services/CodeIgniterActivityLogWriter.php';
+require_once APPPATH . 'services/shared/CodeIgniterActivityLogWriter.php';
 require_once APPPATH . 'services/CodeIgniterDatabaseCommandGateway.php';
 require_once APPPATH . 'services/DatabaseCommandService.php';
 

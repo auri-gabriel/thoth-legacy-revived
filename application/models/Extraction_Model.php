@@ -2,7 +2,7 @@
 
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-require_once APPPATH . 'services/ExtractionStatusResolver.php';
+require_once APPPATH . 'services/extraction/ExtractionStatusResolver.php';
 
 class Extraction_Model extends Pattern_Model
 {

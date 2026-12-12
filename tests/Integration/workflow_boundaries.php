@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../../application/services/ProjectAccessService.php';
 require_once __DIR__ . '/../../application/services/CodeIgniterProjectMembershipReader.php';
-require_once __DIR__ . '/../../application/services/SelectionConflictReader.php';
-require_once __DIR__ . '/../../application/services/CodeIgniterSelectionConflictReader.php';
-require_once __DIR__ . '/../../application/services/SelectionConflictQueryService.php';
-require_once __DIR__ . '/../../application/services/QualityConflictReader.php';
-require_once __DIR__ . '/../../application/services/CodeIgniterQualityConflictReader.php';
-require_once __DIR__ . '/../../application/services/QualityConflictQueryService.php';
+require_once __DIR__ . '/../../application/services/selection/SelectionConflictReader.php';
+require_once __DIR__ . '/../../application/services/selection/CodeIgniterSelectionConflictReader.php';
+require_once __DIR__ . '/../../application/services/selection/SelectionConflictQueryService.php';
+require_once __DIR__ . '/../../application/services/quality/QualityConflictReader.php';
+require_once __DIR__ . '/../../application/services/quality/CodeIgniterQualityConflictReader.php';
+require_once __DIR__ . '/../../application/services/quality/QualityConflictQueryService.php';
 
 ob_start();
 $_SERVER['REQUEST_URI'] = '/health';

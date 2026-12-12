@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-require_once __DIR__ . '/ActivityLogWriter.php';
+require_once __DIR__ . '/shared/ActivityLogWriter.php';
 require_once __DIR__ . '/OverallCommandGateway.php';
 
 final class OverallCommandService

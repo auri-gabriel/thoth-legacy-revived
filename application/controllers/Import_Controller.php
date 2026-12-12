@@ -1,7 +1,7 @@
 <?php
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
-require_once APPPATH . 'services/CodeIgniterActivityLogWriter.php';
+require_once APPPATH . 'services/shared/CodeIgniterActivityLogWriter.php';
 require_once APPPATH . 'services/CodeIgniterImportCommandGateway.php';
 require_once APPPATH . 'services/ImportCommandService.php';
 
