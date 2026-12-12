@@ -46,6 +46,8 @@ The export flow uses `ProjectExportQueryService` and `ProjectExportReader` for d
 
 The query boundary preserves the existing export data shape. It does not change authorization or rendering behaviour.
 
+DOCX export resolves the template from the local filesystem, uses a writable temporary output path when the application export directory is not writable, and streams the generated document as an attachment. The bundled PHPWord ZIP adapter now passes an explicit zero flags value for PHP 8.1 compatibility.
+
 This extraction preserves existing route names, response generation, and model method contracts. It also makes the section-to-data mapping testable without a database.
 
 ## Trade-off

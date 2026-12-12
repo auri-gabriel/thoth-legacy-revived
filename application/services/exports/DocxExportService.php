@@ -26,7 +26,8 @@ class DocxExportService
     {
         require_once APPPATH . 'third_party/vendor/autoload.php';
 
-        $tpl = new \PhpOffice\PhpWord\TemplateProcessor(base_url('export/template.docx'));
+		$templatePath = (defined('FCPATH') ? FCPATH : dirname(__DIR__, 2) . '/') . 'export/template.docx';
+		$tpl = new \PhpOffice\PhpWord\TemplateProcessor($templatePath);
 
         $this->fill_basic_info($tpl, $project);
         $this->fill_members($tpl, $project->get_members());
@@ -39,7 +40,10 @@ class DocxExportService
         $this->fill_quality($tpl, $project);
         $this->fill_extraction_questions($tpl, $project->get_questions_extraction());
 
-        $path = './export/P' . $id_project . '.docx';
+		$path = (defined('FCPATH') ? FCPATH : './') . 'export/P' . $id_project . '.docx';
+		if (!is_writable(dirname($path))) {
+			$path = rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . 'P' . $id_project . '.docx';
+		}
         $tpl->saveAs($path);
 
         return $path;

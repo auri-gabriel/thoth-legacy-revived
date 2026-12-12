@@ -42,7 +42,15 @@ class Project_Export_Controller extends Pattern_Controller
 			$project = $query->getDocxProject((int) $id_project);
 
 			$service = new DocxExportService();
-			$service->generate($project, $id_project);
+			$path = $service->generate($project, (int) $id_project);
+			$this->output
+				->set_content_type('application/vnd.openxmlformats-officedocument.wordprocessingml.document')
+				->set_header('Content-Disposition: attachment; filename="P' . (int) $id_project . '.docx"')
+				->set_output(file_get_contents($path));
+
+			if (dirname($path) === rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR)) {
+				unlink($path);
+			}
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
 			redirect(base_url());
