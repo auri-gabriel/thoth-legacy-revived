@@ -115,6 +115,22 @@ docker compose up --build
 
 Application URL: [http://localhost:8080](http://localhost:8080)
 
+### Validation
+
+Run the project validation command from the repository root:
+
+```sh
+npm run validate
+```
+
+This command builds the CSS and runs the PHP test suite in the Docker `web` service. Run only the PHP tests with:
+
+```sh
+npm test
+```
+
+The host environment does not need PHP or Composer installed. Docker is required for PHP validation. The PHPUnit configuration is stored in `phpunit.xml.dist`, and project tests are stored in `tests/`.
+
 ### 7) Initialize the database
 
 ```sh

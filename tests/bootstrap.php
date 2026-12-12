@@ -1,0 +1,8 @@
+<?php
+
+declare(strict_types=1);
+
+define('BASEPATH', __DIR__ . '/../system/');
+define('APPPATH', __DIR__ . '/../application/');
+
+require_once APPPATH . 'libraries/domain/Term.php';
