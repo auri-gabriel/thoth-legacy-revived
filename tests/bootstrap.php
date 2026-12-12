@@ -9,3 +9,4 @@ require_once APPPATH . 'libraries/domain/Term.php';
 require_once APPPATH . 'libraries/RuntimeConfiguration.php';
 require_once APPPATH . 'services/PasswordVerifier.php';
 require_once APPPATH . 'services/ProjectAuthorization.php';
+require_once APPPATH . 'services/HealthResponse.php';

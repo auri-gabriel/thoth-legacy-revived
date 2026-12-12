@@ -1,6 +1,9 @@
 
 RewriteEngine On
 
+# Check database readiness without loading the application framework.
+RewriteRule ^health/readiness$ readiness.php [L]
+
 # Allow access to assets, images, css, js, etc.
 RewriteCond %{REQUEST_URI} ^/(assets|img|css|js|robots\.txt|favicon\.ico)
 RewriteRule . - [L]

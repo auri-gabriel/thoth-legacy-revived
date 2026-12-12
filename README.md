@@ -130,6 +130,8 @@ npm test
 
 The host environment does not need PHP or Composer installed. Docker is required for PHP validation. The PHPUnit configuration is stored in `phpunit.xml.dist`, and project tests are stored in `tests/`.
 
+The dependency-free liveness probe is available at `/health.html`. The database readiness probe is available at `/health/readiness`; it returns HTTP 200 with `ready` when the database accepts a short connection check, or HTTP 503 with `unavailable` without exposing connection details.
+
 ### 6) Initialize the database
 
 ```sh
