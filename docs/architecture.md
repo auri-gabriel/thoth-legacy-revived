@@ -26,6 +26,8 @@ Quality evaluation commands now use `QualityEvaluationService` and `QualityEvalu
 
 Extraction completion now uses `ExtractionStatusResolver` to decide whether all configured questions have answers. `Extraction_Model` retains question-type-specific persistence queries and status updates.
 
+Extraction answer commands now use `ExtractionAnswerService` and `ExtractionAnswerGateway`. The CodeIgniter gateway delegates text, single-choice, and multiple-choice persistence to the existing model methods. The controller retains authorization, activity logging, and JSON response handling.
+
 Reporting page composition now uses `ProjectReportingQueryService` and `ProjectReportingReader`. The CodeIgniter reader preserves all existing report fields and activity-series fallbacks.
 
 The export flow uses `ProjectExportQueryService` and `ProjectExportReader` for data preparation:

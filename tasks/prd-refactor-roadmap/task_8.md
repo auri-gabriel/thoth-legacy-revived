@@ -13,8 +13,8 @@ Move extraction answer validation, status transitions, eligibility, and question
 
 - [ ] 8.1 Add characterization coverage for extraction behavior.
 - [x] 8.2 Extract extraction answer and status rules.
-- [ ] 8.3 Extract extraction commands and queries.
-- [ ] 8.4 Update controllers and preserve current responses.
+- [x] 8.3 Extract extraction commands and queries.
+- [x] 8.4 Update controllers and preserve current responses.
 - [ ] 8.5 Run regression and integration verification.
 
 ## Implementation details

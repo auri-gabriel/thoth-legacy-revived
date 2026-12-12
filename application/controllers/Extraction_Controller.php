@@ -2,6 +2,8 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
+require_once APPPATH . 'services/CodeIgniterExtractionAnswerGateway.php';
+require_once APPPATH . 'services/ExtractionAnswerService.php';
 
 class Extraction_Controller extends Pattern_Controller
 {
@@ -243,7 +245,7 @@ class Extraction_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Extraction_Model");
-			$result = $this->Extraction_Model->edit_txt_qe($id_paper, $id_qe, $text, $old, $id_project);
+			$result = $this->answer_service()->editText($id_paper, $id_qe, $text, $old, $id_project);
 
 			if ($result['change']) {
 				$activity = "Edited status extraction to paper " . $id_paper;
@@ -272,7 +274,7 @@ class Extraction_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Extraction_Model");
-			$result = $this->Extraction_Model->edit_op_qe($id_paper, $id_qe, $op, $old, $id_project);
+			$result = $this->answer_service()->editOption($id_paper, $id_qe, $op, $old, $id_project);
 
 			if ($result['change']) {
 				$activity = "Edited status extraction to paper " . $id_paper;
@@ -301,7 +303,7 @@ class Extraction_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Extraction_Model");
-			$result = $this->Extraction_Model->edit_check_qe($id_paper, $id_qe, $op, $old, $id_project);
+			$result = $this->answer_service()->editCheck($id_paper, $id_qe, $op, $old, $id_project);
 
 			if ($result['change']) {
 				$activity = "Edited status extraction to paper " . $id_paper;
@@ -313,6 +315,13 @@ class Extraction_Controller extends Pattern_Controller
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
 		}
+	}
+
+	private function answer_service(): ExtractionAnswerService
+	{
+		return new ExtractionAnswerService(
+			new CodeIgniterExtractionAnswerGateway($this->Extraction_Model)
+		);
 	}
 
 }

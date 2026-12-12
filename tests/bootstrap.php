@@ -45,5 +45,8 @@ require_once APPPATH . 'services/ProjectReportingQueryService.php';
 require_once APPPATH . 'services/ProjectExportReader.php';
 require_once APPPATH . 'services/ProjectExportQueryService.php';
 require_once APPPATH . 'services/CodeIgniterProjectExportReader.php';
+require_once APPPATH . 'services/ExtractionAnswerGateway.php';
+require_once APPPATH . 'services/ExtractionAnswerService.php';
+require_once APPPATH . 'services/CodeIgniterExtractionAnswerGateway.php';
 require_once APPPATH . 'services/HealthResponse.php';
 require_once APPPATH . 'services/exports/LatexExportDataService.php';
