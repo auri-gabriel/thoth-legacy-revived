@@ -249,12 +249,6 @@ class Project_Model extends Pattern_Model
 		return $id_project;
 	}
 
-	/** @deprecated Use create_project() */
-	public function created_project($title, $description, $objectives, $email)
-	{
-		return $this->create_project($title, $description, $objectives, $email);
-	}
-
 	public function edit_project($title, $description, $objectives, $id_project)
 	{
 		$this->db->where('id_project', $id_project);
@@ -269,12 +263,6 @@ class Project_Model extends Pattern_Model
 	{
 		$this->db->where('id_project', $id_project);
 		$this->db->delete('project');
-	}
-
-	/** @deprecated Use delete_project() */
-	public function deleted_project($id_project)
-	{
-		$this->delete_project($id_project);
 	}
 
 	// =========================================================================
