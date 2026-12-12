@@ -17,6 +17,8 @@ require_once APPPATH . 'services/CodeIgniterSelectionConflictReader.php';
 require_once APPPATH . 'services/SelectionConflictQueryService.php';
 require_once APPPATH . 'services/CodeIgniterQualityConflictReader.php';
 require_once APPPATH . 'services/QualityConflictQueryService.php';
+require_once APPPATH . 'services/CodeIgniterProjectConductingReader.php';
+require_once APPPATH . 'services/ProjectConductingQueryService.php';
 
 /**
  * @property CI_Loader $load
@@ -95,25 +97,9 @@ class Project_Controller extends Pattern_Controller
 			$this->validate_level($id, [1, 2, 3, 4]);
 			$this->load->model('Project_Model');
 
-			$data = [];
-
-			// Shared / Import tab
-			$data['project']     = $this->Project_Model->get_project_selection($id);
-			$data['bib']         = $this->Project_Model->get_name_bibs($id);
-			$data['num_papers']  = $this->Project_Model->get_num_papers($id);
-
-			// Study Selection tab
-			$data['count_papers'] = $this->Project_Model->count_papers_sel_by_user($id);
-			$data['criterias']    = $this->Project_Model->get_evaluation_selection($id);
-
-			// Quality Assessment tab
-			$data['project_quality']  = $this->Project_Model->get_project_quality($id);
-			$data['count_papers_qa']  = $this->Project_Model->count_papers_qa_by_user($id);
-			$data['qas_score']        = $this->Project_Model->get_evaluation_qa($id);
-
-			// Data Extraction tab
-			$data['count_papers_extraction'] = $this->Project_Model->count_papers_extraction($id);
-			$data['project_extraction']     = $this->Project_Model->get_project_extraction($id);
+			$data = (new ProjectConductingQueryService(
+				new CodeIgniterProjectConductingReader($this->Project_Model)
+			))->get((int) $id);
 
 			$this->render(
 				'pages/project/conducting/index',
