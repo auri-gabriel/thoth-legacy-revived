@@ -9,7 +9,7 @@ The current modernization branch passed `npm run validate` on 2026-12-12.
 - `composer audit --locked` reported no security advisories.
 - The application boundary check passed. It rejects framework globals in non-CodeIgniter services and direct model method calls from controllers.
 - PHP syntax validation passed for the application.
-- PHPUnit passed 95 tests and 168 assertions.
+- PHPUnit passed 96 tests and 169 assertions.
 - `npm run test:integration` passed. It created project 90 through the real model and service boundary, verified the project and owner membership inside the transaction, and rolled the transaction back.
 - The same integration command passed the workflow boundary check for project 9 and paper 2525. It verified project-scoped selection and quality conflict reads, accepted-quality extraction eligibility, and authorization rejection for a non-member.
 - Existing unit coverage characterizes selection status and evaluation, quality scoring and evaluation, and extraction answer/status behavior through focused service and resolver tests.
