@@ -14,8 +14,8 @@ Remove verified duplicate orchestration, strengthen static checks, update archit
 
 - [ ] 10.1 Remove obsolete code only after replacement coverage passes.
 - [ ] 10.2 Add or improve static analysis and dependency checks where justified.
-- [ ] 10.3 Update architecture and operations documentation.
-- [ ] 10.4 Run full repository validation.
+- [x] 10.3 Update architecture and operations documentation.
+- [x] 10.4 Run full repository validation.
 - [ ] 10.5 Record limitations, risks, and outstanding product decisions.
 
 ## Implementation details
