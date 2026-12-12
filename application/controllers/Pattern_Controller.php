@@ -27,14 +27,16 @@ class Pattern_Controller extends CI_Controller
 	 * @param $module
 	 * @param $id_project
 	 */
-	public function insert_log($activity, $module, $id_project)
+	protected function insert_log(string $activity, int $module, ?int $id_project): void
 	{
-		$this->load->model("User_Model");
-		(new CodeIgniterActivityLogWriter($this->User_Model))->record(
-			(string) $activity,
-			(int) $module,
-			$id_project === null ? null : (int) $id_project
-		);
+		$this->activity_log_writer()->record($activity, $module, $id_project);
+	}
+
+	protected function activity_log_writer(): ActivityLogWriter
+	{
+		$this->load->model('User_Model');
+
+		return new CodeIgniterActivityLogWriter($this->User_Model);
 	}
 
 	/**
