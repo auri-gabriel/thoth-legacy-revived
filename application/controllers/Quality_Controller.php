@@ -8,6 +8,8 @@ require_once APPPATH . 'services/CodeIgniterQualityCommandGateway.php';
 require_once APPPATH . 'services/QualityCommandService.php';
 require_once APPPATH . 'services/CodeIgniterQualityConflictReader.php';
 require_once APPPATH . 'services/QualityConflictQueryService.php';
+require_once APPPATH . 'services/CodeIgniterQualityPaperReader.php';
+require_once APPPATH . 'services/QualityPaperQueryService.php';
 
 class Quality_Controller extends Pattern_Controller
 {
@@ -352,7 +354,9 @@ class Quality_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 2, 3, 4));
 
 			$this->load->model("Quality_Model");
-			$data = $this->Quality_Model->get_paper_qa($id, $id_project);
+			$data = (new QualityPaperQueryService(
+				new CodeIgniterQualityPaperReader($this->Quality_Model)
+			))->getPaper((int) $id, (int) $id_project);
 
 			echo json_encode($data);
 		} catch (Exception $e) {

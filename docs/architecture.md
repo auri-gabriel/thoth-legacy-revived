@@ -32,6 +32,8 @@ Selection paper detail reads now use `SelectionPaperQueryService` and `Selection
 
 Quality conflict reads now use `QualityConflictQueryService` and `QualityConflictReader`. The boundary preserves both project conflict summaries and paper conflict details while keeping authorization in the controllers.
 
+Quality paper detail reads now use `QualityPaperQueryService` and `QualityPaperReader`, preserving the existing JSON response contract.
+
 Quality score calculation now uses `QualityScoreCalculator` for weighted scores, per-question minimums, project minimums, and incomplete-answer status. `Quality_Model` remains responsible for loading answers and persisting the calculated result.
 
 Quality evaluation commands now use `QualityEvaluationService` and `QualityEvaluationGateway`. The service coordinates member and conflict score selection, calculation, and member status checks while preserving the existing controller response and activity-log behavior.
