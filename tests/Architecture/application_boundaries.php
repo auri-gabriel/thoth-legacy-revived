@@ -12,6 +12,11 @@ $forbiddenPatterns = array(
 );
 
 $violations = array();
+$rootServiceFiles = glob($serviceDirectory . '/*.php');
+if ($rootServiceFiles !== array()) {
+	$violations[] = 'application/services must contain capability directories, not direct PHP files';
+}
+
 $files = new RecursiveIteratorIterator(
 	new RecursiveDirectoryIterator($serviceDirectory, FilesystemIterator::SKIP_DOTS)
 );
