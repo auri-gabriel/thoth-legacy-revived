@@ -21,6 +21,8 @@ require_once APPPATH . 'services/CodeIgniterProjectConductingReader.php';
 require_once APPPATH . 'services/ProjectConductingQueryService.php';
 require_once APPPATH . 'services/CodeIgniterProjectReviewReader.php';
 require_once APPPATH . 'services/ProjectReviewQueryService.php';
+require_once APPPATH . 'services/CodeIgniterProjectExportReader.php';
+require_once APPPATH . 'services/ProjectExportQueryService.php';
 
 /**
  * @property CI_Loader $load
@@ -211,7 +213,9 @@ class Project_Controller extends Pattern_Controller
 			$this->validate_level($id, [1, 2, 3, 4]);
 			$this->load->model('Project_Model');
 
-			$data['project'] = $this->Project_Model->get_project_export($id);
+			$data['project'] = (new ProjectExportQueryService(
+				new CodeIgniterProjectExportReader($this->Project_Model)
+			))->getDocxProject((int) $id);
 
 			$this->render(
 				'pages/project/export',
