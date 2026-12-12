@@ -277,23 +277,6 @@ class Pattern_Model extends CI_Model
 		return $papers;
 	}
 
-	public function get_score_evaluation($id_paper, $id_qa, $id_member)
-	{
-		$this->db->select('score_rule');
-		$this->db->from('evaluation_qa');
-		$this->db->join('score_quality', 'score_quality.id_score = evaluation_qa.id_score_qa');
-		$this->db->where('evaluation_qa.id_paper', $id_paper);
-		$this->db->where('evaluation_qa.id_qa', $id_qa);
-		$this->db->where('evaluation_qa.id_member', $id_member);
-		$query = $this->db->get();
-
-		foreach ($query->result() as $row) {
-			return $row->score_rule;
-		}
-
-		return null;
-	}
-
 	public function get_score_evaluation_latex($id_paper, $id_qa)
 	{
 		$this->db->select('score_rule');
@@ -621,22 +604,6 @@ class Pattern_Model extends CI_Model
 		return $names;
 	}
 
-
-	public function get_id_researches($id_project)
-	{
-		$names = array();
-		$this->db->select('id_members');
-		$this->db->from('members');
-		$this->db->where('id_project', $id_project);
-		$this->db->where_in('level', array(1, 3));
-		$query = $this->db->get();
-
-		foreach ($query->result() as $row) {
-			array_push($names, $row->id_members);
-		}
-
-		return $names;
-	}
 
 	public function get_ids_qas($id_project)
 	{
