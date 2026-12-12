@@ -2,6 +2,9 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
+require_once APPPATH . 'services/CodeIgniterActivityLogWriter.php';
+require_once APPPATH . 'services/CodeIgniterResearchQuestionCommandGateway.php';
+require_once APPPATH . 'services/ResearchQuestionCommandService.php';
 
 class Research_Controller extends Pattern_Controller
 {
@@ -19,10 +22,8 @@ class Research_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Research_Model");
-			$this->Research_Model->add_research_question($id_rq, $description, $id_project);
-
-			$activity = "Added the research question " . $id_rq;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->question_command_service()->addQuestion($id_rq, $description, (int) $id_project);
 
 
 		} catch (Exception $e) {
@@ -48,10 +49,8 @@ class Research_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Research_Model");
-			$this->Research_Model->delete_research_question($id_rq, $id_project);
-
-			$activity = "Deleted the research question " . $id_rq;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->question_command_service()->deleteQuestion($id_rq, (int) $id_project);
 
 
 		} catch (Exception $e) {
@@ -79,10 +78,14 @@ class Research_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Research_Model");
-			$this->Research_Model->edit_research_question($now_id, $now_question, $old_id, $id_project);
-
-			$activity = $this->session->name . "Edited the research_question " . $now_id;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->question_command_service()->editQuestion(
+				$now_id,
+				$now_question,
+				$old_id,
+				(int) $id_project,
+				(string) $this->session->name
+			);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -94,4 +97,11 @@ class Research_Controller extends Pattern_Controller
 		}
 	}
 
+	private function question_command_service(): ResearchQuestionCommandService
+	{
+		return new ResearchQuestionCommandService(
+			new CodeIgniterResearchQuestionCommandGateway($this->Research_Model),
+			new CodeIgniterActivityLogWriter($this->User_Model)
+		);
+	}
 }
