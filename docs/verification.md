@@ -9,7 +9,7 @@ The current modernization branch passed `npm run validate` on 2026-12-12.
 - `composer audit --locked` reported no security advisories.
 - The application-service boundary check passed. It rejects framework globals in non-CodeIgniter service adapters.
 - PHP syntax validation passed for the application.
-- PHPUnit passed 90 tests and 160 assertions.
+- PHPUnit passed 93 tests and 166 assertions.
 - `npm run test:integration` passed. It created project 82 through the real model and service boundary, verified the project and owner membership inside the transaction, and rolled the transaction back.
 - The same integration command passed the workflow boundary check. It verified project-scoped selection and quality conflict reads, accepted-quality extraction eligibility, and authorization rejection for a non-member.
 
@@ -48,5 +48,5 @@ The browser reported zero console errors during tab navigation.
 - The smoke verification does not replace full mutation journeys for project creation, study selection, quality assessment, and data extraction.
 - Integration fixtures for transaction rollback, project scoping, and eligibility rules are not yet part of the PHPUnit suite.
 - PHPStan or Psalm is not configured. A baseline must be established before deeper static analysis can be enforced.
-- The application still contains legacy direct model calls in authentication and activity logging. These remain outside the current workflow extraction scope.
+- Persistence access remains in explicit CodeIgniter adapters for authentication and activity logging; application controllers no longer call those models directly.
 - Search-string formatting preserves legacy output, including the current Engineering Village parenthesis shape. A product decision is required before changing it.
