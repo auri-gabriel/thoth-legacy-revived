@@ -12,7 +12,7 @@ Remove verified duplicate orchestration, strengthen static checks, update archit
 
 ## Subtasks
 
-- [ ] 10.1 Remove obsolete code only after replacement coverage passes. Project, member, quality, extraction, research, criteria, overall metadata, database, search-string orchestration, user dashboard/profile paths, search, home statistics, project-creation source reads, authentication, and activity logging now use application services. Unused project CRUD, member-research, and project-import aliases were removed; broader legacy model cleanup remains.
+- [ ] 10.1 Remove obsolete code only after replacement coverage passes. Project, member, quality, extraction, research, criteria, overall metadata, database, search-string orchestration, user dashboard/profile paths, search, home statistics, project-creation source reads, authentication, and activity logging now use application services. Unused project CRUD, member-research, project-import, and member-ID helpers were removed; broader legacy model cleanup remains.
 - [x] 10.2 Add or improve static analysis and dependency checks where justified. Composer manifest, locked-advisory, and application-service boundary checks are part of validation; PHPStan/Psalm remains scoped follow-up work because the legacy framework layer has no analysis baseline.
 - [x] 10.3 Update architecture and operations documentation.
 - [x] 10.4 Run full repository validation.

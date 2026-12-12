@@ -65,21 +65,6 @@ class Pattern_Model extends CI_Model
 		return null;
 	}
 
-	public function get_ids_members($id_project)
-	{
-		$ids_members = array();
-		$this->db->select('id_members');
-		$this->db->from('members');
-		$this->db->where('id_project', $id_project);
-		$query = $this->db->get();
-
-		foreach ($query->result() as $row) {
-			array_push($ids_members, $row->id_members);
-		}
-
-		return $ids_members;
-	}
-
 	public function get_members_name_id($id_project)
 	{
 		$ids_members = array();
