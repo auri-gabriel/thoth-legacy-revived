@@ -9,4 +9,4 @@
 - [x] 5.0 Extract and test project authorization rules
 - [x] 6.0 Improve health and readiness checks
 - [x] 7.0 Refactor high-risk controllers behind tested application operations
-- [ ] 8.0 Complete cross-cutting review, QA, and modernization documentation
+- [x] 8.0 Complete cross-cutting review, QA, and modernization documentation

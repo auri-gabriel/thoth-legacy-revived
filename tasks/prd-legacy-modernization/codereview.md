@@ -1,28 +1,48 @@
-# Code Review: Task 001
+# Code review report — Legacy modernization
 
-## Scope
+- Date: 2026-12-12
+- Branch: chore/legacy-modernization
+- Status: APPROVED WITH RESERVATIONS
 
-This review covers the PHP test and validation foundation, Composer reproducibility, Docker-based test execution, and the planning artifacts committed in `bfce254`.
+## Rule compliance
+
+| Rule | Status | Notes |
+|---|---|---|
+| Engineering policy | OK | Changes use incremental boundaries, explicit contracts, tests, and focused commits. |
+| Security and operations | OK WITH RESERVATIONS | Production secrets, password migration, authorization, and health failure handling are covered. Legacy bundled vendor code remains. |
+| Test standards | OK WITH RESERVATIONS | Unit, integration, and browser smoke evidence exists. Full static analysis is not configured. |
+| Project structure | OK | New application operations are under application/services and tests remain under tests/. |
+
+## TechSpec adherence
+
+| Technical decision | Implemented | Notes |
+|---|---|---|
+| Reproducible validation entrypoint | YES | npm run validate builds CSS and runs PHPUnit in Docker. |
+| Locked dependencies and runtime alignment | YES | Composer and npm lockfiles are used by the production image. |
+| Runtime configuration boundary | YES | Production validation runs before CodeIgniter bootstrap. |
+| Password verification migration | YES | Modern hashes are used for writes; legacy MD5 is upgraded after successful verification. |
+| Explicit authorization operation | YES | ProjectAuthorization is used by the shared project gate. |
+| Safe liveness/readiness | YES | Framework-independent probes return safe JSON and status codes. |
+| Incremental application boundary | YES | LatexExportDataService removes section-specific model orchestration from the controller. |
+
+## Tasks and tests
+
+| Task | Status | Notes |
+|---|---|---|
+| Tasks 1–7 | COMPLETE | Each task has a focused commit and task-specific review/QA report. |
+| Task 8 | COMPLETE WITH RESERVATIONS | Full traceability and final evidence are recorded here and in qa.md. |
+
+- Tests: 21 total, 21 passing, 0 failing
+- Coverage: Not configured; focused unit and integration cases are present.
 
 ## Findings
 
-### Approved implementation
+| Severity | File | Line | Description | Recommendation |
+|---|---|---:|---|---|
+| Medium | application/third_party/vendor/mikey179/vfsStream/src/main/php/org/bovigo/vfs/vfsStream.php | 309 | Tracked legacy vendor code does not parse on PHP 8.1. | Migrate or remove the bundled vendor tree in a separately scoped dependency task. |
+| Low | assets/scss and Bootstrap imports | N/A | CSS build emits Sass deprecation warnings. | Migrate SCSS imports and legacy Bootstrap APIs in a front-end maintenance task. |
+| Low | Browser journey definition | N/A | No seeded authenticated browser journey is defined for project navigation. | Add disposable test credentials and a browser smoke fixture before release. |
 
-- The repository now has a PHPUnit 9 configuration and an isolated test bootstrap.
-- The first domain test covers valid construction and invalid `Term` inputs.
-- Composer dependencies are locked and constrained to the supported PHP 8.1 runtime.
-- Docker installs Composer and the required PHP extensions before installing locked dependencies.
-- `npm test` and `npm run validate` provide documented validation entry points.
-- An intentionally invalid PHPUnit configuration returned a non-zero exit code, confirming failure propagation.
+## Conclusion
 
-### Follow-up reservations
-
-- `Dockerfile.production` still uses a separate PHP 8.4 build path. Task 2 MUST align or explicitly separate the supported runtime matrix.
-- Static analysis, security scanning, and broader domain coverage are not part of Task 1.
-- Sass compilation succeeds with legacy dependency deprecation warnings. The warnings are outside this task's scope.
-
-## Verdict
-
-APPROVED WITH RESERVATIONS
-
-The implementation satisfies Task 1 and is suitable as the baseline for the next incremental task. The reservations are recorded as follow-up work and do not block this commit.
+The modernization baseline satisfies the implemented requirements and has evidence for all acceptance criteria. The reservations are explicit follow-up risks, not hidden failures. The branch is ready for maintainer review before merge.
