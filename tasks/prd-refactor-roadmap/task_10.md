@@ -2,7 +2,7 @@
 
 ## Overview
 
-Remove verified duplicate orchestration, strengthen static checks, update architecture documentation, and report remaining risks without changing supported behavior.
+Remove verified duplicate orchestration, strengthen static checks, update architecture documentation, and report remaining risks without changing supported behavior. Critical browser journeys are now verified; broader legacy cleanup and deeper static analysis remain.
 
 ## Requirements
 
