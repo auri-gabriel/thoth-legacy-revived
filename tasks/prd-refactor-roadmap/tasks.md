@@ -2,7 +2,7 @@
 
 ## Tasks
 
-- [ ] 1.0 Introduce an explicit project access application boundary
+- [x] 1.0 Introduce an explicit project access application boundary
 - [ ] 2.0 Add framework-independent application errors and input contracts
 - [ ] 3.0 Add characterization coverage for project creation and protocol copying
 - [ ] 4.0 Extract project creation and protocol copying use cases

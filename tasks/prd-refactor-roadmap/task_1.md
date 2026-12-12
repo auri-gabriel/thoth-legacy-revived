@@ -16,12 +16,12 @@ This task is the first executable modernization slice. It creates a reusable sea
 
 ## Subtasks
 
-- [ ] 1.1 Add a framework-independent project membership reader contract.
-- [ ] 1.2 Add an application service that combines membership lookup with `ProjectAuthorization`.
-- [ ] 1.3 Add a CodeIgniter model adapter for the existing `Project_Model::get_level()` method.
-- [ ] 1.4 Update `Pattern_Controller::validate_level()` to use the application boundary while preserving current session and redirect behavior.
-- [ ] 1.5 Add unit tests for authorized, missing-membership, and disallowed-role outcomes.
-- [ ] 1.6 Run validation, review the diff, and record the completed task.
+- [x] 1.1 Add a framework-independent project membership reader contract.
+- [x] 1.2 Add an application service that combines membership lookup with `ProjectAuthorization`.
+- [x] 1.3 Add a CodeIgniter model adapter for the existing `Project_Model::get_level()` method.
+- [x] 1.4 Update `Pattern_Controller::validate_level()` to use the application boundary while preserving current session and redirect behavior.
+- [x] 1.5 Add unit tests for authorized, missing-membership, and disallowed-role outcomes.
+- [x] 1.6 Run validation, review the diff, and record the completed task.
 
 ## Implementation details
 
@@ -39,10 +39,10 @@ The application service MUST be constructible in a unit test without CodeIgniter
 
 ## Task tests
 
-- [ ] TU-01 — Authorized membership returns an authorized decision and level.
-- [ ] TU-02 — Missing membership returns `membership_required`.
-- [ ] TU-03 — A member with a disallowed level returns `role_not_allowed`.
-- [ ] TI-01 — Existing controller authorization still sets the session level and redirects unauthorized users.
+- [x] TU-01 — Authorized membership returns an authorized decision and level.
+- [x] TU-02 — Missing membership returns `membership_required`.
+- [x] TU-03 — A member with a disallowed level returns `role_not_allowed`.
+- [x] TI-01 — Existing controller authorization still sets the session level and redirects unauthorized users.
 
 ## Relevant files
 

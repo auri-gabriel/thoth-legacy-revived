@@ -3,6 +3,8 @@
 defined('BASEPATH') or exit('No direct script access allowed');
 
 require_once APPPATH . 'services/ProjectAuthorization.php';
+require_once APPPATH . 'services/ProjectAccessService.php';
+require_once APPPATH . 'services/CodeIgniterProjectMembershipReader.php';
 
 class Pattern_Controller extends CI_Controller
 {
@@ -48,12 +50,15 @@ class Pattern_Controller extends CI_Controller
 	{
 		$this->logged_in();
 		$this->load->model("Project_Model");
-		$this->session->set_userdata('level', $this->Project_Model->get_level($this->session->email, $id_project));
-		$res_level = $this->session->level;
 
-		$decision = ProjectAuthorization::decide($res_level, $levels);
+		$access = new ProjectAccessService(
+			new CodeIgniterProjectMembershipReader($this->Project_Model)
+		);
+		$decision = $access->decide($this->session->email, (int) $id_project, $levels);
+
+		$this->session->set_userdata('level', $decision['level']);
 		if ($decision['authorized']) {
-			return $res_level;
+			return $decision['level'];
 		}
 
 

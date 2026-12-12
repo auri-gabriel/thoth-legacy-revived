@@ -4,6 +4,8 @@
 
 CodeIgniter controllers handle HTTP input, authorization, redirects, and response rendering. Application services handle reusable business operations and orchestration. Services MUST NOT depend on CodeIgniter globals when a model adapter can be passed explicitly.
 
+Project access now has an explicit application boundary. `ProjectAccessService` evaluates membership through the `ProjectMembershipReader` contract, while `CodeIgniterProjectMembershipReader` adapts the existing `Project_Model` method. `Pattern_Controller` remains responsible for session state and redirect behavior.
+
 The LaTeX export flow uses this boundary:
 
 1. `Project_Export_Controller` validates the request and project access.
