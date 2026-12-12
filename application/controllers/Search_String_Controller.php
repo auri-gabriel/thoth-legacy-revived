@@ -2,6 +2,9 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
+require_once APPPATH . 'services/CodeIgniterActivityLogWriter.php';
+require_once APPPATH . 'services/CodeIgniterSearchStringCommandGateway.php';
+require_once APPPATH . 'services/SearchStringCommandService.php';
 
 class Search_String_Controller extends Pattern_Controller
 {
@@ -18,10 +21,8 @@ class Search_String_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Search_String_Model");
-			$this->Search_String_Model->add_term($term, $id_project);
-
-			$activity = "Added the term" . $term;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->search_string_command_service()->addTerm($term, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -46,10 +47,8 @@ class Search_String_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Search_String_Model");
-			$this->Search_String_Model->delete_term($term, $id_project);
-
-			$activity = "Deleted the term" . $term;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->search_string_command_service()->deleteTerm($term, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -75,10 +74,8 @@ class Search_String_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Search_String_Model");
-			$this->Search_String_Model->edit_term($now, $old, $id_project);
-
-			$activity = "Edited the term " . $old . " for " . $now;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->search_string_command_service()->editTerm($now, $old, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -104,10 +101,8 @@ class Search_String_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Search_String_Model");
-			$this->Search_String_Model->add_synonym($syn, $term, $id_project);
-
-			$activity = "Added the synonym" . $syn;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->search_string_command_service()->addSynonym($syn, $term, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -133,10 +128,8 @@ class Search_String_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Search_String_Model");
-			$this->Search_String_Model->delete_synonym($syn, $term, $id_project);
-
-			$activity = "Deleted the synonym" . $syn;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->search_string_command_service()->deleteSynonym($syn, $term, (int) $id_project);
 
 
 		} catch (Exception $e) {
@@ -164,10 +157,8 @@ class Search_String_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Search_String_Model");
-			$this->Search_String_Model->edit_synonym($now, $old, $term, $id_project);
-
-			$activity = "Edited the synonym " . $old . " for " . $now;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->search_string_command_service()->editSynonym($now, $old, $term, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -295,10 +286,8 @@ class Search_String_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Search_String_Model");
-			$this->Search_String_Model->edit_search_strategy($search_strategy, $id_project);
-
-			$activity = "Edited search strategy";
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->search_string_command_service()->editSearchStrategy($search_strategy, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -308,5 +297,12 @@ class Search_String_Controller extends Pattern_Controller
 				redirect(base_url('planning/' . $id_project));
 			}
 		}
+	}
+	private function search_string_command_service(): SearchStringCommandService
+	{
+		return new SearchStringCommandService(
+			new CodeIgniterSearchStringCommandGateway($this->Search_String_Model),
+			new CodeIgniterActivityLogWriter($this->User_Model)
+		);
 	}
 }
