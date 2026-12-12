@@ -9,6 +9,7 @@ The current modernization branch passed `npm run validate` on 2026-12-12.
 - `composer audit --locked` reported no security advisories.
 - PHP syntax validation passed for the application.
 - PHPUnit passed 81 tests and 146 assertions.
+- `npm run test:integration` passed. It created project 82 through the real model and service boundary, verified the project and owner membership inside the transaction, and rolled the transaction back.
 
 The production image build also completed successfully with:
 
