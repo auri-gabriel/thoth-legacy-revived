@@ -5,6 +5,7 @@ defined('BASEPATH') or exit('No direct script access allowed');
 require_once APPPATH . 'services/ProjectAuthorization.php';
 require_once APPPATH . 'services/ProjectAccessService.php';
 require_once APPPATH . 'services/CodeIgniterProjectMembershipReader.php';
+require_once APPPATH . 'services/CodeIgniterActivityLogWriter.php';
 
 class Pattern_Controller extends CI_Controller
 {
@@ -29,7 +30,11 @@ class Pattern_Controller extends CI_Controller
 	public function insert_log($activity, $module, $id_project)
 	{
 		$this->load->model("User_Model");
-		$this->User_Model->insert_log($activity, $module, $id_project);
+		(new CodeIgniterActivityLogWriter($this->User_Model))->record(
+			(string) $activity,
+			(int) $module,
+			$id_project === null ? null : (int) $id_project
+		);
 	}
 
 	/**

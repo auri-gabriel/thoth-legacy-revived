@@ -19,6 +19,7 @@ require_once APPPATH . 'services/ProjectProtocolService.php';
 require_once APPPATH . 'services/CodeIgniterProjectProtocolGateway.php';
 require_once APPPATH . 'services/ProjectCreationGateway.php';
 require_once APPPATH . 'services/ActivityLogWriter.php';
+require_once APPPATH . 'services/CodeIgniterActivityLogWriter.php';
 require_once APPPATH . 'services/ProjectCreationService.php';
 require_once APPPATH . 'services/CodeIgniterProjectCreationGateway.php';
 require_once APPPATH . 'services/CodeIgniterActivityLogWriter.php';
