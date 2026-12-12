@@ -7,3 +7,4 @@ define('APPPATH', __DIR__ . '/../application/');
 
 require_once APPPATH . 'libraries/domain/Term.php';
 require_once APPPATH . 'libraries/RuntimeConfiguration.php';
+require_once APPPATH . 'services/PasswordVerifier.php';

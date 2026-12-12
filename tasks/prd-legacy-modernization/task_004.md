@@ -11,12 +11,12 @@ Replace new MD5 password creation and add a backward-compatible upgrade path for
 
 ## Subtasks
 
-- [ ] 4.1 Identify all password creation, verification, reset, and persistence paths.
-- [ ] 4.2 Implement a focused password verification service using established PHP APIs.
-- [ ] 4.3 Upgrade known legacy hashes only after successful verification.
-- [ ] 4.4 Update registration and reset flows to use modern hashing.
-- [ ] 4.5 Add regression tests for modern, legacy, invalid, and boundary inputs.
-- [ ] 4.6 Document the remaining data migration risk.
+- [x] 4.1 Identify all password creation, verification, reset, and persistence paths.
+- [x] 4.2 Implement a focused password verification service using established PHP APIs.
+- [x] 4.3 Upgrade known legacy hashes only after successful verification.
+- [x] 4.4 Update registration and reset flows to use modern hashing.
+- [x] 4.5 Add regression tests for modern, legacy, invalid, and boundary inputs.
+- [x] 4.6 Document the remaining data migration risk.
 
 ## Implementation details
 
@@ -30,11 +30,11 @@ Use the password verification contract in the TechSpec. Keep legacy support narr
 
 ## Task tests
 
-- [ ] TU-05 — Modern hash verifies without upgrade.
-- [ ] TU-06 — Legacy hash verifies and returns a modern replacement.
-- [ ] TU-07 — Invalid password does not upgrade or disclose details.
-- [ ] TI-01 — Login persistence updates only after successful verification.
-- [ ] E2E-01 — Login smoke journey remains compatible.
+- [x] TU-05 — Modern hash verifies without upgrade. Covered by PasswordVerifierTest.
+- [x] TU-06 — Legacy hash verifies and returns a modern replacement. Covered by PasswordVerifierTest.
+- [x] TU-07 — Invalid password does not upgrade or disclose details. Covered by PasswordVerifierTest.
+- [x] TI-01 — Login persistence updates only after successful verification. Login_Model now updates only after a verified result.
+- [ ] E2E-01 — Login smoke journey remains compatible. Browser validation remains pending because no browser automation is configured.
 
 ## Relevant files
 

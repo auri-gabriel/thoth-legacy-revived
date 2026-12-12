@@ -2,6 +2,7 @@
 defined('BASEPATH') or exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
+require_once APPPATH . 'services/PasswordVerifier.php';
 
 /**
  * @property CI_Loader $load
@@ -72,7 +73,7 @@ class Login_Controller extends Pattern_Controller
 				redirect(base_url("register"));
 			}
 
-			$password = md5($this->input->post('password'));
+			$password = PasswordVerifier::hash($this->input->post('password'));
 			$name = $this->input->post('name');
 
 			$user = $this->Login_Model->new_user($email, $password, $name);

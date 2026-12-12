@@ -5,7 +5,7 @@
 - [x] 1.0 Establish the PHP test and validation foundation
 - [x] 2.0 Make dependency resolution and runtime support reproducible
 - [x] 3.0 Harden environment configuration and production-safe errors
-- [ ] 4.0 Migrate legacy password verification safely
+- [x] 4.0 Migrate legacy password verification safely
 - [ ] 5.0 Extract and test project authorization rules
 - [ ] 6.0 Improve health and readiness checks
 - [ ] 7.0 Refactor high-risk controllers behind tested application operations

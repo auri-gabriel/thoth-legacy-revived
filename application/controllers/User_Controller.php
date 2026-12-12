@@ -2,6 +2,7 @@
 defined('BASEPATH') or exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
+require_once APPPATH . 'services/PasswordVerifier.php';
 
 /**
  * @property User_Model $User_Model
@@ -105,12 +106,16 @@ class User_Controller extends Pattern_Controller
 
 		if ($this->form_validation->run() === TRUE) {
 			// Verify current password
-			if (!password_verify($this->input->post('current_password'), $user['password'])) {
+			$verification = (new PasswordVerifier())->verify(
+				$this->input->post('current_password'),
+				$user['password']
+			);
+			if (!$verification['verified']) {
 				$this->session->set_flashdata('password_error', 'Current password is incorrect.');
 				redirect('user/profile');
 			}
 			$update_data = [
-				'password' => password_hash($this->input->post('new_password'), PASSWORD_DEFAULT)
+				'password' => PasswordVerifier::hash($this->input->post('new_password'))
 			];
 			$success = $this->User_Model->update_user($email, $update_data);
 			if ($success) {
