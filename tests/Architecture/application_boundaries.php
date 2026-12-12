@@ -32,6 +32,22 @@ foreach ($files as $file) {
 	}
 }
 
+$controllerDirectory = __DIR__ . '/../../application/controllers';
+$controllers = new RecursiveIteratorIterator(
+	new RecursiveDirectoryIterator($controllerDirectory, FilesystemIterator::SKIP_DOTS)
+);
+
+foreach ($controllers as $file) {
+	if (!$file->isFile() || $file->getExtension() !== 'php') {
+		continue;
+	}
+
+	$contents = file_get_contents($file->getPathname());
+	if (preg_match('/\$this->[A-Za-z_]+_Model->/', $contents) === 1) {
+		$violations[] = $file->getPathname() . ' invokes a model directly';
+	}
+}
+
 if ($violations !== array()) {
 	fwrite(STDERR, "Application service boundary violations detected:\n");
 	fwrite(STDERR, implode("\n", $violations) . "\n");
