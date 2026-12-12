@@ -10,17 +10,17 @@ final class CodeIgniterQualityCommandGateway implements QualityCommandGateway
 	{
 	}
 
-	public function editStatus($paperId, $status, $projectId): void
+	public function editStatus(int|string $paperId, mixed $status, int|string $projectId): void
 	{
 		$this->qualityModel->edit_status_qa($paperId, $status, $projectId);
 	}
 
-	public function updateNote($paperId, $note, $projectId): void
+	public function updateNote(int|string $paperId, mixed $note, int|string $projectId): void
 	{
 		$this->qualityModel->update_note_qa($paperId, $note, $projectId);
 	}
 
-	public function resolveConflict($paperId, $status, $projectId): void
+	public function resolveConflict(int|string $paperId, mixed $status, int|string $projectId): void
 	{
 		$this->qualityModel->edit_status_paper($paperId, $status, $projectId);
 	}

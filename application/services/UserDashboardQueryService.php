@@ -10,7 +10,7 @@ final class UserDashboardQueryService
 	{
 	}
 
-	/** @return array{projects: array, recent_activity: array} */
+	/** @return array{projects: array<int, mixed>, recent_activity: array<int, mixed>} */
 	public function get(string $email): array
 	{
 		return $this->reader->getDashboard($email);

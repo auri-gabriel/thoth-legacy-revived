@@ -10,6 +10,7 @@ final class UserProfileQueryService
 	{
 	}
 
+	/** @return array<string, mixed>|null */
 	public function get(string $email): ?array
 	{
 		return $this->reader->getProfile($email);

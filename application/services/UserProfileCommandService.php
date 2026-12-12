@@ -15,6 +15,7 @@ final class UserProfileCommandService
 		return $this->gateway->isEmailUnique($email);
 	}
 
+	/** @param array<string, mixed> $data */
 	public function update(string $email, array $data): bool
 	{
 		return $this->gateway->update($email, $data);

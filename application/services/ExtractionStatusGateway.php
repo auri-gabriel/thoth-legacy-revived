@@ -4,5 +4,5 @@ declare(strict_types=1);
 
 interface ExtractionStatusGateway
 {
-	public function updateStatus($paperId, $status, $projectId): void;
+	public function updateStatus(int|string $paperId, mixed $status, int|string $projectId): void;
 }

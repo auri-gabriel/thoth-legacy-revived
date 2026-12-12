@@ -42,7 +42,7 @@ class Search_String
 
 	/**
 	 * Method to retrieve the search string database.
-	 * @return String database
+	 * @return Database database
 	 */
 	public function get_database()
 	{

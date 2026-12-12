@@ -10,17 +10,17 @@ final class QualityCommandService
 	{
 	}
 
-	public function editStatus($paperId, $status, $projectId): void
+	public function editStatus(int|string $paperId, mixed $status, int|string $projectId): void
 	{
 		$this->gateway->editStatus($paperId, $status, $projectId);
 	}
 
-	public function updateNote($paperId, $note, $projectId): void
+	public function updateNote(int|string $paperId, mixed $note, int|string $projectId): void
 	{
 		$this->gateway->updateNote($paperId, $note, $projectId);
 	}
 
-	public function resolveConflict($paperId, $status, $projectId): void
+	public function resolveConflict(int|string $paperId, mixed $status, int|string $projectId): void
 	{
 		$this->gateway->resolveConflict($paperId, $status, $projectId);
 	}

@@ -1,10 +1,12 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
+require_once __DIR__ . '/SelectionCriterion.php';
+
 /**
  * Class to represent the Inclusion Criteria;
  */
-class Inclusion_Criteria
+class Inclusion_Criteria implements SelectionCriterion
 {
 
 	private $id;

@@ -7,43 +7,47 @@ declare(strict_types=1);
  */
 interface ProjectProtocolSource
 {
+	/** @return array<int, mixed> */
 	public function getDomains(): array;
+	/** @return array<int, mixed> */
 	public function getLanguages(): array;
+	/** @return array<int, mixed> */
 	public function getStudyTypes(): array;
+	/** @return array<int, mixed> */
 	public function getKeywords(): array;
 	public function getStartDate(): ?string;
 	public function getEndDate(): ?string;
 
-	/** @return object[] */
+	/** @return Research_Question[] */
 	public function getResearchQuestions(): array;
 
-	/** @return object[] */
+	/** @return Database[] */
 	public function getDatabases(): array;
 
-	/** @return object[] */
+	/** @return Term[] */
 	public function getTerms(): array;
 
-	/** @return object[] */
+	/** @return Search_String[] */
 	public function getSearchStrings(): array;
 
 	public function getSearchStrategy(): string;
 	public function getInclusionRule(): string;
 	public function getExclusionRule(): string;
 
-	/** @return object[] */
+	/** @return Inclusion_Criteria[] */
 	public function getInclusionCriteria(): array;
 
-	/** @return object[] */
+	/** @return Exclusion_Criteria[] */
 	public function getExclusionCriteria(): array;
 
-	/** @return object[] */
+	/** @return Quality_Score[] */
 	public function getQualityScores(): array;
 
 	public function getMinimumQualityScore(): object;
 
-	/** @return object[] */
+	/** @return Question_Quality[] */
 	public function getQualityQuestions(): array;
 
-	/** @return object[] */
+	/** @return Question_Extraction[] */
 	public function getExtractionQuestions(): array;
 }

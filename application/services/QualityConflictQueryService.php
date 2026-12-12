@@ -11,7 +11,7 @@ final class QualityConflictQueryService
 	}
 
 	/** @return array<string, mixed> */
-	public function getPaperConflict($paperId, $projectId): array
+	public function getPaperConflict(int|string $paperId, int|string $projectId): array
 	{
 		return $this->reader->getPaperConflict($paperId, $projectId);
 	}

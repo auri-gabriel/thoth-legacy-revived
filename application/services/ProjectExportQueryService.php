@@ -21,12 +21,15 @@ final class ProjectExportQueryService
 	}
 
 	/** @return object[] */
-	public function getBibPapers(int $projectId, $step): array
+	public function getBibPapers(int $projectId, mixed $step): array
 	{
 		return $this->reader->getBibPapers($projectId, $step);
 	}
 
-	/** @param string[] $steps @return array<string, mixed> */
+	/**
+	 * @param string[] $steps
+	 * @return array<string, mixed>
+	 */
 	public function getLatexExtra(int $projectId, array $steps): array
 	{
 		return $this->reader->getLatexExtra($projectId, $steps);

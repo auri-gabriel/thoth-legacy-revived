@@ -4,5 +4,7 @@ parameters:
 		- application/services
 	bootstrapFiles:
 		- phpstan-bootstrap.php
+	scanDirectories:
+		- application/libraries/domain
 	excludePaths:
 		- */CodeIgniter*.php

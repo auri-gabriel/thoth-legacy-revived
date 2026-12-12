@@ -11,7 +11,7 @@ final class ProjectOverviewQueryService
 	}
 
 	/**
-	* @return array{project: object, logs: array}
+	* @return array{project: object, logs: array<int, mixed>}
 	*/
 	public function get(int $projectId): array
 	{

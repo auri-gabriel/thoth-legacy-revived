@@ -10,6 +10,7 @@ final class QualityEvaluationService
 	{
 	}
 
+	/** @return array<string, mixed> */
 	public function evaluateMember(
 		int|string $paperId,
 		int|string $questionId,
@@ -23,6 +24,7 @@ final class QualityEvaluationService
 		return $result;
 	}
 
+	/** @return array<string, mixed> */
 	public function evaluateConflict(
 		int|string $paperId,
 		int|string $questionId,

@@ -118,7 +118,7 @@ final class CodeIgniterProjectProtocolGateway implements ProjectProtocolGateway
         $this->codeIgniter->Criteria_Model->add_criteria($id, $description, $preSelected, $projectId, $type);
     }
 
-    public function addGeneralQualityScore(int $start, int $end, string $description, int $projectId): void
+    public function addGeneralQualityScore(float $start, float $end, string $description, int $projectId): void
     {
         $this->codeIgniter->Quality_Model->add_general_quality_score($start, $end, $description, $projectId);
     }
@@ -128,7 +128,7 @@ final class CodeIgniterProjectProtocolGateway implements ProjectProtocolGateway
         $this->codeIgniter->Quality_Model->edit_min_score($description, $projectId);
     }
 
-    public function addQualityQuestion(string $id, string $description, int $weight, int $projectId): void
+    public function addQualityQuestion(string $id, string $description, float $weight, int $projectId): void
     {
         $this->codeIgniter->Quality_Model->add_qa($id, $description, $weight, $projectId);
     }

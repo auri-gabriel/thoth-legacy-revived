@@ -10,7 +10,7 @@ final class CodeIgniterExtractionAnswerGateway implements ExtractionAnswerGatewa
 	{
 	}
 
-	public function editText($paperNumber, $questionId, $text, $oldStatus, $projectId): array
+	public function editText(int|string $paperNumber, int|string $questionId, mixed $text, mixed $oldStatus, int|string $projectId): array
 	{
 		return $this->extractionModel->edit_txt_qe(
 			$paperNumber,
@@ -21,7 +21,7 @@ final class CodeIgniterExtractionAnswerGateway implements ExtractionAnswerGatewa
 		);
 	}
 
-	public function editOption($paperNumber, $questionId, $option, $oldStatus, $projectId): array
+	public function editOption(int|string $paperNumber, int|string $questionId, mixed $option, mixed $oldStatus, int|string $projectId): array
 	{
 		return $this->extractionModel->edit_op_qe(
 			$paperNumber,
@@ -32,7 +32,7 @@ final class CodeIgniterExtractionAnswerGateway implements ExtractionAnswerGatewa
 		);
 	}
 
-	public function editCheck($paperNumber, $questionId, $option, $oldStatus, $projectId): array
+	public function editCheck(int|string $paperNumber, int|string $questionId, mixed $option, mixed $oldStatus, int|string $projectId): array
 	{
 		return $this->extractionModel->edit_check_qe(
 			$paperNumber,

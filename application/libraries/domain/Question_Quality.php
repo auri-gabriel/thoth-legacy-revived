@@ -45,7 +45,7 @@ class Question_Quality
 
 	/**
 	 * Method to retrieve the question quality min to approve.
-	 * @return Score_Rule min_to_approve
+	 * @return Score_Quality|null min_to_approve
 	 */
 	public function get_min_to_approve()
 	{
@@ -54,7 +54,7 @@ class Question_Quality
 
 	/**
 	 * Method to change the question quality min to approve.
-	 * @param Score_Rule $min_to_approve
+	 * @param Score_Quality|null $min_to_approve
 	 * @throws InvalidArgumentException
 	 */
 	public function set_min_to_approve($min_to_approve)
@@ -64,7 +64,7 @@ class Question_Quality
 
 	/**
 	 * Method to retrieve the question quality scores.
-	 * @return array(Score_Rule) scores
+	 * @return Score_Quality[] scores
 	 */
 	public function get_scores()
 	{
@@ -73,7 +73,7 @@ class Question_Quality
 
 	/**
 	 * Method to change the question quality scores.
-	 * @param Score_Rule $scores
+	 * @param Score_Quality $scores
 	 * @throws InvalidArgumentException
 	 */
 	public function set_scores($scores)

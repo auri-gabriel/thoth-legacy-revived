@@ -9,8 +9,11 @@ interface ProjectExportReader
 	public function getLatexProject(int $projectId): object;
 
 	/** @return object[] */
-	public function getBibPapers(int $projectId, $step): array;
+	public function getBibPapers(int $projectId, mixed $step): array;
 
-	/** @param string[] $steps @return array<string, mixed> */
+	/**
+	 * @param string[] $steps
+	 * @return array<string, mixed>
+	 */
 	public function getLatexExtra(int $projectId, array $steps): array;
 }

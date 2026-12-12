@@ -11,7 +11,7 @@ final class ProjectPlanningQueryService
 	}
 
 	/**
-	* @return array{project: object, languages: array, study_types: array, databases: array, rules: array, question_types: array}
+	* @return array{project: object, languages: array<int, mixed>, study_types: array<int, mixed>, databases: array<int, mixed>, rules: array<int, mixed>, question_types: array<int, mixed>}
 	*/
 	public function get(int $projectId): array
 	{

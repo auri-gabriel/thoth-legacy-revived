@@ -10,7 +10,7 @@ final class ProjectSearchQueryService
 	{
 	}
 
-	/** @return array */
+	/** @return array<int, mixed> */
 	public function search(mixed $term, ?string $email): array
 	{
 		return $this->reader->search($term, $email);

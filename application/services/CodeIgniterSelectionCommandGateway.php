@@ -10,22 +10,22 @@ final class CodeIgniterSelectionCommandGateway implements SelectionCommandGatewa
 	{
 	}
 
-	public function editStatus($paperId, $status, $projectId): void
+	public function editStatus(int|string $paperId, mixed $status, int|string $projectId): void
 	{
 		$this->selectionModel->edit_status_selection($paperId, $status, $projectId);
 	}
 
-	public function editStatusForPapers(array $paperIds, $status, $projectId): void
+	public function editStatusForPapers(array $paperIds, mixed $status, int|string $projectId): void
 	{
 		$this->selectionModel->edit_status_selection_papers($paperIds, $status, $projectId);
 	}
 
-	public function resolveConflict($paperId, $status, $projectId): void
+	public function resolveConflict(int|string $paperId, mixed $status, int|string $projectId): void
 	{
 		$this->selectionModel->edit_status_paper($paperId, $status, $projectId);
 	}
 
-	public function updateNote($paperId, $note, $projectId): void
+	public function updateNote(int|string $paperId, mixed $note, int|string $projectId): void
 	{
 		$this->selectionModel->update_note_selection($paperId, $note, $projectId);
 	}

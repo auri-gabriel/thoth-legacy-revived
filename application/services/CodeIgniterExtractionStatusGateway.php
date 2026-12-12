@@ -10,7 +10,7 @@ final class CodeIgniterExtractionStatusGateway implements ExtractionStatusGatewa
 	{
 	}
 
-	public function updateStatus($paperId, $status, $projectId): void
+	public function updateStatus(int|string $paperId, mixed $status, int|string $projectId): void
 	{
 		$this->extractionModel->edit_status_ex($paperId, $status, $projectId);
 	}

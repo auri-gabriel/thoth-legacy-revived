@@ -32,9 +32,9 @@ interface ProjectProtocolGateway
     public function editExclusionRule(string $rule, int $projectId): void;
     public function addCriteria(string $id, string $description, bool $preSelected, int $projectId, string $type): void;
 
-    public function addGeneralQualityScore(int $start, int $end, string $description, int $projectId): void;
+	public function addGeneralQualityScore(float $start, float $end, string $description, int $projectId): void;
     public function editMinimumQualityScore(string $description, int $projectId): void;
-    public function addQualityQuestion(string $id, string $description, int $weight, int $projectId): void;
+	public function addQualityQuestion(string $id, string $description, float $weight, int $projectId): void;
     public function addQualityScore(string $rule, int $score, string $description, int $projectId, string $questionId): void;
     public function editQuestionMinimumScore(int $score, int $projectId): void;
 

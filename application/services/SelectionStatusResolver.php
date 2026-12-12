@@ -14,9 +14,9 @@ final class SelectionStatusResolver
 	public const REMOVED = 5;
 
 	/**
-	* @param array<int, object> $inclusionCriteria
-	* @param array<int, object> $exclusionCriteria
-	* @param array{inclusion: array<int, object>, exclusion: array<int, object>} $evaluatedCriteria
+	* @param array<int, SelectionCriterion> $inclusionCriteria
+	* @param array<int, SelectionCriterion> $exclusionCriteria
+	* @param array{inclusion: array<int, SelectionCriterion>, exclusion: array<int, SelectionCriterion>} $evaluatedCriteria
 	* @return array{status: int|string, change: bool}
 	*/
 	public function resolve(
@@ -52,8 +52,8 @@ final class SelectionStatusResolver
 	}
 
 	/**
-	* @param array<int, object> $criteria
-	* @param array<int, object> $evaluated
+	* @param array<int, SelectionCriterion> $criteria
+	* @param array<int, SelectionCriterion> $evaluated
 	*/
 	private function matchesRule(string $rule, array $criteria, array $evaluated): bool
 	{
@@ -66,8 +66,8 @@ final class SelectionStatusResolver
 	}
 
 	/**
-	* @param array<int, object> $criteria
-	* @param array<int, object> $evaluated
+	* @param array<int, SelectionCriterion> $criteria
+	* @param array<int, SelectionCriterion> $evaluated
 	*/
 	private function matchesPreSelectedCriteria(array $criteria, array $evaluated): bool
 	{

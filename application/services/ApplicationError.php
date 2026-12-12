@@ -37,11 +37,13 @@ final class ApplicationError extends RuntimeException
 		return $this->context;
 	}
 
+	/** @param array<string, scalar|null> $context */
 	public static function validation(string $message, array $context = array()): self
 	{
 		return new self(self::VALIDATION, $message, $context);
 	}
 
+	/** @param array<string, scalar|null> $context */
 	public static function infrastructure(string $message, array $context = array()): self
 	{
 		return new self(self::INFRASTRUCTURE, $message, $context);

@@ -10,7 +10,7 @@ final class ProjectCreationSourceQueryService
 	{
 	}
 
-	/** @return array */
+	/** @return array<int, mixed> */
 	public function getAvailableProjects(string $email): array
 	{
 		return $this->reader->getAvailableProjects($email);
