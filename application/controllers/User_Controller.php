@@ -108,7 +108,9 @@ class User_Controller extends Pattern_Controller
 		$this->load->library('form_validation');
 
 		$email = $this->session->userdata('email');
-		$user = $this->User_Model->get_user_by_email($email);
+		$user = (new UserProfileQueryService(
+			new CodeIgniterUserProfileReader($this->User_Model)
+		))->get($email);
 
 		$this->form_validation->set_rules('current_password', 'Current Password', 'required');
 		$this->form_validation->set_rules('new_password', 'New Password', 'required|min_length[6]');
