@@ -45,4 +45,18 @@ final class QualityScoreCalculatorTest extends PHPUnit\Framework\TestCase
 			)
 		);
 	}
+
+	public function testSparseQuestionIdentifiersRemainAddressable(): void
+	{
+		self::assertSame(
+			array('score' => 100.0, 'status' => QualityScoreCalculator::ACCEPTED),
+			(new QualityScoreCalculator())->calculate(
+				array(179 => 100),
+				array(179 => 100),
+				array(179 => 0),
+				0,
+				array(179)
+			)
+		);
+	}
 }
