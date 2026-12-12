@@ -7,7 +7,7 @@ The current modernization branch passed `npm run validate` on 2026-12-12.
 - Sass compilation completed with existing Bootstrap and Sass deprecation warnings.
 - `composer validate --strict` passed.
 - `composer audit --locked` reported no security advisories.
-- Scoped PHPStan analysis passed for framework-independent application services at level 5. CodeIgniter adapters and the legacy framework layer remain outside this initial scope.
+- Scoped PHPStan analysis passed for framework-independent application services at level 6. CodeIgniter adapters and the legacy framework layer remain outside this initial scope.
 - The application boundary check passed. It rejects framework globals in non-CodeIgniter services and direct model method calls from controllers.
 - PHP syntax validation passed for the application.
 - PHPUnit passed 97 tests and 172 assertions.
@@ -58,6 +58,6 @@ The journey exposed and fixed two compatibility defects: conducting views compar
 ## Limitations and outstanding work
 
 - Integration fixtures for transaction rollback, project scoping, and eligibility rules are not yet part of the PHPUnit suite.
-- PHPStan is configured at level 5 for framework-independent application services. Level 8 currently reports 193 findings, mainly missing value types, legacy untyped contracts, and domain-object shape declarations. The legacy framework layer requires a separate baseline before deeper analysis can be enforced.
+- PHPStan is configured at level 6 for framework-independent application services. The legacy framework layer requires a separate baseline before deeper analysis can be enforced.
 - Persistence access remains in explicit CodeIgniter adapters for authentication and activity logging; application controllers no longer call those models directly.
 - Search-string formatting preserves legacy output, including the current Engineering Village parenthesis shape. A product decision is required before changing it.

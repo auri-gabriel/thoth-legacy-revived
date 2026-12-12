@@ -53,7 +53,7 @@ class DocxExportService
     // Private fill helpers
     // -------------------------------------------------------------------------
 
-    private function fill_basic_info(\PhpOffice\PhpWord\TemplateProcessor $tpl, $project): void
+    private function fill_basic_info(\PhpOffice\PhpWord\TemplateProcessor $tpl, object $project): void
     {
         $tpl->setValue('title',       $project->get_title());
         $tpl->setValue('description', $project->get_description());
@@ -61,6 +61,7 @@ class DocxExportService
         $tpl->setValue('strategy',    $project->get_search_strategy());
     }
 
+    /** @param object[] $members */
     private function fill_members(\PhpOffice\PhpWord\TemplateProcessor $tpl, array $members): void
     {
         $tpl->setValue('member',      $this->join_field($members, 'get_name'));
@@ -68,7 +69,7 @@ class DocxExportService
         $tpl->setValue('instituition', $this->join_field($members, 'get_institution'));
     }
 
-    private function fill_planning_lists(\PhpOffice\PhpWord\TemplateProcessor $tpl, $project): void
+    private function fill_planning_lists(\PhpOffice\PhpWord\TemplateProcessor $tpl, object $project): void
     {
         $tpl->setValue('domain',     $this->join_values($project->get_domains()));
         $tpl->setValue('language',   $this->join_values($project->get_languages()));
@@ -76,6 +77,7 @@ class DocxExportService
         $tpl->setValue('keyword',    $this->join_values($project->get_keywords()));
     }
 
+    /** @param object[] $questions */
     private function fill_research_questions(\PhpOffice\PhpWord\TemplateProcessor $tpl, array $questions): void
     {
         $tpl->cloneRow('id_rq', count($questions));
@@ -86,6 +88,7 @@ class DocxExportService
         }
     }
 
+    /** @param object[] $databases */
     private function fill_databases(\PhpOffice\PhpWord\TemplateProcessor $tpl, array $databases): void
     {
         $tpl->cloneRow('db_name', count($databases));
@@ -96,6 +99,7 @@ class DocxExportService
         }
     }
 
+    /** @param object[] $terms */
     private function fill_terms(\PhpOffice\PhpWord\TemplateProcessor $tpl, array $terms): void
     {
         $tpl->cloneRow('term', count($terms));
@@ -107,6 +111,7 @@ class DocxExportService
         }
     }
 
+    /** @param object[] $strings */
     private function fill_search_strings(\PhpOffice\PhpWord\TemplateProcessor $tpl, array $strings): void
     {
         $tpl->cloneRow('db_string', count($strings));
@@ -117,7 +122,7 @@ class DocxExportService
         }
     }
 
-    private function fill_criteria(\PhpOffice\PhpWord\TemplateProcessor $tpl, $project): void
+    private function fill_criteria(\PhpOffice\PhpWord\TemplateProcessor $tpl, object $project): void
     {
         $tpl->setValue('inclusion_rule', $project->get_inclusion_rule());
         $inclusion = $project->get_inclusion_criteria();
@@ -138,7 +143,7 @@ class DocxExportService
         }
     }
 
-    private function fill_quality(\PhpOffice\PhpWord\TemplateProcessor $tpl, $project): void
+    private function fill_quality(\PhpOffice\PhpWord\TemplateProcessor $tpl, object $project): void
     {
         $score_min = $project->get_score_min();
         $tpl->setValue('ge_min_to_app', $score_min ? $score_min->get_description() : '');
@@ -172,6 +177,7 @@ class DocxExportService
         }
     }
 
+    /** @param object[] $questions */
     private function fill_extraction_questions(\PhpOffice\PhpWord\TemplateProcessor $tpl, array $questions): void
     {
         $tpl->cloneRow('id_qe', count($questions));
@@ -193,6 +199,7 @@ class DocxExportService
     /**
      * Call $getter on each object in $items and join with ', '.
      */
+    /** @param object[] $items */
     private function join_field(array $items, string $getter): string
     {
         return implode(', ', array_map(fn($item) => $item->$getter(), $items));
@@ -201,6 +208,7 @@ class DocxExportService
     /**
      * Join a flat array of scalar values with ', '.
      */
+    /** @param array<int, scalar> $values */
     private function join_values(array $values): string
     {
         return implode(', ', $values);
