@@ -41,7 +41,7 @@
 |---|---|---:|---|---|
 | Medium | application/third_party/vendor/mikey179/vfsStream/src/main/php/org/bovigo/vfs/vfsStream.php | 309 | Tracked legacy vendor code does not parse on PHP 8.1. | Migrate or remove the bundled vendor tree in a separately scoped dependency task. |
 | Low | assets/scss and Bootstrap imports | N/A | CSS build emits Sass deprecation warnings. | Migrate SCSS imports and legacy Bootstrap APIs in a front-end maintenance task. |
-| Low | Browser journey definition | N/A | No seeded authenticated browser journey is defined for project navigation. | Add disposable test credentials and a browser smoke fixture before release. |
+| Low | Browser automation fixture | N/A | Browser QA currently uses a disposable manually created account and project. | Add a repeatable seeded browser fixture before CI release gates. |
 
 ## Conclusion
 

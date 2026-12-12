@@ -33,7 +33,7 @@ Keep database queries in models or adapters. Keep authorization decisions indepe
 
 - [x] TU-08 — Authorization decisions cover role and membership boundaries. ProjectAuthorizationTest covers five decision boundaries.
 - [x] TI-01 — Protected routes deny unauthorized requests. Pattern_Controller delegates all existing validate_level gates to the pure decision.
-- [ ] E2E-01 — Project navigation remains available to authorized users. Browser validation remains pending because no browser automation is configured.
+- [x] E2E-01 — Project navigation remains available to authorized users. Disposable browser QA created a project and opened its overview and planning routes.
 
 ## Relevant files
 

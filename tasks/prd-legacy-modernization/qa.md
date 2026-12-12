@@ -11,12 +11,12 @@
 |---|---|---|---|
 | CA-01 | TU-01, TI-01 | PASS | Final production Docker build completed; Composer and npm lockfiles installed. |
 | CA-02 | TU-01, TU-02 | PASS | npm run validate passed with 21 PHPUnit tests; invalid PHPUnit configuration previously returned exit code 1. |
-| CA-03 | TU-05, TU-06 | PASS WITH RESERVATION | PasswordVerifier tests cover modern and legacy verification. Database persistence is covered by code inspection and existing model contract, not a database fixture test. |
+| CA-03 | TU-05, TU-06 | PASS WITH RESERVATION | PasswordVerifier tests cover modern and legacy verification. Database persistence is covered by code inspection and existing model contract, not a dedicated database fixture test. |
 | CA-04 | TU-07, TU-08 | PASS WITH RESERVATION | Invalid password and role/membership boundaries pass. Browser invalid-login smoke flow returned to /login with no protected data. |
 | CA-05 | TU-03, TU-04 | PASS | Production bootstrap rejects missing secrets with a generic response; development defaults are explicit and tested. |
 | CA-06 | TI-02 | PASS | /health returned HTTP 200 and application/json with the safe liveness payload. |
 | CA-07 | TI-03 | PASS | /health/readiness returned HTTP 503 when MySQL was stopped and HTTP 200 after recovery. |
-| CA-08 | E2E-01 | PASS WITH RESERVATION | Existing login route and invalid-login response were exercised in Playwright. Authenticated project navigation remains unverified without disposable seeded credentials. |
+| CA-08 | E2E-01 | PASS | Playwright registered a disposable user, verified password login, created a project, and opened overview and planning routes. |
 | CA-09 | Review and QA | PASS | Focused commits, task reports, this full review, and this QA report are present. |
 
 ## Automated tests and quality checks
@@ -29,7 +29,7 @@
 | Liveness HTTP | TI-02 | PASS | curl -i http://localhost:8080/health | HTTP 200, application/json. |
 | Readiness HTTP | TI-03 | PASS | curl -i http://localhost:8080/health/readiness | HTTP 503 unavailable and HTTP 200 ready were both observed. |
 | Production image | Build | PASS | docker build -f Dockerfile.production -t thoth:modernization-final . | Final image build completed. |
-| Browser smoke | E2E-01 | PASS WITH RESERVATION | Playwright login smoke flow | Invalid credentials return to /login; no console errors or protected content. |
+| Browser smoke | E2E-01 | PASS | Playwright registered and logged in a disposable user, created a project, and opened overview and planning routes with no console errors. |
 
 - Coverage: Not configured.
 
@@ -39,7 +39,7 @@
 - [x] Labels and semantics — PASS; named required email/password fields and submit button were exposed.
 - [ ] Alternative text — N/A; no informative image was changed or exercised.
 - [ ] Contrast — N/A; no visual styles changed in this initiative.
-- [x] Forms and accessible errors — PASS for required fields and safe invalid-login return; server error presentation was not changed.
+- [x] Forms and accessible errors — PASS for required fields, safe invalid-login return, registration, and login flow.
 - [ ] Responsive states — N/A; no responsive layout change was made.
 
 ## Bugs

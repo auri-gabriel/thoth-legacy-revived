@@ -34,7 +34,7 @@ Use the password verification contract in the TechSpec. Keep legacy support narr
 - [x] TU-06 — Legacy hash verifies and returns a modern replacement. Covered by PasswordVerifierTest.
 - [x] TU-07 — Invalid password does not upgrade or disclose details. Covered by PasswordVerifierTest.
 - [x] TI-01 — Login persistence updates only after successful verification. Login_Model now updates only after a verified result.
-- [ ] E2E-01 — Login smoke journey remains compatible. Browser validation remains pending because no browser automation is configured.
+- [x] E2E-01 — Login smoke journey remains compatible. Disposable browser QA registered a user, logged out, and signed in again successfully.
 
 ## Relevant files
 

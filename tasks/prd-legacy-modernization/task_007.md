@@ -31,7 +31,7 @@ Do not perform a broad rewrite. Each extraction MUST be independently deployable
 
 - [x] TU-01 — Extracted operation covers the section-to-model business rules. 2 tests pass.
 - [x] TI-01 — Persistence contract remains compatible. The operation calls the existing model read methods and preserves their result keys.
-- [ ] E2E-01 — Critical user journey remains compatible. Browser automation is not configured; route-level smoke validation remains follow-up work.
+- [x] E2E-01 — Critical user journey remains compatible. Disposable browser QA reached the authenticated project overview and planning routes after registration and login.
 
 ## Relevant files
 
