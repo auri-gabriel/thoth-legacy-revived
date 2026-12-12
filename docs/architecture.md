@@ -40,6 +40,8 @@ Extraction completion now uses `ExtractionStatusResolver` to decide whether all 
 
 Extraction answer commands now use `ExtractionAnswerService` and `ExtractionAnswerGateway`. The CodeIgniter gateway delegates text, single-choice, and multiple-choice persistence to the existing model methods. The controller retains authorization, activity logging, and JSON response handling.
 
+Extraction paper reads and explicit status updates now use `ExtractionPaperQueryService` and `ExtractionStatusService`, preserving the existing JSON payload and status command contract.
+
 Reporting page composition now uses `ProjectReportingQueryService` and `ProjectReportingReader`. The CodeIgniter reader preserves all existing report fields and activity-series fallbacks.
 
 The export flow uses `ProjectExportQueryService` and `ProjectExportReader` for data preparation:

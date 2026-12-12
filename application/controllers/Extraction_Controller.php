@@ -4,6 +4,10 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 require_once APPPATH . 'controllers/Pattern_Controller.php';
 require_once APPPATH . 'services/CodeIgniterExtractionAnswerGateway.php';
 require_once APPPATH . 'services/ExtractionAnswerService.php';
+require_once APPPATH . 'services/CodeIgniterExtractionPaperReader.php';
+require_once APPPATH . 'services/ExtractionPaperQueryService.php';
+require_once APPPATH . 'services/CodeIgniterExtractionStatusGateway.php';
+require_once APPPATH . 'services/ExtractionStatusService.php';
 
 class Extraction_Controller extends Pattern_Controller
 {
@@ -197,7 +201,9 @@ class Extraction_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 2, 3, 4));
 
 			$this->load->model("Extraction_Model");
-			$data = $this->Extraction_Model->get_paper_ex($id, $id_project);
+			$data = (new ExtractionPaperQueryService(
+				new CodeIgniterExtractionPaperReader($this->Extraction_Model)
+			))->getPaper((int) $id, (int) $id_project);
 
 			echo json_encode($data);
 		} catch (Exception $e) {
@@ -219,7 +225,7 @@ class Extraction_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Extraction_Model");
-			$this->Extraction_Model->edit_status_ex($id_paper, $status, $id_project);
+			$this->status_service()->updateStatus($id_paper, $status, $id_project);
 
 			$activity = "Edited status extraction to paper " . $id_paper;
 			$this->insert_log($activity, 3, $id_project);
@@ -321,6 +327,13 @@ class Extraction_Controller extends Pattern_Controller
 	{
 		return new ExtractionAnswerService(
 			new CodeIgniterExtractionAnswerGateway($this->Extraction_Model)
+		);
+	}
+
+	private function status_service(): ExtractionStatusService
+	{
+		return new ExtractionStatusService(
+			new CodeIgniterExtractionStatusGateway($this->Extraction_Model)
 		);
 	}
 
