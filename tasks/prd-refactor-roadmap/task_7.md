@@ -20,6 +20,8 @@ Move quality scoring, thresholds, member evaluations, status transitions, and co
 
 ## Implementation details
 
+Quality planning CRUD commands are now isolated behind `QualityPlanningCommandService`; integration and end-to-end verification remain outstanding.
+
 Preserve current status vocabulary and the meaning of configured score weights and thresholds until product decisions approve changes.
 
 ## Related acceptance criteria
