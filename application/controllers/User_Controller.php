@@ -5,6 +5,8 @@ require_once APPPATH . 'controllers/Pattern_Controller.php';
 require_once APPPATH . 'services/PasswordVerifier.php';
 require_once APPPATH . 'services/CodeIgniterUserDashboardReader.php';
 require_once APPPATH . 'services/UserDashboardQueryService.php';
+require_once APPPATH . 'services/CodeIgniterUserProfileReader.php';
+require_once APPPATH . 'services/UserProfileQueryService.php';
 
 /**
  * @property User_Model $User_Model
@@ -48,7 +50,9 @@ class User_Controller extends Pattern_Controller
 		$this->load->model('User_Model');
 
 		$email = $this->session->userdata('email');
-		$user = $this->User_Model->get_user_by_email($email);
+		$user = (new UserProfileQueryService(
+			new CodeIgniterUserProfileReader($this->User_Model)
+		))->get($email);
 
 		$this->render('pages/user/profile', ['user' => $user]);
 	}
