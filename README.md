@@ -101,7 +101,10 @@ cp application/config/database_sample.php application/config/database.php
 cp application/config/config_sample.php application/config/config.php
 ```
 
-Optionally edit these files to match your local database settings.
+Create a local .env file from .env.example and edit it for local settings.
+Production deployments MUST provide explicit APP_BASE_URL, APP_ENCRYPTION_KEY,
+DB_HOST, DB_USERNAME, DB_PASSWORD, and DB_DATABASE values. The application
+rejects missing or development values before CodeIgniter starts in production.
 
 ### 5) Start containers
 
