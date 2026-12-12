@@ -11,10 +11,10 @@ Capture current project creation and protocol-copy behavior before extracting it
 
 ## Subtasks
 
-- [ ] 3.1 Identify project creation persistence and logging effects.
-- [ ] 3.2 Add isolated tests for protocol-copy ordering and source-to-target mapping.
-- [ ] 3.3 Add failure-path coverage for incomplete source protocol data.
-- [ ] 3.4 Record unresolved product semantics as follow-up questions.
+- [x] 3.1 Identify project creation persistence and logging effects.
+- [x] 3.2 Add isolated tests for protocol-copy ordering and source-to-target mapping.
+- [x] 3.3 Add failure-path coverage for incomplete source protocol data.
+- [x] 3.4 Record unresolved product semantics as follow-up questions.
 
 ## Implementation details
 
@@ -28,9 +28,9 @@ Do not change application behavior. Use fakes or adapters instead of a live data
 
 ## Task tests
 
-- [ ] TU-06 — Protocol sections are copied to the target project.
-- [ ] TU-07 — Papers and memberships are not copied.
-- [ ] TI-02 — Multi-write failure behavior is documented.
+- [x] TU-06 — Protocol sections are copied to the target project.
+- [x] TU-07 — Papers and memberships are not copied.
+- [x] TI-02 — Multi-write failure behavior is documented.
 
 ## Relevant files
 

@@ -4,7 +4,7 @@
 
 - [x] 1.0 Introduce an explicit project access application boundary
 - [x] 2.0 Add framework-independent application errors and input contracts
-- [ ] 3.0 Add characterization coverage for project creation and protocol copying
+- [x] 3.0 Add characterization coverage for project creation and protocol copying
 - [ ] 4.0 Extract project creation and protocol copying use cases
 - [ ] 5.0 Extract project planning query services
 - [ ] 6.0 Extract study selection workflow rules
