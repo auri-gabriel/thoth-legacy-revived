@@ -16,7 +16,7 @@ Remove verified duplicate orchestration, strengthen static checks, update archit
 - [x] 10.2 Add or improve static analysis and dependency checks where justified. Composer manifest and locked-advisory checks are part of validation; deeper static analysis remains scoped follow-up work because the legacy framework layer has no analysis baseline.
 - [x] 10.3 Update architecture and operations documentation.
 - [x] 10.4 Run full repository validation.
-- [ ] 10.5 Record limitations, risks, and outstanding product decisions.
+- [x] 10.5 Record limitations, risks, and outstanding product decisions in `docs/verification.md`.
 
 ## Implementation details
 

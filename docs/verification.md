@@ -1,0 +1,49 @@
+# Verification Record
+
+## Repository validation
+
+The current modernization branch passed `npm run validate` on 2026-12-12.
+
+- Sass compilation completed with existing Bootstrap and Sass deprecation warnings.
+- `composer validate --strict` passed.
+- `composer audit --locked` reported no security advisories.
+- PHP syntax validation passed for the application.
+- PHPUnit passed 81 tests and 146 assertions.
+
+The production image build also completed successfully with:
+
+```text
+docker build -f Dockerfile.production -t thoth:local .
+```
+
+## Runtime smoke verification
+
+The Docker runtime returned HTTP 200 for `/health` and `/health/readiness`.
+
+An authenticated seeded browser session opened project 79 and verified these routes:
+
+- `/dashboard`
+- `/projects/79`
+- `/projects/79/planning`
+- `/projects/79/conducting`
+- `/projects/79/reporting`
+- `/projects/79/study-selection-admin`
+- `/projects/79/quality-admin`
+- `/projects/79/export`
+
+The conducting tabs returned HTTP 200 from their AJAX endpoints:
+
+- `/projects/conducting/import-studies?id=79`
+- `/projects/conducting/study-selection?id=79`
+- `/projects/conducting/quality-assessment?id=79`
+- `/projects/conducting/data-extraction?id=79`
+
+The browser reported zero console errors during tab navigation.
+
+## Limitations and outstanding work
+
+- The smoke verification does not replace full mutation journeys for project creation, study selection, quality assessment, and data extraction.
+- Integration fixtures for transaction rollback, project scoping, and eligibility rules are not yet part of the PHPUnit suite.
+- PHPStan or Psalm is not configured. A baseline must be established before deeper static analysis can be enforced.
+- The application still contains legacy direct model calls in authentication, user administration, and other infrastructure-facing controllers.
+- Search-string formatting preserves legacy output, including the current Engineering Village parenthesis shape. A product decision is required before changing it.

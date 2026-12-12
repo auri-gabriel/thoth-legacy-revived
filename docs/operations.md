@@ -19,6 +19,8 @@ Neither endpoint returns database hostnames, credentials, SQL, or stack traces.
 
 Run `npm run validate` from the repository root. It builds CSS, validates the Composer manifest and locked dependency advisories, runs PHP syntax validation, and runs the PHPUnit suite in the Docker web service. Run `docker build -f Dockerfile.production -t thoth:local .` to validate the production dependency and asset stages.
 
+See [`docs/verification.md`](verification.md) for the latest repository and runtime smoke evidence, limitations, and outstanding work.
+
 ## Rollback
 
 Each modernization increment is independently reversible by deploying its preceding focused Git commit. The completed increments do not change the database schema. Password migration is lazy: a legacy MD5 record is replaced only after successful authentication, and rollback does not restore a previously replaced hash.
