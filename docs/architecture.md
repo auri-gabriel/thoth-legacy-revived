@@ -26,13 +26,15 @@ Quality evaluation commands now use `QualityEvaluationService` and `QualityEvalu
 
 Extraction completion now uses `ExtractionStatusResolver` to decide whether all configured questions have answers. `Extraction_Model` retains question-type-specific persistence queries and status updates.
 
-Reporting page composition now uses `ProjectReportingQueryService` and `ProjectReportingReader`. The CodeIgniter reader preserves all existing report fields and activity-series fallbacks; export data preparation remains on its existing service path.
+Reporting page composition now uses `ProjectReportingQueryService` and `ProjectReportingReader`. The CodeIgniter reader preserves all existing report fields and activity-series fallbacks.
 
-The LaTeX export flow uses this boundary:
+The export flow uses `ProjectExportQueryService` and `ProjectExportReader` for data preparation:
 
-1. `Project_Export_Controller` validates the request and project access.
-2. `LatexExportDataService` loads only the additional data required by the selected export sections.
-3. `LatexExportService` renders the export response.
+1. `CodeIgniterProjectExportReader` adapts the existing `Project_Model` export reads.
+2. `ProjectExportQueryService` exposes DOCX, LaTeX, BibTeX, and conditional LaTeX data reads.
+3. The existing export services render the response or file.
+
+The query boundary preserves the existing export data shape. It does not change authorization or rendering behaviour.
 
 This extraction preserves existing route names, response generation, and model method contracts. It also makes the section-to-data mapping testable without a database.
 
