@@ -91,5 +91,7 @@ require_once APPPATH . 'services/ExtractionPlanningCommandGateway.php';
 require_once APPPATH . 'services/ExtractionPlanningCommandService.php';
 require_once APPPATH . 'services/ResearchQuestionCommandGateway.php';
 require_once APPPATH . 'services/ResearchQuestionCommandService.php';
+require_once APPPATH . 'services/CriteriaCommandGateway.php';
+require_once APPPATH . 'services/CriteriaCommandService.php';
 require_once APPPATH . 'services/HealthResponse.php';
 require_once APPPATH . 'services/exports/LatexExportDataService.php';
