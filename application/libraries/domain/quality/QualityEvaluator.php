@@ -53,11 +53,24 @@ final class QualityEvaluator
 			$rejected = true;
 		}
 
-		$status = count($answers) !== count($expectedAnswers)
+		$status = !$this->hasExpectedAnswers($answers, $expectedAnswers)
 			? QualityStatus::UNCLASSIFIED
 			: ($rejected ? QualityStatus::REJECTED : QualityStatus::ACCEPTED);
 
 		return new QualityEvaluation($score, QualityStatus::fromPersisted($status));
+	}
+
+	/**
+	 * @param array<int|string, mixed> $answers
+	 * @param array<int|string> $expectedAnswers
+	 */
+	private function hasExpectedAnswers(array $answers, array $expectedAnswers): bool
+	{
+		$expectedQuestionIds = array_fill_keys($expectedAnswers, true);
+
+		return count($answers) === count($expectedQuestionIds)
+			&& array_diff_key($answers, $expectedQuestionIds) === array()
+			&& array_diff_key($expectedQuestionIds, $answers) === array();
 	}
 
 	private function number(mixed $value, string $field): float

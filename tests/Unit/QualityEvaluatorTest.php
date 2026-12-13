@@ -62,6 +62,20 @@ final class QualityEvaluatorTest extends TestCase
 		self::assertSame(QualityStatus::ACCEPTED, $result->status()->value());
 	}
 
+	public function testWrongQuestionIdentifierSetRemainsUnclassified(): void
+	{
+		$result = (new QualityEvaluator())->evaluate(
+			array('q2' => 100),
+			array('q2' => 100),
+			array(),
+			0,
+			array('q1')
+		);
+
+		self::assertSame(100.0, $result->score());
+		self::assertSame(QualityStatus::UNCLASSIFIED, $result->status()->value());
+	}
+
 	/**
 	 * @dataProvider invalidConfiguration
 	 */
