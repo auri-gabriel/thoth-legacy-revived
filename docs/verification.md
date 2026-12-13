@@ -449,6 +449,16 @@ The user profile write-path hardening increment passed the following checks on 2
 
 Profile writes now whitelist the supported `User` fields and validate each supplied value before persistence. Password hashing and URL-format validation remain in their existing authentication and controller boundaries.
 
+## Project member write-path invariant
+
+The project member write-path hardening increment passed the following checks on 2026-12-12:
+
+- Project member command tests passed for valid delegation, unsupported levels, and invalid email values.
+- Full validation passed with the current PHPUnit suite and no syntax, static-analysis, dependency, or architecture errors.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+
+Member writes now validate email identity and the supported `Administrator`, `Viewer`, `Researcher`, and `Reviser` level vocabulary before persistence. Invalid levels use the existing exception-based controller error path.
+
 ## Limitations and outstanding work
 
 - Integration fixtures for transaction rollback, project scoping, and eligibility rules are not yet part of the PHPUnit suite.
