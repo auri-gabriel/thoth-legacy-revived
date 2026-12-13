@@ -41,4 +41,22 @@ final class ExtractionAnswerServiceTest extends PHPUnit\Framework\TestCase
 			$gateway->calls
 		);
 	}
+
+	public function testServiceRejectsUnsupportedPreviousStatusBeforePersistence(): void
+	{
+		$gateway = new class implements ExtractionAnswerGateway {
+			public bool $called = false;
+			public function editText($paperNumber, $questionId, $text, $oldStatus, $projectId): array { $this->called = true; return array(); }
+			public function editOption($paperNumber, $questionId, $option, $oldStatus, $projectId): array { return array(); }
+			public function editCheck($paperNumber, $questionId, $option, $oldStatus, $projectId): array { return array(); }
+		};
+
+		$this->expectException(ExtractionDomainException::class);
+
+		try {
+			(new ExtractionAnswerService($gateway))->editText(1, 2, 'answer', 99, 3);
+		} finally {
+			self::assertFalse($gateway->called);
+		}
+	}
 }

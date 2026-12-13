@@ -610,6 +610,16 @@ The extraction-status write-path hardening increment passed the following checks
 
 Extraction status updates now validate paper identifiers and completion statuses through their domain contracts before persistence.
 
+## Extraction-answer invariants
+
+The extraction-answer write-path hardening increment passed the following checks on 2026-12-12:
+
+- Extraction-answer command tests passed for valid delegation and rejection of unsupported previous statuses before persistence.
+- Full validation passed with the current PHPUnit suite and no syntax, static-analysis, dependency, or architecture errors.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+
+Extraction-answer updates now validate paper identifiers, extraction-question identifiers, and previous completion statuses. Empty text and null options remain supported because they clear existing answers.
+
 ## Limitations and outstanding work
 
 - Integration fixtures for transaction rollback, project scoping, and eligibility rules are not yet part of the PHPUnit suite.
