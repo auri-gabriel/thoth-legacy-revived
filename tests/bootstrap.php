@@ -17,6 +17,7 @@ require_once APPPATH . 'libraries/domain/Question_Quality.php';
 require_once APPPATH . 'libraries/domain/Quality_Score.php';
 require_once APPPATH . 'libraries/domain/User.php';
 require_once APPPATH . 'libraries/domain/Project.php';
+require_once APPPATH . 'libraries/domain/Paper.php';
 require_once APPPATH . 'libraries/RuntimeConfiguration.php';
 require_once APPPATH . 'services/authentication/PasswordVerifier.php';
 require_once APPPATH . 'services/user/UserIdentity.php';

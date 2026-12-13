@@ -1,4 +1,7 @@
 <?php
+
+declare(strict_types=1);
+
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 /**
@@ -7,11 +10,11 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 class Paper
 {
 
-	private $id;
-	private $title;
-	private $author;
+	private int|string|null $id = null;
+	private ?string $title = null;
+	private ?string $author = null;
 	private $abstract;
-	private $year;
+	private int|string|null $year = null;
 	private $keywords;
 	private $type;
 	private $publisher;
@@ -65,7 +68,7 @@ class Paper
 	/**
 	 * @return mixed
 	 */
-	public function get_id()
+	public function get_id(): int|string|null
 	{
 		return $this->id;
 	}
@@ -74,8 +77,11 @@ class Paper
 	 * @param mixed $id
 	 * @return Paper
 	 */
-	public function set_id($id)
+	public function set_id(mixed $id): self
 	{
+		if ((!is_int($id) && !is_string($id)) || (is_string($id) && trim($id) === '') || $id === 0) {
+			throw new InvalidArgumentException('Paper Id Invalid!');
+		}
 		$this->id = $id;
 		return $this;
 	}
@@ -83,7 +89,7 @@ class Paper
 	/**
 	 * @return mixed
 	 */
-	public function get_title()
+	public function get_title(): ?string
 	{
 		return $this->title;
 	}
@@ -92,8 +98,11 @@ class Paper
 	 * @param mixed $title
 	 * @return Paper
 	 */
-	public function set_title($title)
+	public function set_title(mixed $title): self
 	{
+		if (!is_string($title) || trim($title) === '') {
+			throw new InvalidArgumentException('Paper Title Invalid!');
+		}
 		$this->title = $title;
 		return $this;
 	}
@@ -101,7 +110,7 @@ class Paper
 	/**
 	 * @return mixed
 	 */
-	public function get_author()
+	public function get_author(): ?string
 	{
 		return $this->author;
 	}
@@ -110,8 +119,11 @@ class Paper
 	 * @param mixed $author
 	 * @return Paper
 	 */
-	public function set_author($author)
+	public function set_author(mixed $author): self
 	{
+		if (!is_string($author) || trim($author) === '') {
+			throw new InvalidArgumentException('Paper Author Invalid!');
+		}
 		$this->author = $author;
 		return $this;
 	}
@@ -137,7 +149,7 @@ class Paper
 	/**
 	 * @return mixed
 	 */
-	public function get_year()
+	public function get_year(): int|string|null
 	{
 		return $this->year;
 	}
@@ -146,8 +158,11 @@ class Paper
 	 * @param mixed $year
 	 * @return Paper
 	 */
-	public function set_year($year)
+	public function set_year(mixed $year): self
 	{
+		if ((!is_int($year) && !is_string($year)) || (is_string($year) && trim($year) === '') || $year === 0) {
+			throw new InvalidArgumentException('Paper Year Invalid!');
+		}
 		$this->year = $year;
 		return $this;
 	}
