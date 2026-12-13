@@ -560,6 +560,16 @@ The question edit identity hardening increment passed the following checks on 20
 
 Research-question and extraction-question edits now validate previous identifiers, and extraction-question edits also validate the previous question type, before persistence.
 
+## Execution status invariants
+
+The selection and quality execution write-path hardening increment passed the following checks on 2026-12-12:
+
+- Selection and quality command tests passed for valid delegation and rejection of unsupported status values before persistence.
+- Full validation passed with the current PHPUnit suite and no syntax, static-analysis, dependency, or architecture errors.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+
+Selection and quality execution commands now validate paper identifiers and status values through their domain contracts before persistence.
+
 ## Limitations and outstanding work
 
 - Integration fixtures for transaction rollback, project scoping, and eligibility rules are not yet part of the PHPUnit suite.
