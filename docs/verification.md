@@ -10,8 +10,8 @@ The current modernization branch passed `npm run validate` on 2026-12-12.
 - Scoped PHPStan analysis passed for framework-independent application services at level 6. CodeIgniter adapters and the legacy framework layer remain outside this initial scope.
 - The application boundary check passed. It rejects framework globals in non-CodeIgniter services and direct model method calls from controllers.
 - PHP syntax validation passed for the application.
-- PHPUnit passed 139 tests and 233 assertions.
-- `npm run test:integration` passed. It created project 95 through the real model and service boundary, verified the project and owner membership inside the transaction, and rolled the transaction back.
+- PHPUnit passed 144 tests and 239 assertions.
+- `npm run test:integration` passed. It created project 96 through the real model and service boundary, verified the project and owner membership inside the transaction, and rolled the transaction back.
 - The same integration command passed the workflow boundary check for project 9 and paper 2525. It verified project-scoped selection and quality conflict reads, accepted-quality extraction eligibility, and authorization rejection for a non-member.
 - Existing unit coverage characterizes selection status and evaluation, quality scoring and evaluation, and extraction answer/status behavior through focused service and resolver tests.
 
@@ -41,6 +41,18 @@ The quality assessment hardening increment passed the following checks on 2026-1
 - PHPStan reported no errors at the configured level 6.
 
 The increment preserves the existing score formula, paper-level status values, calculator result shape, and database schema. The `Total` quality status remains explicitly outside the paper-level domain contract because its product meaning is unresolved.
+
+## Extraction status domain hardening
+
+The extraction completion hardening increment passed the following checks on 2026-12-12:
+
+- Extraction completion policy tests passed for complete, incomplete, empty, excess, and invalid counts.
+- Existing extraction resolver and status-service tests passed.
+- Full validation passed with 144 PHPUnit tests and 239 assertions.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+- PHPStan reported no errors at the configured level 6.
+
+The increment preserves the equality completion rule, persisted Accepted/Rejected values, resolver result shape, and database schema. The broader `Unclassified`, `Duplicate`, and `Removed` extraction statuses remain outside the completion value object.
 
 The production image build also completed successfully with:
 
