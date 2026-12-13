@@ -490,6 +490,16 @@ The overall configuration write-path hardening increment passed the following ch
 
 Overall configuration writes now validate domain, language, study-type, and keyword values through the `Project` domain entity before persistence.
 
+## Research-question delete invariant
+
+The research-question delete write-path hardening increment passed the following checks on 2026-12-12:
+
+- Research-question command tests passed for valid delegation, invalid descriptions, and rejection of invalid identifiers before persistence.
+- Full validation passed with the current PHPUnit suite and no syntax, static-analysis, dependency, or architecture errors.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+
+Research-question deletion now validates its identifier through the `ResearchQuestion` domain entity before persistence.
+
 ## Limitations and outstanding work
 
 - Integration fixtures for transaction rollback, project scoping, and eligibility rules are not yet part of the PHPUnit suite.
