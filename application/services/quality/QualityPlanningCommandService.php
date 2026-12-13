@@ -39,6 +39,8 @@ final class QualityPlanningCommandService
 
 	public function editMinimumQuestionScore(mixed $score, mixed $questionId, int $projectId): void
 	{
+		$this->validateScoreValue($score);
+		$this->validateQuestionId($questionId);
 		$this->gateway->editMinimumQuestionScore($score, $questionId, $projectId);
 		$this->activityLog->record('Edited the minimum score quality ' . $questionId, 1, $projectId);
 	}
@@ -88,6 +90,7 @@ final class QualityPlanningCommandService
 
 	public function editMinimumGeneralScore(mixed $score, int $projectId): void
 	{
+		$this->validateScoreValue($score);
 		$this->gateway->editMinimumGeneralScore($score, $projectId);
 		$this->activityLog->record('Edited min general quality score to approved ' . $score, 1, $projectId);
 	}
