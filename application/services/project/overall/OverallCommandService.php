@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../../shared/ActivityLogWriter.php';
 require_once __DIR__ . '/OverallCommandGateway.php';
+require_once __DIR__ . '/../../../libraries/domain/Project.php';
 
 final class OverallCommandService
 {
@@ -75,6 +76,10 @@ final class OverallCommandService
 
 	public function addDate(mixed $startDate, mixed $endDate, int $projectId): void
 	{
+		(new Project())
+			->set_start_date($startDate)
+			->set_end_date($endDate);
+
 		$this->gateway->addDate($startDate, $endDate, $projectId);
 		$this->activityLog->record('Added the start date ' . $startDate . ' and end date ' . $endDate, 1, $projectId);
 	}
