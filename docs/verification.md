@@ -282,6 +282,19 @@ The finite quality-value invariant increment passed the following checks on 2026
 
 The increment preserves numeric-string hydration and valid scoring behaviour while preventing infinite values from entering quality configuration state.
 
+## Paper quality-score invariant
+
+The Paper quality-score invariant increment passed the following checks on 2026-12-12:
+
+- Paper domain tests passed for nullable scores, numeric-string hydration, and rejection of non-numeric and non-finite values.
+- Focused Paper domain tests passed with 24 tests and 47 assertions.
+- Full validation passed with 258 PHPUnit tests and 434 assertions.
+- PHPStan reported no errors at the configured level 6.
+- The application boundary check passed.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+
+The increment preserves nullable score projections and valid database numeric representations while preventing invalid calculated scores from entering the Paper entity.
+
 ## Project configuration-state hardening
 
 The Project configuration-state hardening increment passed the following checks on 2026-12-12:
