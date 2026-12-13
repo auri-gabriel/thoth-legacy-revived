@@ -620,6 +620,16 @@ The extraction-answer write-path hardening increment passed the following checks
 
 Extraction-answer updates now validate paper identifiers, extraction-question identifiers, and previous completion statuses. Empty text and null options remain supported because they clear existing answers.
 
+## Quality-evaluation invariants
+
+The quality-evaluation write-path hardening increment passed the following checks on 2026-12-12:
+
+- Quality-evaluation tests passed for member and conflict coordination and rejection of invalid scores before persistence.
+- Full validation passed with the current PHPUnit suite and no syntax, static-analysis, dependency, or architecture errors.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+
+Quality evaluations now validate paper identifiers, quality-question identifiers, and scores through their domain entities before persistence.
+
 ## Limitations and outstanding work
 
 - Integration fixtures for transaction rollback, project scoping, and eligibility rules are not yet part of the PHPUnit suite.

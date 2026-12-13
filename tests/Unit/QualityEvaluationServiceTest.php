@@ -87,4 +87,24 @@ final class QualityEvaluationServiceTest extends PHPUnit\Framework\TestCase
 		);
 		self::assertSame(array('select-conflict', 'calculate-conflict'), $calls);
 	}
+
+	public function testEvaluationRejectsInvalidScoreBeforePersistence(): void
+	{
+		$gateway = new class implements QualityEvaluationGateway {
+			public bool $called = false;
+			public function selectScore(int|string $paperId, int|string $questionId, int|string $score, int|string $projectId): void { $this->called = true; }
+			public function calculateMemberScore(int|string $paperId, int|string $projectId): array { return array(); }
+			public function checkStatus(int|string $paperId, int|string $projectId): void {}
+			public function selectConflictScore(int|string $paperId, int|string $questionId, int|string $score, int|string $projectId): void {}
+			public function calculateConflictScore(int|string $paperId, int|string $projectId): array { return array(); }
+		};
+
+		$this->expectException(InvalidArgumentException::class);
+
+		try {
+			(new QualityEvaluationService($gateway))->evaluateMember(1, 2, 'invalid', 4);
+		} finally {
+			self::assertFalse($gateway->called);
+		}
+	}
 }
