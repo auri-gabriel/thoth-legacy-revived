@@ -54,7 +54,7 @@ Project edit and member-management page reads now use `ProjectAdministrationQuer
 
 Planning writes for quality, extraction, research questions, selection criteria, overall metadata, and database sources now use application command services and persistence gateway adapters. These services preserve legacy activity messages while controllers retain HTTP input mapping, authorization, and error handling. `OverallCommandService` validates the project date range through the `Project` domain entity before it invokes persistence. `CriteriaCommandService` validates selection rules and criterion identity, description, type, and pre-selection state through the selection domain entities before it invokes persistence.
 
-Bibliography import and deletion now use `ImportCommandService` and its gateway adapter, preserving the existing paper-count activity and deletion response.
+Bibliography import and deletion now use `ImportCommandService` and its gateway adapter, preserving the existing paper-count activity and deletion response. The service validates database names, bibliography names, and the structural shape of imported BibTeX records before persistence; optional bibliographic fields remain governed by the legacy importer contract.
 
 Search-term and synonym commands now use `SearchStringCommandService`. The service validates term and synonym descriptions through `Term` and validates search-strategy text through `Project` before persistence. Database-specific search-string formatting now uses the framework-independent `SearchStringGenerator`, while `SearchStringGenerationService` coordinates term reads, persistence, and activity logging.
 

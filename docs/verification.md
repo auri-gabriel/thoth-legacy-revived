@@ -469,6 +469,16 @@ The search-string write-path hardening increment passed the following checks on 
 
 Term and synonym writes now validate descriptions through `Term`, and search-strategy writes validate text through `Project` before persistence. Existing search-string formatting remains unchanged.
 
+## Bibliography import write-path invariant
+
+The bibliography import write-path hardening increment passed the following checks on 2026-12-12:
+
+- Import command tests passed for valid delegation, invalid paper-record rejection, and blank database rejection.
+- Full validation passed with the current PHPUnit suite and no syntax, static-analysis, dependency, or architecture errors.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+
+Bibliography writes now validate database names, file names, and BibTeX record structure before persistence. Optional bibliographic fields remain compatible with the legacy importer.
+
 ## Limitations and outstanding work
 
 - Integration fixtures for transaction rollback, project scoping, and eligibility rules are not yet part of the PHPUnit suite.
