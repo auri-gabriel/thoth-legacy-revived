@@ -28,7 +28,7 @@ class Project
 	private array $research_questions = array();
 	private array $databases = array();
 	private array $search_strings = array();
-	private $search_strategy;
+	private ?string $search_strategy = null;
 	private array $inclusion_criteria = array();
 	private array $exclusion_criteria = array();
 	private array $questions_quality = array();
