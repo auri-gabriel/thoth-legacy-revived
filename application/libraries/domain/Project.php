@@ -300,8 +300,9 @@ class Project
 	 */
 	public function set_start_date(mixed $start_date): self
 	{
-		if (!is_string($start_date) || trim($start_date) === '') {
-			throw  new  InvalidArgumentException("Project Start Date Invalid!");
+		$this->assert_valid_date($start_date, 'Start');
+		if ($this->end_date !== null && $start_date > $this->end_date) {
+			throw new InvalidArgumentException("Project Start Date Must Not Be After End Date!");
 		}
 		$this->start_date = $start_date;
 		return $this;
@@ -323,11 +324,24 @@ class Project
 	 */
 	public function set_end_date(mixed $end_date): self
 	{
-		if (!is_string($end_date) || trim($end_date) === '') {
-			throw  new  InvalidArgumentException("Project End Date Invalid!");
+		$this->assert_valid_date($end_date, 'End');
+		if ($this->start_date !== null && $end_date < $this->start_date) {
+			throw new InvalidArgumentException("Project End Date Must Not Be Before Start Date!");
 		}
 		$this->end_date = $end_date;
 		return $this;
+	}
+
+	private function assert_valid_date(mixed $date, string $label): void
+	{
+		if (
+			!is_string($date)
+			|| preg_match('/^\d{4}-\d{2}-\d{2}$/D', $date) !== 1
+			|| ($parsed = DateTimeImmutable::createFromFormat('!Y-m-d', $date)) === false
+			|| $parsed->format('Y-m-d') !== $date
+		) {
+			throw new InvalidArgumentException("Project {$label} Date Invalid!");
+		}
 	}
 
 	/**

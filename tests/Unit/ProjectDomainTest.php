@@ -141,6 +141,42 @@ final class ProjectDomainTest extends TestCase
 		(new Project())->{$setter}($value);
 	}
 
+	public function testItRejectsAStartDateAfterTheEndDate(): void
+	{
+		$project = (new Project())->set_end_date('2026-01-01');
+
+		$this->expectException(InvalidArgumentException::class);
+
+		$project->set_start_date('2026-01-02');
+	}
+
+	public function testItRejectsAnEndDateBeforeTheStartDate(): void
+	{
+		$project = (new Project())->set_start_date('2026-01-02');
+
+		$this->expectException(InvalidArgumentException::class);
+
+		$project->set_end_date('2026-01-01');
+	}
+
+	/** @dataProvider invalidDateProvider */
+	public function testItRejectsInvalidCalendarDates(mixed $date): void
+	{
+		$this->expectException(InvalidArgumentException::class);
+
+		(new Project())->set_start_date($date);
+	}
+
+	/** @return array<string, array{mixed}> */
+	public static function invalidDateProvider(): array
+	{
+		return array(
+			'blank date' => array(''),
+			'wrong format' => array('01/01/2026'),
+			'impossible date' => array('2026-02-30'),
+		);
+	}
+
 	/** @return array<string, array{string, mixed}> */
 	public static function invalidWorkflowStateProvider(): array
 	{
