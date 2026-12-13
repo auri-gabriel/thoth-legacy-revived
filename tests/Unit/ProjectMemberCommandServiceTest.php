@@ -91,4 +91,25 @@ final class ProjectMemberCommandServiceTest extends PHPUnit\Framework\TestCase
 			self::assertFalse($gateway->called);
 		}
 	}
+
+	public function testAddMemberRejectsInvalidProjectIdentifierBeforePersistence(): void
+	{
+		$gateway = new class implements ProjectMemberCommandGateway {
+			public bool $called = false;
+			public function addMember(string $email, string $level, int $projectId): string { $this->called = true; return ''; }
+			public function deleteMember(string $email, int $projectId): void {}
+			public function editLevel(string $email, string $level, int $projectId): void {}
+		};
+		$activity = new class implements ActivityLogWriter {
+			public function record(string $activity, int $module, ?int $projectId): void {}
+		};
+
+		$this->expectException(InvalidArgumentException::class);
+
+		try {
+			(new ProjectMemberCommandService($gateway, $activity))->addMember('member@example.test', 'Researcher', 0);
+		} finally {
+			self::assertFalse($gateway->called);
+		}
+	}
 }

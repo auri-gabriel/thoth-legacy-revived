@@ -5,6 +5,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../../shared/ActivityLogWriter.php';
 require_once __DIR__ . '/ProjectMemberCommandGateway.php';
 require_once __DIR__ . '/../../../libraries/domain/ProjectMemberLevel.php';
+require_once __DIR__ . '/../../../libraries/domain/Project.php';
 require_once __DIR__ . '/../../../libraries/domain/User.php';
 
 final class ProjectMemberCommandService
@@ -17,6 +18,7 @@ final class ProjectMemberCommandService
 
 	public function addMember(string $email, string $level, int $projectId): string
 	{
+		$this->validateProjectId($projectId);
 		$this->validateMember($email, $level);
 		$name = $this->gateway->addMember($email, $level, $projectId);
 		$this->activityLog->record('Added member ' . $email, 1, $projectId);
@@ -26,6 +28,7 @@ final class ProjectMemberCommandService
 
 	public function deleteMember(string $email, int $projectId): void
 	{
+		$this->validateProjectId($projectId);
 		$this->validateEmail($email);
 		$this->gateway->deleteMember($email, $projectId);
 		$this->activityLog->record('Deleted member ' . $email, 1, null);
@@ -33,6 +36,7 @@ final class ProjectMemberCommandService
 
 	public function editLevel(string $email, string $level, int $projectId): void
 	{
+		$this->validateProjectId($projectId);
 		$this->validateMember($email, $level);
 		$this->gateway->editLevel($email, $level, $projectId);
 		$this->activityLog->record('Edit level ' . $level . ' member ' . $email, 1, null);
@@ -49,5 +53,10 @@ final class ProjectMemberCommandService
 	private function validateEmail(string $email): void
 	{
 		(new User())->set_email($email);
+	}
+
+	private function validateProjectId(int $projectId): void
+	{
+		(new Project())->set_id($projectId);
 	}
 }
