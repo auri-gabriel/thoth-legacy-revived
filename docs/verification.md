@@ -10,8 +10,8 @@ The current modernization branch passed `npm run validate` on 2026-12-12.
 - Scoped PHPStan analysis passed for framework-independent application services at level 6. CodeIgniter adapters and the legacy framework layer remain outside this initial scope.
 - The application boundary check passed. It rejects framework globals in non-CodeIgniter services and direct model method calls from controllers.
 - PHP syntax validation passed for the application.
-- PHPUnit passed 205 tests and 340 assertions.
-- `npm run test:integration` passed. It created project 105 through the real model and service boundary, verified the project and owner membership inside the transaction, and rolled the transaction back.
+- PHPUnit passed 212 tests and 353 assertions.
+- `npm run test:integration` passed. It created project 106 through the real model and service boundary, verified the project and owner membership inside the transaction, and rolled the transaction back.
 - The same integration command passed the workflow boundary check for project 9 and paper 2525. It verified project-scoped selection and quality conflict reads, accepted-quality extraction eligibility, and authorization rejection for a non-member.
 - Existing unit coverage characterizes selection status and evaluation, quality scoring and evaluation, and extraction answer/status behavior through focused service and resolver tests.
 
@@ -162,6 +162,18 @@ The Project collection-state hardening increment passed the following checks on 
 - PHPStan reported no errors at the configured level 6.
 
 The increment preserves collection contents, model hydration, export accessors, protocol-copy behaviour, and the database schema. Workflow progress, dates, and planning state remain outside this increment.
+
+## Paper core identity hardening
+
+The Paper core identity hardening increment passed the following checks on 2026-12-12:
+
+- Paper entity tests passed for identity storage, partial projections, fluent hydration, and invalid input.
+- Existing selection, quality, extraction, and export tests passed.
+- Full validation passed with 212 PHPUnit tests and 353 assertions.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+- PHPStan reported no errors at the configured level 6.
+
+The increment preserves partial paper projections, model hydration, export accessors, workflow status values, and the database schema. Optional bibliographic metadata and workflow statuses remain outside this increment.
 
 The production image build also completed successfully with:
 
