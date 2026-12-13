@@ -510,6 +510,16 @@ The planning question delete write-path hardening increment passed the following
 
 Quality-question and extraction-question deletion now validate their identifiers through their respective domain entities before persistence.
 
+## Extraction-option delete invariant
+
+The extraction-option delete write-path hardening increment passed the following checks on 2026-12-12:
+
+- Extraction-planning command tests passed for valid delegation, invalid question identifiers, and rejection of blank option text before persistence.
+- Full validation passed with the current PHPUnit suite and no syntax, static-analysis, dependency, or architecture errors.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+
+Extraction-option deletion now validates its question identifier and option text through `QuestionExtraction` before persistence.
+
 ## Limitations and outstanding work
 
 - Integration fixtures for transaction rollback, project scoping, and eligibility rules are not yet part of the PHPUnit suite.
