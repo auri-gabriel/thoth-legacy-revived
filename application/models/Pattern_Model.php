@@ -468,7 +468,7 @@ class Pattern_Model extends CI_Model
 		if ($type == "Inclusion") {
 			foreach ($query->result() as $row) {
 
-				$ic = new Inclusion_Criteria();
+				$ic = new InclusionCriteria();
 				$ic->set_description($row->description);
 				$ic->set_id($row->id);
 				if ($row->pre_selected == 0) {
@@ -481,7 +481,7 @@ class Pattern_Model extends CI_Model
 		} else {
 			foreach ($query->result() as $row) {
 
-				$ec = new Exclusion_Criteria();
+				$ec = new ExclusionCriteria();
 				$ec->set_description($row->description);
 				$ec->set_id($row->id);
 				if ($row->pre_selected == 0) {
@@ -550,7 +550,7 @@ class Pattern_Model extends CI_Model
 		$query = $this->db->get();
 
 		foreach ($query->result() as $row) {
-			$qa = new Question_Quality();
+				$qa = new QuestionQuality();
 			$qa->set_description($row->description);
 			$qa->set_id($row->id);
 			$qa->set_weight($row->weight);
@@ -562,7 +562,7 @@ class Pattern_Model extends CI_Model
 			$query3 = $this->db->get();
 
 			foreach ($query3->result() as $row3) {
-				$sc = new Score_Quality();
+				$sc = new ScoreQuality();
 				$sc->set_score($row3->score);
 				$sc->set_description($row3->description);
 				$sc->set_score_rule($row3->score_rule);
@@ -575,7 +575,7 @@ class Pattern_Model extends CI_Model
 			$query2 = $this->db->get();
 
 			foreach ($query2->result() as $row2) {
-				$sc = new Score_Quality();
+				$sc = new ScoreQuality();
 				$sc->set_score($row2->score);
 				$sc->set_description($row2->description);
 				$sc->set_score_rule($row2->score_rule);
@@ -643,7 +643,7 @@ class Pattern_Model extends CI_Model
 		$query = $this->db->get();
 
 		foreach ($query->result() as $row) {
-			$qe = new Question_Extraction();
+				$qe = new QuestionExtraction();
 			$qe->set_description($row->description);
 			$qe->set_id($row->id);
 			$qe->set_type($row->type);

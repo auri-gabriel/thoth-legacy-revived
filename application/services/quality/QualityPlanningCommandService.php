@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../shared/ActivityLogWriter.php';
 require_once __DIR__ . '/QualityPlanningCommandGateway.php';
-require_once __DIR__ . '/../../libraries/domain/Question_Quality.php';
-require_once __DIR__ . '/../../libraries/domain/Score_Quality.php';
-require_once __DIR__ . '/../../libraries/domain/Quality_Score.php';
+require_once __DIR__ . '/../../libraries/domain/QuestionQuality.php';
+require_once __DIR__ . '/../../libraries/domain/ScoreQuality.php';
+require_once __DIR__ . '/../../libraries/domain/QualityScore.php';
 
 final class QualityPlanningCommandService
 {
@@ -90,7 +90,7 @@ final class QualityPlanningCommandService
 
 	private function validateQuestion(mixed $id, mixed $question, mixed $weight): void
 	{
-		(new Question_Quality())
+		(new QuestionQuality())
 			->set_id($id)
 			->set_description($question)
 			->set_weight($weight);
@@ -98,7 +98,7 @@ final class QualityPlanningCommandService
 
 	private function validateScore(mixed $scoreRule, mixed $score, mixed $description): void
 	{
-		(new Score_Quality())
+		(new ScoreQuality())
 			->set_score_rule($scoreRule)
 			->set_score($score)
 			->set_description($description);
@@ -106,7 +106,7 @@ final class QualityPlanningCommandService
 
 	private function validateGeneralScore(mixed $start, mixed $end, mixed $description): void
 	{
-		(new Quality_Score())
+		(new QualityScore())
 			->set_start_interval($start)
 			->set_end_interval($end)
 			->set_description($description);

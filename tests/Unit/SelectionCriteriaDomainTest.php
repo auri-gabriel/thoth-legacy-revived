@@ -25,8 +25,8 @@ final class SelectionCriteriaDomainTest extends TestCase
 	public function criteriaTypes(): array
 	{
 		return array(
-			'inclusion' => array(Inclusion_Criteria::class),
-			'exclusion' => array(Exclusion_Criteria::class),
+			'inclusion' => array(InclusionCriteria::class),
+			'exclusion' => array(ExclusionCriteria::class),
 		);
 	}
 
@@ -34,13 +34,13 @@ final class SelectionCriteriaDomainTest extends TestCase
 	{
 		$this->expectException(InvalidArgumentException::class);
 
-		(new Inclusion_Criteria())->set_description('   ');
+		(new InclusionCriteria())->set_description('   ');
 	}
 
 	public function testCriteriaRejectNonBooleanPreselection(): void
 	{
 		$this->expectException(InvalidArgumentException::class);
 
-		(new Exclusion_Criteria())->set_pre_selected(null);
+		(new ExclusionCriteria())->set_pre_selected(null);
 	}
 }

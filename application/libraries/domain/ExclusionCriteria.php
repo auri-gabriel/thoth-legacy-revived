@@ -9,7 +9,7 @@ require_once __DIR__ . '/SelectionCriterion.php';
 /**
  * Class to represent the Exclusion Criteria;
  */
-class Exclusion_Criteria implements SelectionCriterion
+class ExclusionCriteria implements SelectionCriterion
 {
 
 	private int|string|null $id = null;

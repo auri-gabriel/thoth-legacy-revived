@@ -8,14 +8,14 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 * Class to represent the Search String;
 */
 
-class Search_String
+class SearchString
 {
 
 	private ?string $description = null;
 	private ?Database $database = null;
 
 	/**
-	 * Search_String constructor.
+	 * SearchString constructor.
 	 */
 	public function __construct()
 	{

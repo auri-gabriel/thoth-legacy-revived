@@ -415,7 +415,7 @@ class Project
 
 	/**
 	 * Method to retrieve the project score min.
-	 * @return Quality_Score score_min
+	 * @return QualityScore score_min
 	 */
 	public function get_score_min(): ?object
 	{
@@ -424,7 +424,7 @@ class Project
 
 	/**
 	 * Method to change the project score min.
-	 * @param Quality_Score $score_min
+	 * @param QualityScore $score_min
 	 * @throws InvalidArgumentException
 	 */
 	public function set_score_min(mixed $score_min): self
@@ -578,7 +578,7 @@ class Project
 
 	/**
 	 * Method to retrieve the project search strings.
-	 * @return array(Search_String) search_strings
+	 * @return array(SearchString) search_strings
 	 */
 	public function get_search_strings(): array
 	{
@@ -587,7 +587,7 @@ class Project
 
 	/**
 	 * Method to change the project search strings.
-	 * @param array(Search_String) $search_strings
+	 * @param array(SearchString) $search_strings
 	 * @throws InvalidArgumentException
 	 */
 	public function set_search_strings(mixed $search_strings): self
@@ -624,7 +624,7 @@ class Project
 
 	/**
 	 * Method to retrieve the project criteria inclusion.
-	 * @return array(Inclusion_Criteria) inclusion_criteria
+	 * @return array(InclusionCriteria) inclusion_criteria
 	 */
 	public function get_inclusion_criteria(): array
 	{
@@ -633,7 +633,7 @@ class Project
 
 	/**
 	 * Method to change the project criteria inclusion.
-	 * @param array(Inclusion_Criteria) $inclusion_criteria
+	 * @param array(InclusionCriteria) $inclusion_criteria
 	 * @throws InvalidArgumentException
 	 */
 	public function set_inclusion_criteria(mixed $inclusion_criteria): self
@@ -647,7 +647,7 @@ class Project
 
 	/**
 	 * Method to retrieve the project criteria exclusion.
-	 * @return array(Exclusion_Criteria) exclusion_criteria
+	 * @return array(ExclusionCriteria) exclusion_criteria
 	 */
 	public function get_exclusion_criteria(): array
 	{
@@ -656,7 +656,7 @@ class Project
 
 	/**
 	 * Method to change the project criteria exclusion.
-	 * @param array(Exclusion_Criteria) $exclusion_criteria
+	 * @param array(ExclusionCriteria) $exclusion_criteria
 	 * @throws InvalidArgumentException
 	 */
 	public function set_exclusion_criteria(mixed $exclusion_criteria): self
@@ -786,7 +786,7 @@ class Project
 
 	/**
 	 * Method to retrieve the project quality scores.
-	 * @return array(Quality_Score) quality_scores
+	 * @return array(QualityScore) quality_scores
 	 */
 	public function get_quality_scores(): array
 	{
@@ -795,7 +795,7 @@ class Project
 
 	/**
 	 * Method to change the project quality scores.
-	 * @param array(Quality_Score) $quality_scores
+	 * @param array(QualityScore) $quality_scores
 	 * @throws InvalidArgumentException
 	 */
 	public function set_quality_scores(mixed $quality_scores): self

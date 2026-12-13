@@ -10,7 +10,7 @@ final class SearchStringTest extends TestCase
 	{
 		$database = new Database();
 		$database->set_name('SCOPUS')->set_link('https://example.test');
-		$searchString = new Search_String();
+		$searchString = new SearchString();
 
 		$searchString->set_description('TITLE-ABS-KEY (review)')->set_database($database);
 
@@ -22,13 +22,13 @@ final class SearchStringTest extends TestCase
 	{
 		$this->expectException(InvalidArgumentException::class);
 
-		(new Search_String())->set_description('   ');
+		(new SearchString())->set_description('   ');
 	}
 
 	public function testItRejectsInvalidDatabase(): void
 	{
 		$this->expectException(InvalidArgumentException::class);
 
-		(new Search_String())->set_database(null);
+		(new SearchString())->set_database(null);
 	}
 }

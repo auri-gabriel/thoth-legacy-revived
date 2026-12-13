@@ -8,7 +8,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 * Class to represent the Quality Score;
 */
 
-class Quality_Score
+class QualityScore
 {
 
 	private int|float|null $start_interval = null;
@@ -16,7 +16,7 @@ class Quality_Score
 	private ?string $description = null;
 
 	/**
-	 * Quality_Score constructor.
+	 * QualityScore constructor.
 	 */
 	public function __construct()
 	{

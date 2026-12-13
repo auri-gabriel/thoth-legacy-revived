@@ -18,7 +18,7 @@ interface ProjectProtocolSource
 	public function getStartDate(): ?string;
 	public function getEndDate(): ?string;
 
-	/** @return Research_Question[] */
+	/** @return ResearchQuestion[] */
 	public function getResearchQuestions(): array;
 
 	/** @return Database[] */
@@ -27,27 +27,27 @@ interface ProjectProtocolSource
 	/** @return Term[] */
 	public function getTerms(): array;
 
-	/** @return Search_String[] */
+	/** @return SearchString[] */
 	public function getSearchStrings(): array;
 
 	public function getSearchStrategy(): string;
 	public function getInclusionRule(): string;
 	public function getExclusionRule(): string;
 
-	/** @return Inclusion_Criteria[] */
+	/** @return InclusionCriteria[] */
 	public function getInclusionCriteria(): array;
 
-	/** @return Exclusion_Criteria[] */
+	/** @return ExclusionCriteria[] */
 	public function getExclusionCriteria(): array;
 
-	/** @return Quality_Score[] */
+	/** @return QualityScore[] */
 	public function getQualityScores(): array;
 
 	public function getMinimumQualityScore(): object;
 
-	/** @return Question_Quality[] */
+	/** @return QuestionQuality[] */
 	public function getQualityQuestions(): array;
 
-	/** @return Question_Extraction[] */
+	/** @return QuestionExtraction[] */
 	public function getExtractionQuestions(): array;
 }

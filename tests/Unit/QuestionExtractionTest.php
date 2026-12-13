@@ -8,7 +8,7 @@ final class QuestionExtractionTest extends TestCase
 {
 	public function testItStoresQuestionAndOptionsInOrder(): void
 	{
-		$question = new Question_Extraction();
+		$question = new QuestionExtraction();
 
 		$question
 			->set_id(7)
@@ -27,20 +27,20 @@ final class QuestionExtractionTest extends TestCase
 	{
 		$this->expectException(InvalidArgumentException::class);
 
-		(new Question_Extraction())->set_options('   ');
+		(new QuestionExtraction())->set_options('   ');
 	}
 
 	public function testItRejectsNonStringOption(): void
 	{
 		$this->expectException(InvalidArgumentException::class);
 
-		(new Question_Extraction())->set_options(array('Primary'));
+		(new QuestionExtraction())->set_options(array('Primary'));
 	}
 
 	/** @dataProvider supportedTypeProvider */
 	public function testItAcceptsSupportedTypes(string $type): void
 	{
-		$question = (new Question_Extraction())->set_type($type);
+		$question = (new QuestionExtraction())->set_type($type);
 
 		self::assertSame($type, $question->get_type());
 	}
@@ -60,7 +60,7 @@ final class QuestionExtractionTest extends TestCase
 	{
 		$this->expectException(InvalidArgumentException::class);
 
-		(new Question_Extraction())->set_type($type);
+		(new QuestionExtraction())->set_type($type);
 	}
 
 	/** @return array<string, array{mixed}> */

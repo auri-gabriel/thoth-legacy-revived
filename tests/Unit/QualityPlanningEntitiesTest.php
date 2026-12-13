@@ -8,7 +8,7 @@ final class QualityPlanningEntitiesTest extends TestCase
 {
 	public function testItStoresGeneralQualityScore(): void
 	{
-		$score = new Quality_Score();
+		$score = new QualityScore();
 		$score->set_start_interval('0')->set_end_interval(5)->set_description('Low');
 
 		self::assertSame(0.0, $score->get_start_interval());
@@ -18,7 +18,7 @@ final class QualityPlanningEntitiesTest extends TestCase
 
 	public function testItStoresQuestionScore(): void
 	{
-		$score = new Score_Quality();
+		$score = new ScoreQuality();
 		$score->set_score_rule('yes')->set_score('5')->set_description('Accepted answer');
 
 		self::assertSame('yes', $score->get_score_rule());
@@ -30,12 +30,12 @@ final class QualityPlanningEntitiesTest extends TestCase
 	{
 		$this->expectException(InvalidArgumentException::class);
 
-		(new Score_Quality())->set_score_rule('   ');
+		(new ScoreQuality())->set_score_rule('   ');
 	}
 
 	public function testItRejectsReversedIntervalsRegardlessOfHydrationOrder(): void
 	{
-		$score = new Quality_Score();
+		$score = new QualityScore();
 		$score->set_end_interval(5);
 
 		$this->expectException(InvalidArgumentException::class);
@@ -45,7 +45,7 @@ final class QualityPlanningEntitiesTest extends TestCase
 
 	public function testItRejectsReversedIntervalsWhenStartIsHydratedFirst(): void
 	{
-		$score = new Quality_Score();
+		$score = new QualityScore();
 		$score->set_start_interval(5);
 
 		$this->expectException(InvalidArgumentException::class);
@@ -57,13 +57,13 @@ final class QualityPlanningEntitiesTest extends TestCase
 	{
 		$this->expectException(InvalidArgumentException::class);
 
-		(new Quality_Score())->set_start_interval('1e999');
+		(new QualityScore())->set_start_interval('1e999');
 	}
 
 	public function testItRejectsNonFiniteQuestionScores(): void
 	{
 		$this->expectException(InvalidArgumentException::class);
 
-		(new Score_Quality())->set_score('1e999');
+		(new ScoreQuality())->set_score('1e999');
 	}
 }

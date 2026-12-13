@@ -8,8 +8,8 @@ final class QuestionQualityTest extends TestCase
 {
 	public function testItStoresWeightScoresAndMinimumScore(): void
 	{
-		$score = new Score_Quality();
-		$question = new Question_Quality();
+		$score = new ScoreQuality();
+		$question = new QuestionQuality();
 
 		$question
 			->set_id(7)
@@ -27,27 +27,27 @@ final class QuestionQualityTest extends TestCase
 	{
 		$this->expectException(InvalidArgumentException::class);
 
-		(new Question_Quality())->set_weight(0);
+		(new QuestionQuality())->set_weight(0);
 	}
 
 	public function testItRejectsNegativeWeight(): void
 	{
 		$this->expectException(InvalidArgumentException::class);
 
-		(new Question_Quality())->set_weight('-1');
+		(new QuestionQuality())->set_weight('-1');
 	}
 
 	public function testItRejectsNonFiniteWeight(): void
 	{
 		$this->expectException(InvalidArgumentException::class);
 
-		(new Question_Quality())->set_weight('1e999');
+		(new QuestionQuality())->set_weight('1e999');
 	}
 
 	public function testItRejectsInvalidScore(): void
 	{
 		$this->expectException(InvalidArgumentException::class);
 
-		(new Question_Quality())->set_scores(null);
+		(new QuestionQuality())->set_scores(null);
 	}
 }

@@ -8,18 +8,18 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 * Class to represent the Question Quality;
 */
 
-class Question_Quality
+class QuestionQuality
 {
 
 	private int|float|null $weight = null;
-	private ?Score_Quality $min_to_approve = null;
-	/** @var array<int, Score_Quality> */
+	private ?ScoreQuality $min_to_approve = null;
+	/** @var array<int, ScoreQuality> */
 	private array $scores = array();
 	private int|string|null $id = null;
 	private ?string $description = null;
 
 	/**
-	 * Question_Quality constructor.
+	 * QuestionQuality constructor.
 	 */
 	public function __construct()
 	{
@@ -55,21 +55,21 @@ class Question_Quality
 
 	/**
 	 * Method to retrieve the question quality min to approve.
-	 * @return Score_Quality|null min_to_approve
+	 * @return ScoreQuality|null min_to_approve
 	 */
-	public function get_min_to_approve(): ?Score_Quality
+	public function get_min_to_approve(): ?ScoreQuality
 	{
 		return $this->min_to_approve;
 	}
 
 	/**
 	 * Method to change the question quality min to approve.
-	 * @param Score_Quality|null $min_to_approve
+	 * @param ScoreQuality|null $min_to_approve
 	 * @throws InvalidArgumentException
 	 */
 	public function set_min_to_approve(mixed $min_to_approve): self
 	{
-		if ($min_to_approve !== null && !$min_to_approve instanceof Score_Quality) {
+		if ($min_to_approve !== null && !$min_to_approve instanceof ScoreQuality) {
 			throw new InvalidArgumentException('Question Quality Minimum Score Invalid!');
 		}
 		$this->min_to_approve = $min_to_approve;
@@ -79,9 +79,9 @@ class Question_Quality
 
 	/**
 	 * Method to retrieve the question quality scores.
-	 * @return Score_Quality[] scores
+	 * @return ScoreQuality[] scores
 	 */
-	/** @return array<int, Score_Quality> */
+	/** @return array<int, ScoreQuality> */
 	public function get_scores(): array
 	{
 		return $this->scores;
@@ -89,12 +89,12 @@ class Question_Quality
 
 	/**
 	 * Method to change the question quality scores.
-	 * @param Score_Quality $score
+	 * @param ScoreQuality $score
 	 * @throws InvalidArgumentException
 	 */
 	public function set_scores(mixed $score): self
 	{
-		if (!$score instanceof Score_Quality) {
+		if (!$score instanceof ScoreQuality) {
 			throw  new  InvalidArgumentException("Question Quality Scores Invalid!");
 		}
 		$this->scores[] = $score;

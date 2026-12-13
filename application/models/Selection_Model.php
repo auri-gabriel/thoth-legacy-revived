@@ -236,11 +236,11 @@ class Selection_Model extends Pattern_Model
 
 			foreach ($query->result() as $row) {
 				if ($row->type == "Inclusion") {
-					$ic = new Inclusion_Criteria();
+					$ic = new InclusionCriteria();
 					$ic->set_id($row->id);
 					array_push($inclusion, $ic);
 				} else {
-					$ec = new Exclusion_Criteria();
+					$ec = new ExclusionCriteria();
 					$ec->set_id($row->id);
 					array_push($exclusion, $ec);
 				}

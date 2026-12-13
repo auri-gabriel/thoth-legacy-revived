@@ -65,7 +65,7 @@ The shared `Term` entity hardening passed the following checks on 2026-12-12:
 - Integration validation passed, including transaction rollback and workflow-boundary checks.
 - PHPStan reported no errors at the configured level 6.
 
-The empty constructor and setter-based hydration contract remain compatible with current model adapters. `Database` and `Search_String` remain outstanding legacy entities.
+The empty constructor and setter-based hydration contract remain compatible with current model adapters. `Database` and `SearchString` remain outstanding legacy entities.
 
 ## Legacy Database entity hardening
 
@@ -77,11 +77,11 @@ The shared `Database` entity hardening passed the following checks on 2026-12-12
 - Integration validation passed, including transaction rollback and workflow-boundary checks.
 - PHPStan reported no errors at the configured level 6.
 
-The empty constructor and setter-based hydration contract remain compatible with current model adapters. `Search_String` now requires a `Database` domain object for its association.
+The empty constructor and setter-based hydration contract remain compatible with current model adapters. `SearchString` now requires a `Database` domain object for its association.
 
-## Legacy Search_String entity hardening
+## Legacy SearchString entity hardening
 
-The shared `Search_String` entity hardening passed the following checks on 2026-12-12:
+The shared `SearchString` entity hardening passed the following checks on 2026-12-12:
 
 - Search-string storage and validation tests passed.
 - Dependent search-string generation and protocol tests passed.
@@ -225,7 +225,7 @@ The increment preserves nullable database metadata, import/export behaviour, mod
 
 ## Quality score interval invariant
 
-The Quality_Score interval invariant increment passed the following checks on 2026-12-12:
+The QualityScore interval invariant increment passed the following checks on 2026-12-12:
 
 - Quality score tests passed for valid bounds and reversed-bound rejection in both hydration orders.
 - Existing quality planning, quality question, and protocol tests passed.
@@ -257,7 +257,7 @@ The extraction question type invariant increment passed the following checks on 
 - The application boundary check passed.
 - Integration validation passed, including transaction rollback and workflow-boundary checks.
 
-`Question_Extraction` preserves its string getter and setter-based model hydration contract. The domain now rejects values that cannot satisfy the `types_question` foreign-key contract.
+`QuestionExtraction` preserves its string getter and setter-based model hydration contract. The domain now rejects values that cannot satisfy the `types_question` foreign-key contract.
 
 ## Project date-range invariant
 
@@ -317,7 +317,7 @@ The quality evaluator weight invariant increment passed the following checks on 
 - The application boundary check passed.
 - Integration validation passed, including transaction rollback and workflow-boundary checks.
 
-The evaluator now enforces the same strictly positive weight rule as `Question_Quality` when called directly.
+The evaluator now enforces the same strictly positive weight rule as `QuestionQuality` when called directly.
 
 ## Selection criterion identity invariant
 

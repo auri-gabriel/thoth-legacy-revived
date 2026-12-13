@@ -10,7 +10,7 @@ require_once __DIR__ . '/QuestionExtractionType.php';
 * Class to represent the Question Extraction;
 */
 
-class Question_Extraction
+class QuestionExtraction
 {
 
 	private int|string|null $id = null;
@@ -20,7 +20,7 @@ class Question_Extraction
 	private ?string $type = null;
 
 	/**
-	 * Question_Extraction constructor .
+	 * QuestionExtraction constructor.
 	 */
 	public function __construct()
 	{

@@ -12,15 +12,15 @@ Application operations use `ApplicationError` for safe, categorized failures and
 
 Study-selection policy is implemented in the framework-independent domain classes under `application/libraries/domain/selection`. `SelectionStatus`, `SelectionRule`, and `SelectionEvaluation` provide typed immutable values, while `SelectionStatusPolicy` owns protected-status handling, criterion-identity matching, rule evaluation, exclusion precedence, and change detection. `SelectionStatusResolver` is the compatibility adapter that converts legacy model values and preserves the existing application result shape.
 
-`Inclusion_Criteria` and `Exclusion_Criteria` now share typed `SelectionCriterion` getter contracts, explicit description and pre-selection invariants, and compatible fluent setters. Their empty constructors remain available to legacy model hydration.
+`InclusionCriteria` and `ExclusionCriteria` now share typed `SelectionCriterion` getter contracts, explicit description and pre-selection invariants, and compatible fluent setters. Their empty constructors remain available to legacy model hydration.
 
-`Research_Question`, `Question_Extraction`, and `Question_Quality` now declare typed identifiers and descriptions. Extraction questions validate option strings, preserve insertion order, and accept only the database-backed `Text`, `Multiple Choice List`, and `Pick One List` types. Quality questions validate finite numeric weights and `Score_Quality` associations while retaining setter-based model hydration.
+`ResearchQuestion`, `QuestionExtraction`, and `QuestionQuality` now declare typed identifiers and descriptions. Extraction questions validate option strings, preserve insertion order, and accept only the database-backed `Text`, `Multiple Choice List`, and `Pick One List` types. Quality questions validate finite numeric weights and `ScoreQuality` associations while retaining setter-based model hydration.
 
-`Quality_Score` and `Score_Quality` now declare finite numeric interval and score state, reject invalid descriptions and rules, and retain fluent setter hydration. Their constructors remain compatible with the existing protocol and model adapters.
+`QualityScore` and `ScoreQuality` now declare finite numeric interval and score state, reject invalid descriptions and rules, and retain fluent setter hydration. Their constructors remain compatible with the existing protocol and model adapters.
 
-`Quality_Score` also enforces ordered interval bounds. Both setter orders remain valid for model hydration, but a start value greater than the end value is rejected.
+`QualityScore` also enforces ordered interval bounds. Both setter orders remain valid for model hydration, but a start value greater than the end value is rejected.
 
-`Question_Quality` requires a strictly positive weight. Numeric strings remain accepted for legacy model hydration, while zero, negative, boolean, and non-numeric values are rejected.
+`QuestionQuality` requires a strictly positive weight. Numeric strings remain accepted for legacy model hydration, while zero, negative, boolean, and non-numeric values are rejected.
 
 `User` now declares nullable projection state for identity, authentication, membership, and profile fields. Its setters validate non-empty scalar values and return the entity for compatible hydration composition. Optional fields remain nullable because current login and membership projections populate different subsets of the user data.
 
@@ -32,7 +32,7 @@ Paper-level quality evaluation is implemented in the framework-independent domai
 
 Extraction completion is implemented in the framework-independent domain classes under `application/libraries/domain/extraction`. `ExtractionCompletionStatus` represents the two statuses produced by completion evaluation, while `ExtractionCompletionPolicy` validates non-negative counts and applies the equality rule. `ExtractionStatusResolver` remains the compatibility adapter for the existing `change/status` result shape. The broader extraction status vocabulary remains outside this completion contract.
 
-The legacy `Term`, `Database`, and `Search_String` entities now declare typed state and getter contracts, reject invalid values, and return themselves from setters for compatible hydration composition. Their empty-constructor and setter APIs remain available to CodeIgniter model adapters during the migration. `Search_String` requires a `Database` domain object for its database association.
+The legacy `Term`, `Database`, and `SearchString` entities now declare typed state and getter contracts, reject invalid values, and return themselves from setters for compatible hydration composition. Their empty-constructor and setter APIs remain available to CodeIgniter model adapters during the migration. `SearchString` requires a `Database` domain object for its database association.
 
 The protocol-copy path has characterization coverage in `ProjectProtocolServiceTest`. The coverage uses explicit fakes for the current CodeIgniter service locator and records the existing planning-section mapping before dependency extraction.
 

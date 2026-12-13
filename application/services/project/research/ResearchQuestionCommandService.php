@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../../shared/ActivityLogWriter.php';
 require_once __DIR__ . '/ResearchQuestionCommandGateway.php';
-require_once __DIR__ . '/../../../libraries/domain/Research_Question.php';
+require_once __DIR__ . '/../../../libraries/domain/ResearchQuestion.php';
 
 final class ResearchQuestionCommandService
 {
@@ -36,7 +36,7 @@ final class ResearchQuestionCommandService
 
 	private function validateQuestion(mixed $id, mixed $description): void
 	{
-		(new Research_Question())
+		(new ResearchQuestion())
 			->set_id($id)
 			->set_description($description);
 	}

@@ -8,7 +8,7 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 * Class to represent the Research Question;
 */
 
-class Research_Question
+class ResearchQuestion
 {
 
 	private int|string|null $id = null;

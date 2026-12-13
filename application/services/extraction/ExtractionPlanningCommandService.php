@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/../shared/ActivityLogWriter.php';
 require_once __DIR__ . '/ExtractionPlanningCommandGateway.php';
-require_once __DIR__ . '/../../libraries/domain/Question_Extraction.php';
+require_once __DIR__ . '/../../libraries/domain/QuestionExtraction.php';
 
 final class ExtractionPlanningCommandService
 {
@@ -57,7 +57,7 @@ final class ExtractionPlanningCommandService
 
 	private function validateQuestion(mixed $id, mixed $description, mixed $type): void
 	{
-		(new Question_Extraction())
+		(new QuestionExtraction())
 			->set_id($id)
 			->set_description($description)
 			->set_type($type);
@@ -65,7 +65,7 @@ final class ExtractionPlanningCommandService
 
 	private function validateOption(mixed $questionId, mixed $description): void
 	{
-		(new Question_Extraction())
+		(new QuestionExtraction())
 			->set_id($questionId)
 			->set_options($description);
 	}

@@ -8,7 +8,7 @@ final class ResearchQuestionTest extends TestCase
 {
 	public function testItStoresIdentifierAndDescription(): void
 	{
-		$question = new Research_Question();
+		$question = new ResearchQuestion();
 
 		$question->set_id(7)->set_description('What is the effect?');
 
@@ -20,13 +20,13 @@ final class ResearchQuestionTest extends TestCase
 	{
 		$this->expectException(InvalidArgumentException::class);
 
-		(new Research_Question())->set_description('   ');
+		(new ResearchQuestion())->set_description('   ');
 	}
 
 	public function testItRejectsZeroIdentifier(): void
 	{
 		$this->expectException(InvalidArgumentException::class);
 
-		(new Research_Question())->set_id(0);
+		(new ResearchQuestion())->set_id(0);
 	}
 }

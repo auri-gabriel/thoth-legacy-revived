@@ -8,14 +8,14 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 * Class to represent the Score Quality;
 */
 
-class Score_Quality
+class ScoreQuality
 {
 	private ?string $score_rule = null;
 	private int|float|null $score = null;
 	private ?string $description = null;
 
 	/**
-	 * Score_Quality constructor.
+	 * ScoreQuality constructor.
 	 */
 	public function __construct()
 	{
