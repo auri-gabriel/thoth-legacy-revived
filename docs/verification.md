@@ -640,6 +640,16 @@ The selection-evaluation write-path hardening increment passed the following che
 
 Selection evaluations now validate paper identifiers, criterion identifiers, project identifiers, and previous selection statuses before persistence.
 
+## Project-protocol invariants
+
+The project-protocol write-path hardening increment passed the following checks on 2026-12-12:
+
+- Project-protocol tests passed for protocol mapping, incomplete-source failure, and rejection of invalid project identifiers before source access.
+- Full validation passed with the current PHPUnit suite and no syntax, static-analysis, dependency, or architecture errors.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+
+Project-protocol copies now validate source and target project identifiers through the `Project` entity before reading or writing protocol data.
+
 ## Limitations and outstanding work
 
 - Integration fixtures for transaction rollback, project scoping, and eligibility rules are not yet part of the PHPUnit suite.

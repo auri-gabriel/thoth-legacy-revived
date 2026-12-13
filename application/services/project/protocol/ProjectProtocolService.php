@@ -5,6 +5,10 @@ declare(strict_types=1);
 require_once __DIR__ . '/ProjectProtocolGateway.php';
 require_once __DIR__ . '/ProjectProtocolCopier.php';
 
+if (defined('BASEPATH')) {
+	require_once __DIR__ . '/../../../libraries/domain/Project.php';
+}
+
 /**
 	* Copies a project's planning protocol through an explicit persistence port.
 	*/
@@ -16,6 +20,9 @@ final class ProjectProtocolService implements ProjectProtocolCopier
 
 	public function copy(int $sourceId, int $targetId): void
 	{
+		$this->validateProjectIdentifier($sourceId);
+		$this->validateProjectIdentifier($targetId);
+
 		$source = $this->gateway->getPlanning($sourceId);
 
 		$this->copyOverall($source, $targetId);
@@ -25,6 +32,18 @@ final class ProjectProtocolService implements ProjectProtocolCopier
 		$this->copyCriteria($source, $targetId);
 		$this->copyQuality($source, $targetId);
 		$this->copyExtraction($source, $targetId);
+	}
+
+	private function validateProjectIdentifier(int $projectId): void
+	{
+		if (class_exists('Project')) {
+			(new Project())->set_id($projectId);
+			return;
+		}
+
+		if ($projectId === 0) {
+			throw new InvalidArgumentException('Project Id Invalid!');
+		}
 	}
 
 	private function copyOverall(ProjectProtocolSource $source, int $targetId): void

@@ -201,4 +201,21 @@ final class ProjectProtocolServiceTest extends PHPUnit\Framework\TestCase
 
 		(new ProjectProtocolService(new CodeIgniterProjectProtocolGateway($client)))->copy(3, 9);
 	}
+
+	public function testCopyRejectsInvalidProjectIdentifierBeforeReadingSource(): void
+	{
+		$client = new class {
+			public array $loadedModels = array();
+			public ProtocolCopyLoader $load;
+
+			public function __construct()
+			{
+				$this->load = new ProtocolCopyLoader($this);
+			}
+		};
+
+		$this->expectException(InvalidArgumentException::class);
+
+		(new ProjectProtocolService(new CodeIgniterProjectProtocolGateway($client)))->copy(0, 9);
+	}
 }
