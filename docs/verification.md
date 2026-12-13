@@ -319,6 +319,18 @@ The quality evaluator weight invariant increment passed the following checks on 
 
 The evaluator now enforces the same strictly positive weight rule as `Question_Quality` when called directly.
 
+## Selection criterion identity invariant
+
+The selection criterion identity invariant increment passed the following checks on 2026-12-12:
+
+- Selection policy tests passed for exact criterion matching, unknown evaluated criteria, protected statuses, and all selection rules.
+- Full validation passed with 263 PHPUnit tests and 440 assertions.
+- PHPStan reported no errors at the configured level 6.
+- The application boundary check passed.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+
+Selection rules now ignore unknown evaluated criteria and do not count duplicate evaluations as distinct matches.
+
 ## Project configuration-state hardening
 
 The Project configuration-state hardening increment passed the following checks on 2026-12-12:

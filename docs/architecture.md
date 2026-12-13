@@ -10,7 +10,7 @@ Project access now has an explicit application boundary. `ProjectAccessService` 
 
 Application operations use `ApplicationError` for safe, categorized failures and explicit input objects such as `CreateProjectInput` for validation at the application boundary. Controllers remain responsible for mapping these failures to the existing HTTP messages and redirects.
 
-Study-selection policy is implemented in the framework-independent domain classes under `application/libraries/domain/selection`. `SelectionStatus`, `SelectionRule`, and `SelectionEvaluation` provide typed immutable values, while `SelectionStatusPolicy` owns protected-status handling, rule evaluation, exclusion precedence, and change detection. `SelectionStatusResolver` is the compatibility adapter that converts legacy model values and preserves the existing application result shape.
+Study-selection policy is implemented in the framework-independent domain classes under `application/libraries/domain/selection`. `SelectionStatus`, `SelectionRule`, and `SelectionEvaluation` provide typed immutable values, while `SelectionStatusPolicy` owns protected-status handling, criterion-identity matching, rule evaluation, exclusion precedence, and change detection. `SelectionStatusResolver` is the compatibility adapter that converts legacy model values and preserves the existing application result shape.
 
 `Inclusion_Criteria` and `Exclusion_Criteria` now share typed `SelectionCriterion` getter contracts, explicit description and pre-selection invariants, and compatible fluent setters. Their empty constructors remain available to legacy model hydration.
 
