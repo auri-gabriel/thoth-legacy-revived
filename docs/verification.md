@@ -520,6 +520,16 @@ The extraction-option delete write-path hardening increment passed the following
 
 Extraction-option deletion now validates its question identifier and option text through `QuestionExtraction` before persistence.
 
+## Quality-score delete invariants
+
+The quality-score delete write-path hardening increment passed the following checks on 2026-12-12:
+
+- Quality-planning command tests passed for valid delegation, invalid score values, and rejection of blank general-score descriptions before persistence.
+- Full validation passed with the current PHPUnit suite and no syntax, static-analysis, dependency, or architecture errors.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+
+Quality-score and general-score deletion now validate their inputs through the quality domain entities before persistence.
+
 ## Limitations and outstanding work
 
 - Integration fixtures for transaction rollback, project scoping, and eligibility rules are not yet part of the PHPUnit suite.
