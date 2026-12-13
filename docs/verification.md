@@ -295,6 +295,18 @@ The Paper quality-score invariant increment passed the following checks on 2026-
 
 The increment preserves nullable score projections and valid database numeric representations while preventing invalid calculated scores from entering the Paper entity.
 
+## Quality answer identity invariant
+
+The quality answer identity invariant increment passed the following checks on 2026-12-12:
+
+- Quality evaluator tests passed for exact question-identifier matching, sparse identifiers, weighted scores, and incomplete-answer precedence.
+- Full validation passed with 259 PHPUnit tests and 436 assertions.
+- PHPStan reported no errors at the configured level 6.
+- The application boundary check passed.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+
+An evaluation is now `UNCLASSIFIED` when answer count matches the configured count but the question identifiers differ.
+
 ## Project configuration-state hardening
 
 The Project configuration-state hardening increment passed the following checks on 2026-12-12:
