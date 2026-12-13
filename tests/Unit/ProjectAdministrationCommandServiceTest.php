@@ -86,4 +86,24 @@ final class ProjectAdministrationCommandServiceTest extends PHPUnit\Framework\Te
 			$calls
 		);
 	}
+
+	public function testEditProjectRejectsBlankMetadataBeforePersistence(): void
+	{
+		$gateway = new class implements ProjectAdministrationCommandGateway {
+			public bool $called = false;
+			public function editProject(string $title, string $description, string $objectives, int $projectId): void { $this->called = true; }
+			public function deleteProject(int $projectId): void {}
+		};
+		$activity = new class implements ActivityLogWriter {
+			public function record(string $activity, int $module, ?int $projectId): void {}
+		};
+
+		$this->expectException(InvalidArgumentException::class);
+
+		try {
+			(new ProjectAdministrationCommandService($gateway, $activity))->editProject('Title', '   ', 'Objectives', 42);
+		} finally {
+			self::assertFalse($gateway->called);
+		}
+	}
 }
