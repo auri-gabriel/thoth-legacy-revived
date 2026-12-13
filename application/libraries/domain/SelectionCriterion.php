@@ -7,7 +7,7 @@ declare(strict_types=1);
  */
 interface SelectionCriterion
 {
-	public function get_id();
+	public function get_id(): int|string;
 
-	public function get_pre_selected();
+	public function get_pre_selected(): bool;
 }

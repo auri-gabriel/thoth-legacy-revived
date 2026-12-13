@@ -8,6 +8,8 @@ define('APPPATH', __DIR__ . '/../application/');
 require_once APPPATH . 'libraries/domain/Term.php';
 require_once APPPATH . 'libraries/domain/Database.php';
 require_once APPPATH . 'libraries/domain/Search_String.php';
+require_once APPPATH . 'libraries/domain/Inclusion_Criteria.php';
+require_once APPPATH . 'libraries/domain/Exclusion_Criteria.php';
 require_once APPPATH . 'libraries/RuntimeConfiguration.php';
 require_once APPPATH . 'services/authentication/PasswordVerifier.php';
 require_once APPPATH . 'services/user/UserIdentity.php';
