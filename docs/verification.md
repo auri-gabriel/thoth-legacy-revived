@@ -307,6 +307,18 @@ The quality answer identity invariant increment passed the following checks on 2
 
 An evaluation is now `UNCLASSIFIED` when answer count matches the configured count but the question identifiers differ.
 
+## Quality evaluator weight invariant
+
+The quality evaluator weight invariant increment passed the following checks on 2026-12-12:
+
+- Quality evaluator tests passed for positive weights and rejection of zero and negative values.
+- Full validation passed with 261 PHPUnit tests and 438 assertions.
+- PHPStan reported no errors at the configured level 6.
+- The application boundary check passed.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+
+The evaluator now enforces the same strictly positive weight rule as `Question_Quality` when called directly.
+
 ## Project configuration-state hardening
 
 The Project configuration-state hardening increment passed the following checks on 2026-12-12:
