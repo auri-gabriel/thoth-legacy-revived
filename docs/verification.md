@@ -540,6 +540,16 @@ The minimum quality-score update hardening increment passed the following checks
 
 Minimum quality-score updates now validate score values, and question-level updates validate their question identifier, through the quality domain entities before persistence.
 
+## Quality-score edit invariants
+
+The quality-score edit write-path hardening increment passed the following checks on 2026-12-12:
+
+- Quality-planning command tests passed for valid delegation and rejection of invalid previous score rules and descriptions before persistence.
+- Full validation passed with the current PHPUnit suite and no syntax, static-analysis, dependency, or architecture errors.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+
+Quality-score edits now validate both current and previous values through the quality domain entities before persistence.
+
 ## Limitations and outstanding work
 
 - Integration fixtures for transaction rollback, project scoping, and eligibility rules are not yet part of the PHPUnit suite.
