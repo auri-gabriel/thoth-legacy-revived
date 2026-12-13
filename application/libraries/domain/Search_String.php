@@ -1,4 +1,7 @@
 <?php
+
+declare(strict_types=1);
+
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 /*
@@ -8,8 +11,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 class Search_String
 {
 
-	private $description;
-	private $database;
+	private ?string $description = null;
+	private ?Database $database = null;
 
 	/**
 	 * Search_String constructor.
@@ -22,8 +25,12 @@ class Search_String
 	 * Method to retrieve the search string description.
 	 * @return String description
 	 */
-	public function get_description()
+	public function get_description(): string
 	{
+		if ($this->description === null) {
+			throw new InvalidArgumentException('Search String Description Invalid!');
+		}
+
 		return $this->description;
 	}
 
@@ -32,20 +39,26 @@ class Search_String
 	 * @param String $description
 	 * @throws InvalidArgumentException
 	 */
-	public function set_description($description)
+	public function set_description(mixed $description): self
 	{
-		if (is_null($description) || empty($description)) {
+		if (!is_string($description) || trim($description) === '') {
 			throw  new  InvalidArgumentException("Search String Description Invalid!");
 		}
 		$this->description = $description;
+
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the search string database.
 	 * @return Database database
 	 */
-	public function get_database()
+	public function get_database(): Database
 	{
+		if ($this->database === null) {
+			throw new InvalidArgumentException('Search String Database Invalid!');
+		}
+
 		return $this->database;
 	}
 
@@ -54,12 +67,14 @@ class Search_String
 	 * @param String $database
 	 * @throws InvalidArgumentException
 	 */
-	public function set_database($database)
+	public function set_database(mixed $database): self
 	{
-		if (is_null($database)) {
+		if (!$database instanceof Database) {
 			throw  new  InvalidArgumentException("Search String Database Invalid!");
 		}
 		$this->database = $database;
+
+		return $this;
 	}
 
 }
