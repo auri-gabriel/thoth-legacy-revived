@@ -270,6 +270,18 @@ The project date-range invariant increment passed the following checks on 2026-1
 
 Project dates now require the database-compatible `YYYY-MM-DD` representation and enforce `start_date <= end_date` before state changes are stored.
 
+## Finite quality-value invariant
+
+The finite quality-value invariant increment passed the following checks on 2026-12-12:
+
+- Question-weight, quality-score, and quality-interval tests passed for finite values and rejection of non-finite numeric input.
+- Full validation passed with 256 PHPUnit tests and 432 assertions.
+- PHPStan reported no errors at the configured level 6.
+- The application boundary check passed.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+
+The increment preserves numeric-string hydration and valid scoring behaviour while preventing infinite values from entering quality configuration state.
+
 ## Project configuration-state hardening
 
 The Project configuration-state hardening increment passed the following checks on 2026-12-12:

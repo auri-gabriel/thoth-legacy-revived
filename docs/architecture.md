@@ -14,9 +14,9 @@ Study-selection policy is implemented in the framework-independent domain classe
 
 `Inclusion_Criteria` and `Exclusion_Criteria` now share typed `SelectionCriterion` getter contracts, explicit description and pre-selection invariants, and compatible fluent setters. Their empty constructors remain available to legacy model hydration.
 
-`Research_Question`, `Question_Extraction`, and `Question_Quality` now declare typed identifiers and descriptions. Extraction questions validate option strings, preserve insertion order, and accept only the database-backed `Text`, `Multiple Choice List`, and `Pick One List` types. Quality questions validate numeric weights and `Score_Quality` associations while retaining setter-based model hydration.
+`Research_Question`, `Question_Extraction`, and `Question_Quality` now declare typed identifiers and descriptions. Extraction questions validate option strings, preserve insertion order, and accept only the database-backed `Text`, `Multiple Choice List`, and `Pick One List` types. Quality questions validate finite numeric weights and `Score_Quality` associations while retaining setter-based model hydration.
 
-`Quality_Score` and `Score_Quality` now declare numeric interval and score state, reject invalid descriptions and rules, and retain fluent setter hydration. Their constructors remain compatible with the existing protocol and model adapters.
+`Quality_Score` and `Score_Quality` now declare finite numeric interval and score state, reject invalid descriptions and rules, and retain fluent setter hydration. Their constructors remain compatible with the existing protocol and model adapters.
 
 `Quality_Score` also enforces ordered interval bounds. Both setter orders remain valid for model hydration, but a start value greater than the end value is rejected.
 
