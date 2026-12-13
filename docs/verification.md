@@ -459,6 +459,16 @@ The project member write-path hardening increment passed the following checks on
 
 Member writes now validate email identity and the supported `Administrator`, `Viewer`, `Researcher`, and `Reviser` level vocabulary before persistence. Invalid levels use the existing exception-based controller error path.
 
+## Search-string write-path invariant
+
+The search-string write-path hardening increment passed the following checks on 2026-12-12:
+
+- Search-string command tests passed for valid delegation, blank term rejection, and invalid search-strategy rejection.
+- Full validation passed with the current PHPUnit suite and no syntax, static-analysis, dependency, or architecture errors.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+
+Term and synonym writes now validate descriptions through `Term`, and search-strategy writes validate text through `Project` before persistence. Existing search-string formatting remains unchanged.
+
 ## Limitations and outstanding work
 
 - Integration fixtures for transaction rollback, project scoping, and eligibility rules are not yet part of the PHPUnit suite.

@@ -56,7 +56,7 @@ Planning writes for quality, extraction, research questions, selection criteria,
 
 Bibliography import and deletion now use `ImportCommandService` and its gateway adapter, preserving the existing paper-count activity and deletion response.
 
-Search-term and synonym commands now use `SearchStringCommandService`. Database-specific search-string formatting now uses the framework-independent `SearchStringGenerator`, while `SearchStringGenerationService` coordinates term reads, persistence, and activity logging.
+Search-term and synonym commands now use `SearchStringCommandService`. The service validates term and synonym descriptions through `Term` and validates search-strategy text through `Project` before persistence. Database-specific search-string formatting now uses the framework-independent `SearchStringGenerator`, while `SearchStringGenerationService` coordinates term reads, persistence, and activity logging.
 
 User dashboard, profile, project search, home statistics, and project-creation source reads now use focused query services and CodeIgniter reader adapters. Profile updates use `UserProfileCommandService` and a persistence gateway. These boundaries preserve the existing controller payloads while keeping model calls out of the application-facing orchestration.
 
