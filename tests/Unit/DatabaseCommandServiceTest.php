@@ -33,4 +33,25 @@ final class DatabaseCommandServiceTest extends PHPUnit\Framework\TestCase
 			$activities
 		);
 	}
+
+	public function testCreateDatabaseRejectsBlankLinkBeforePersistence(): void
+	{
+		$gateway = new class implements DatabaseCommandGateway {
+			public bool $called = false;
+			public function addDatabase(mixed $database, int $projectId): string { return ''; }
+			public function deleteDatabase(mixed $database, int $projectId): void {}
+			public function createDatabase(mixed $database, mixed $link, int $projectId): void { $this->called = true; }
+		};
+		$activity = new class implements ActivityLogWriter {
+			public function record(string $activity, int $module, ?int $projectId): void {}
+		};
+
+		$this->expectException(InvalidArgumentException::class);
+
+		try {
+			(new DatabaseCommandService($gateway, $activity))->createDatabase('Scopus', '   ', 42);
+		} finally {
+			self::assertFalse($gateway->called);
+		}
+	}
 }
