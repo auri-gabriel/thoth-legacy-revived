@@ -1,4 +1,7 @@
 <?php
+
+declare(strict_types=1);
+
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 /*
@@ -8,10 +11,11 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 class Question_Extraction
 {
 
-	private $id;
-	private $description;
-	private $options = array();
-	private $type;
+	private int|string|null $id = null;
+	private ?string $description = null;
+	/** @var array<int, string> */
+	private array $options = array();
+	private ?string $type = null;
 
 	/**
 	 * Question_Extraction constructor .
@@ -24,30 +28,37 @@ class Question_Extraction
 	 * Method to retrieve the question extraction options.
 	 * @return array(String) options
 	 */
-	public function get_options()
+	/** @return array<int, string> */
+	public function get_options(): array
 	{
 		return $this->options;
 	}
 
 	/**
 	 * Method to change the question extraction options.
-	 * @param array(String) $options
+	 * @param string $option
 	 * @throws InvalidArgumentException
 	 */
-	public function set_options($options)
+	public function set_options(mixed $option): self
 	{
-		if (is_null($options) || empty($options)) {
+		if (!is_string($option) || trim($option) === '') {
 			throw  new  InvalidArgumentException("Question Extraction Options Invalid!");
 		}
-		array_push($this->options, $options);
+		$this->options[] = $option;
+
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the question extraction type.
 	 * @return String type
 	 */
-	public function get_type()
+	public function get_type(): string
 	{
+		if ($this->type === null) {
+			throw new InvalidArgumentException('Question Extraction Type Invalid!');
+		}
+
 		return $this->type;
 	}
 
@@ -56,20 +67,26 @@ class Question_Extraction
 	 * @param String $type
 	 * @throws InvalidArgumentException
 	 */
-	public function set_type($type)
+	public function set_type(mixed $type): self
 	{
-		if (is_null($type)) {
+		if (!is_string($type) || trim($type) === '') {
 			throw  new  InvalidArgumentException("Question Extraction Type Invalid!");
 		}
 		$this->type = $type;
+
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the question id.
 	 * @return String id
 	 */
-	public function get_id()
+	public function get_id(): int|string
 	{
+		if ($this->id === null) {
+			throw new InvalidArgumentException('Question Id Invalid!');
+		}
+
 		return $this->id;
 	}
 
@@ -78,20 +95,26 @@ class Question_Extraction
 	 * @param String $id
 	 * @throws InvalidArgumentException
 	 */
-	public function set_id($id)
+	public function set_id(mixed $id): self
 	{
-		if (is_null($id) || empty($id)) {
+		if ((!is_int($id) && !is_string($id)) || (is_string($id) && trim($id) === '') || $id === 0) {
 			throw  new  InvalidArgumentException("Question Id Invalid!");
 		}
 		$this->id = $id;
+
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the question description.
 	 * @return String description
 	 */
-	public function get_description()
+	public function get_description(): string
 	{
+		if ($this->description === null) {
+			throw new InvalidArgumentException('Question Description Invalid!');
+		}
+
 		return $this->description;
 	}
 
@@ -100,11 +123,13 @@ class Question_Extraction
 	 * @param String $description
 	 * @throws InvalidArgumentException
 	 */
-	public function set_description($description)
+	public function set_description(mixed $description): self
 	{
-		if (is_null($description) || empty($description)) {
+		if (!is_string($description) || trim($description) === '') {
 			throw  new  InvalidArgumentException("Question Description Invalid!");
 		}
 		$this->description = $description;
+
+		return $this;
 	}
 }

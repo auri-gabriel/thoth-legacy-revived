@@ -11,6 +11,7 @@ require_once APPPATH . 'libraries/domain/Search_String.php';
 require_once APPPATH . 'libraries/domain/Inclusion_Criteria.php';
 require_once APPPATH . 'libraries/domain/Exclusion_Criteria.php';
 require_once APPPATH . 'libraries/domain/Research_Question.php';
+require_once APPPATH . 'libraries/domain/Question_Extraction.php';
 require_once APPPATH . 'libraries/RuntimeConfiguration.php';
 require_once APPPATH . 'services/authentication/PasswordVerifier.php';
 require_once APPPATH . 'services/user/UserIdentity.php';
