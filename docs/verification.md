@@ -255,6 +255,7 @@ The extraction question type invariant increment passed the following checks on 
 - Full validation passed with 248 PHPUnit tests and 424 assertions.
 - PHPStan reported no errors at the configured level 6.
 - The application boundary check passed.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
 
 `Question_Extraction` preserves its string getter and setter-based model hydration contract. The domain now rejects values that cannot satisfy the `types_question` foreign-key contract.
 
