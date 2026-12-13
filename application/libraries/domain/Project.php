@@ -15,8 +15,8 @@ class Project
 	private ?string $description = null;
 	private ?string $objectives = null;
 	private ?string $created_by = null;
-	private $start_date;
-	private $end_date;
+	private ?string $start_date = null;
+	private ?string $end_date = null;
 	private $has_date;
 	private $inclusion_rule;
 	private $exclusion_rule;
@@ -37,11 +37,11 @@ class Project
 	private array $terms = array();
 	private array $members = array();
 	private array $quality_scores = array();
-	private $planning;
-	private $import;
-	private $selection;
-	private $quality;
-	private $extraction;
+	private int|float|string|null $planning = null;
+	private int|float|string|null $import = null;
+	private int|float|string|null $selection = null;
+	private int|float|string|null $quality = null;
+	private int|float|string|null $extraction = null;
 	private array $errors = array();
 
 	/**
@@ -76,7 +76,7 @@ class Project
 	/**
 	 * @return mixed
 	 */
-	public function get_planning()
+	public function get_planning(): int|float|string|null
 	{
 		return $this->planning;
 	}
@@ -85,16 +85,16 @@ class Project
 	 * @param mixed $planning
 	 * @return Project
 	 */
-	public function set_planning($planning)
+	public function set_planning(mixed $planning): self
 	{
-		$this->planning = $planning;
+		$this->planning = $this->optionalProgress($planning, 'Planning');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_import()
+	public function get_import(): int|float|string|null
 	{
 		return $this->import;
 	}
@@ -103,16 +103,16 @@ class Project
 	 * @param mixed $import
 	 * @return Project
 	 */
-	public function set_import($import)
+	public function set_import(mixed $import): self
 	{
-		$this->import = $import;
+		$this->import = $this->optionalProgress($import, 'Import');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_selection()
+	public function get_selection(): int|float|string|null
 	{
 		return $this->selection;
 	}
@@ -121,16 +121,16 @@ class Project
 	 * @param mixed $selection
 	 * @return Project
 	 */
-	public function set_selection($selection)
+	public function set_selection(mixed $selection): self
 	{
-		$this->selection = $selection;
+		$this->selection = $this->optionalProgress($selection, 'Selection');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_quality()
+	public function get_quality(): int|float|string|null
 	{
 		return $this->quality;
 	}
@@ -139,16 +139,16 @@ class Project
 	 * @param mixed $quality
 	 * @return Project
 	 */
-	public function set_quality($quality)
+	public function set_quality(mixed $quality): self
 	{
-		$this->quality = $quality;
+		$this->quality = $this->optionalProgress($quality, 'Quality');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_extraction()
+	public function get_extraction(): int|float|string|null
 	{
 		return $this->extraction;
 	}
@@ -157,9 +157,9 @@ class Project
 	 * @param mixed $extraction
 	 * @return Project
 	 */
-	public function set_extraction($extraction)
+	public function set_extraction(mixed $extraction): self
 	{
-		$this->extraction = $extraction;
+		$this->extraction = $this->optionalProgress($extraction, 'Extraction');
 		return $this;
 	}
 
@@ -288,7 +288,7 @@ class Project
 	 * Method to retrieve the project start date.
 	 * @return DateTime start_date
 	 */
-	public function get_start_date()
+	public function get_start_date(): ?string
 	{
 		return $this->start_date;
 	}
@@ -298,19 +298,20 @@ class Project
 	 * @param DateTime $start_date
 	 * @throws InvalidArgumentException
 	 */
-	public function set_start_date($start_date)
+	public function set_start_date(mixed $start_date): self
 	{
-		if (is_null($start_date)) {
+		if (!is_string($start_date) || trim($start_date) === '') {
 			throw  new  InvalidArgumentException("Project Start Date Invalid!");
 		}
 		$this->start_date = $start_date;
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project end date.
 	 * @return DateTime end_date
 	 */
-	public function get_end_date()
+	public function get_end_date(): ?string
 	{
 		return $this->end_date;
 	}
@@ -320,12 +321,13 @@ class Project
 	 * @param DateTime $end_date
 	 * @throws InvalidArgumentException
 	 */
-	public function set_end_date($end_date)
+	public function set_end_date(mixed $end_date): self
 	{
-		if (is_null($end_date)) {
+		if (!is_string($end_date) || trim($end_date) === '') {
 			throw  new  InvalidArgumentException("Project End Date Invalid!");
 		}
 		$this->end_date = $end_date;
+		return $this;
 	}
 
 	/**
@@ -782,6 +784,15 @@ class Project
 		}
 		$this->quality_scores = $quality_scores;
 		return $this;
+	}
+
+	private function optionalProgress(mixed $value, string $field): int|float|string|null
+	{
+		if ($value !== null && !is_int($value) && !is_float($value) && !is_string($value)) {
+			throw new InvalidArgumentException('Project ' . $field . ' Progress Invalid!');
+		}
+
+		return $value;
 	}
 
 }

@@ -106,4 +106,50 @@ final class ProjectDomainTest extends TestCase
 			'quality scores' => array('set_quality_scores', null),
 		);
 	}
+
+	public function testWorkflowProgressAndDatesSupportPartialHydration(): void
+	{
+		$project = new Project();
+
+		self::assertNull($project->get_planning());
+		self::assertNull($project->get_start_date());
+		self::assertNull($project->get_end_date());
+
+		$project
+			->set_planning(100.0)
+			->set_import('25.00')
+			->set_selection(0)
+			->set_quality(null)
+			->set_extraction(50)
+			->set_start_date('2026-01-01')
+			->set_end_date('2026-12-31');
+
+		self::assertSame(100.0, $project->get_planning());
+		self::assertSame('25.00', $project->get_import());
+		self::assertSame(0, $project->get_selection());
+		self::assertNull($project->get_quality());
+		self::assertSame(50, $project->get_extraction());
+		self::assertSame('2026-01-01', $project->get_start_date());
+		self::assertSame('2026-12-31', $project->get_end_date());
+	}
+
+	/** @dataProvider invalidWorkflowStateProvider */
+	public function testItRejectsInvalidWorkflowStateValues(string $setter, mixed $value): void
+	{
+		$this->expectException(InvalidArgumentException::class);
+
+		(new Project())->{$setter}($value);
+	}
+
+	/** @return array<string, array{string, mixed}> */
+	public static function invalidWorkflowStateProvider(): array
+	{
+		return array(
+			'array progress' => array('set_planning', array(100)),
+			'boolean progress' => array('set_quality', false),
+			'object progress' => array('set_extraction', new stdClass()),
+			'blank start date' => array('set_start_date', '   '),
+			'non-string end date' => array('set_end_date', 2026),
+		);
+	}
 }
