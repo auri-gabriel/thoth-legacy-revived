@@ -37,6 +37,13 @@ final class QuestionQualityTest extends TestCase
 		(new Question_Quality())->set_weight('-1');
 	}
 
+	public function testItRejectsNonFiniteWeight(): void
+	{
+		$this->expectException(InvalidArgumentException::class);
+
+		(new Question_Quality())->set_weight('1e999');
+	}
+
 	public function testItRejectsInvalidScore(): void
 	{
 		$this->expectException(InvalidArgumentException::class);

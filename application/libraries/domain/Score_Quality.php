@@ -69,7 +69,7 @@ class Score_Quality
 	 */
 	public function set_score(mixed $score): self
 	{
-		if (!is_numeric($score) || is_bool($score)) {
+		if (!is_numeric($score) || is_bool($score) || !is_finite((float) $score)) {
 			throw  new  InvalidArgumentException("Score Quality Score Invalid!");
 		}
 		$this->score = is_int($score) ? $score : (float) $score;

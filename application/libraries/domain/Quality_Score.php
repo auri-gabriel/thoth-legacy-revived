@@ -42,7 +42,7 @@ class Quality_Score
 	 */
 	public function set_start_interval(mixed $start_interval): self
 	{
-		if (!is_numeric($start_interval) || is_bool($start_interval)) {
+		if (!is_numeric($start_interval) || is_bool($start_interval) || !is_finite((float) $start_interval)) {
 			throw  new  InvalidArgumentException("Quality Score Start Interval Invalid!");
 		}
 		$normalized = is_int($start_interval) ? $start_interval : (float) $start_interval;
@@ -74,7 +74,7 @@ class Quality_Score
 	 */
 	public function set_end_interval(mixed $end_interval): self
 	{
-		if (!is_numeric($end_interval) || is_bool($end_interval)) {
+		if (!is_numeric($end_interval) || is_bool($end_interval) || !is_finite((float) $end_interval)) {
 			throw  new  InvalidArgumentException("Quality Score End Interval Invalid!");
 		}
 		$normalized = is_int($end_interval) ? $end_interval : (float) $end_interval;

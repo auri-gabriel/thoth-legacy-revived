@@ -45,7 +45,7 @@ class Question_Quality
 	 */
 	public function set_weight(mixed $weight): self
 	{
-		if (is_bool($weight) || !is_int($weight) && !is_float($weight) && !is_string($weight) || (is_string($weight) && trim($weight) === '') || !is_numeric($weight) || (float) $weight <= 0.0) {
+		if (is_bool($weight) || !is_int($weight) && !is_float($weight) && !is_string($weight) || (is_string($weight) && trim($weight) === '') || !is_numeric($weight) || !is_finite((float) $weight) || (float) $weight <= 0.0) {
 			throw  new  InvalidArgumentException("Question Quality Weight Invalid!");
 		}
 		$this->weight = is_int($weight) ? $weight : (float) $weight;

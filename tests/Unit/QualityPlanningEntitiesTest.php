@@ -52,4 +52,18 @@ final class QualityPlanningEntitiesTest extends TestCase
 
 		$score->set_end_interval(4);
 	}
+
+	public function testItRejectsNonFiniteIntervalBounds(): void
+	{
+		$this->expectException(InvalidArgumentException::class);
+
+		(new Quality_Score())->set_start_interval('1e999');
+	}
+
+	public function testItRejectsNonFiniteQuestionScores(): void
+	{
+		$this->expectException(InvalidArgumentException::class);
+
+		(new Score_Quality())->set_score('1e999');
+	}
 }
