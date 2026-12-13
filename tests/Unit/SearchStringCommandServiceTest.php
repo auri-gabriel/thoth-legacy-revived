@@ -37,4 +37,54 @@ final class SearchStringCommandServiceTest extends PHPUnit\Framework\TestCase
 			$activities
 		);
 	}
+
+	public function testAddTermRejectsBlankDescriptionBeforePersistence(): void
+	{
+		$gateway = new class implements SearchStringCommandGateway {
+			public bool $called = false;
+			public function addTerm(mixed $term, int $projectId): void { $this->called = true; }
+			public function deleteTerm(mixed $term, int $projectId): void {}
+			public function editTerm(mixed $current, mixed $old, int $projectId): void {}
+			public function addSynonym(mixed $synonym, mixed $term, int $projectId): void {}
+			public function deleteSynonym(mixed $synonym, mixed $term, int $projectId): void {}
+			public function editSynonym(mixed $current, mixed $old, mixed $term, int $projectId): void {}
+			public function editSearchStrategy(mixed $strategy, int $projectId): void {}
+		};
+		$activity = new class implements ActivityLogWriter {
+			public function record(string $activity, int $module, ?int $projectId): void {}
+		};
+
+		$this->expectException(InvalidArgumentException::class);
+
+		try {
+			(new SearchStringCommandService($gateway, $activity))->addTerm('   ', 42);
+		} finally {
+			self::assertFalse($gateway->called);
+		}
+	}
+
+	public function testEditSearchStrategyRejectsNonStringBeforePersistence(): void
+	{
+		$gateway = new class implements SearchStringCommandGateway {
+			public bool $called = false;
+			public function addTerm(mixed $term, int $projectId): void {}
+			public function deleteTerm(mixed $term, int $projectId): void {}
+			public function editTerm(mixed $current, mixed $old, int $projectId): void {}
+			public function addSynonym(mixed $synonym, mixed $term, int $projectId): void {}
+			public function deleteSynonym(mixed $synonym, mixed $term, int $projectId): void {}
+			public function editSynonym(mixed $current, mixed $old, mixed $term, int $projectId): void {}
+			public function editSearchStrategy(mixed $strategy, int $projectId): void { $this->called = true; }
+		};
+		$activity = new class implements ActivityLogWriter {
+			public function record(string $activity, int $module, ?int $projectId): void {}
+		};
+
+		$this->expectException(InvalidArgumentException::class);
+
+		try {
+			(new SearchStringCommandService($gateway, $activity))->editSearchStrategy(array('invalid'), 42);
+		} finally {
+			self::assertFalse($gateway->called);
+		}
+	}
 }
