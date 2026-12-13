@@ -10,8 +10,8 @@ The current modernization branch passed `npm run validate` on 2026-12-12.
 - Scoped PHPStan analysis passed for framework-independent application services at level 6. CodeIgniter adapters and the legacy framework layer remain outside this initial scope.
 - The application boundary check passed. It rejects framework globals in non-CodeIgniter services and direct model method calls from controllers.
 - PHP syntax validation passed for the application.
-- PHPUnit passed 123 tests and 210 assertions.
-- `npm run test:integration` passed. It created project 94 through the real model and service boundary, verified the project and owner membership inside the transaction, and rolled the transaction back.
+- PHPUnit passed 139 tests and 233 assertions.
+- `npm run test:integration` passed. It created project 95 through the real model and service boundary, verified the project and owner membership inside the transaction, and rolled the transaction back.
 - The same integration command passed the workflow boundary check for project 9 and paper 2525. It verified project-scoped selection and quality conflict reads, accepted-quality extraction eligibility, and authorization rejection for a non-member.
 - Existing unit coverage characterizes selection status and evaluation, quality scoring and evaluation, and extraction answer/status behavior through focused service and resolver tests.
 
@@ -27,7 +27,20 @@ The study-selection domain hardening increment passed the following focused chec
 - PHPStan reported no errors at the configured level 6.
 - The application service boundary check passed.
 
-The increment preserves the existing integer status values, rule names, database schema, resolver result shape, and protected `Duplicate`/`Removed` behaviour. The domain migration currently covers study selection only; legacy project, paper, user, and protocol objects remain outside this increment.
+The increment preserves the existing integer status values, rule names, database schema, resolver result shape, and protected `Duplicate`/`Removed` behaviour. The domain migration now covers study selection and paper-level quality evaluation; legacy project, paper metadata, user, and protocol objects remain outside this increment.
+
+## Quality assessment domain hardening
+
+The quality assessment hardening increment passed the following checks on 2026-12-12:
+
+- Quality status value-object tests passed.
+- Quality evaluator tests passed for weighted scores, thresholds, incomplete answers, sparse identifiers, and invalid configuration.
+- Existing quality calculator compatibility tests passed.
+- Full validation passed with 139 PHPUnit tests and 233 assertions.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+- PHPStan reported no errors at the configured level 6.
+
+The increment preserves the existing score formula, paper-level status values, calculator result shape, and database schema. The `Total` quality status remains explicitly outside the paper-level domain contract because its product meaning is unresolved.
 
 The production image build also completed successfully with:
 
