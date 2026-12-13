@@ -32,4 +32,24 @@ final class QualityPlanningEntitiesTest extends TestCase
 
 		(new Score_Quality())->set_score_rule('   ');
 	}
+
+	public function testItRejectsReversedIntervalsRegardlessOfHydrationOrder(): void
+	{
+		$score = new Quality_Score();
+		$score->set_end_interval(5);
+
+		$this->expectException(InvalidArgumentException::class);
+
+		$score->set_start_interval(6);
+	}
+
+	public function testItRejectsReversedIntervalsWhenStartIsHydratedFirst(): void
+	{
+		$score = new Quality_Score();
+		$score->set_start_interval(5);
+
+		$this->expectException(InvalidArgumentException::class);
+
+		$score->set_end_interval(4);
+	}
 }

@@ -45,7 +45,11 @@ class Quality_Score
 		if (!is_numeric($start_interval) || is_bool($start_interval)) {
 			throw  new  InvalidArgumentException("Quality Score Start Interval Invalid!");
 		}
-		$this->start_interval = is_int($start_interval) ? $start_interval : (float) $start_interval;
+		$normalized = is_int($start_interval) ? $start_interval : (float) $start_interval;
+		if ($this->end_interval !== null && $normalized > $this->end_interval) {
+			throw new InvalidArgumentException('Quality Score Interval Bounds Invalid!');
+		}
+		$this->start_interval = $normalized;
 
 		return $this;
 	}
@@ -73,7 +77,11 @@ class Quality_Score
 		if (!is_numeric($end_interval) || is_bool($end_interval)) {
 			throw  new  InvalidArgumentException("Quality Score End Interval Invalid!");
 		}
-		$this->end_interval = is_int($end_interval) ? $end_interval : (float) $end_interval;
+		$normalized = is_int($end_interval) ? $end_interval : (float) $end_interval;
+		if ($this->start_interval !== null && $normalized < $this->start_interval) {
+			throw new InvalidArgumentException('Quality Score Interval Bounds Invalid!');
+		}
+		$this->end_interval = $normalized;
 
 		return $this;
 	}
