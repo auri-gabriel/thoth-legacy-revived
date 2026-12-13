@@ -331,6 +331,18 @@ The selection criterion identity invariant increment passed the following checks
 
 Selection rules now ignore unknown evaluated criteria and do not count duplicate evaluations as distinct matches.
 
+## Project date write-path invariant
+
+The project date write-path invariant increment passed the following checks on 2026-12-12:
+
+- Overall command tests passed for valid delegation and rejection of reversed ranges before gateway invocation.
+- Full validation passed with 264 PHPUnit tests and 442 assertions.
+- PHPStan reported no errors at the configured level 6.
+- The application boundary check passed.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+
+Project date validation now applies to both domain hydration and overall planning writes.
+
 ## Project configuration-state hardening
 
 The Project configuration-state hardening increment passed the following checks on 2026-12-12:
