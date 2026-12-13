@@ -452,11 +452,7 @@ class Project
 	 */
 	public function set_domains(mixed $domains): self
 	{
-		if (!is_array($domains)) {
-			throw  new  InvalidArgumentException("Project Domains Invalid!");
-		}
-
-		$this->domains = $domains;
+		$this->domains = $this->textCollection($domains, 'Project Domains');
 		return $this;
 	}
 
@@ -476,10 +472,7 @@ class Project
 	 */
 	public function set_languages(mixed $languages): self
 	{
-		if (!is_array($languages)) {
-			throw  new  InvalidArgumentException("Project Languages Invalid!");
-		}
-		$this->languages = $languages;
+		$this->languages = $this->textCollection($languages, 'Project Languages');
 		return $this;
 	}
 
@@ -499,11 +492,7 @@ class Project
 	 */
 	public function set_study_types(mixed $study_types): self
 	{
-		if (!is_array($study_types)) {
-			throw  new  InvalidArgumentException("Project Study Types Invalid!");
-		}
-
-		$this->study_types = $study_types;
+		$this->study_types = $this->textCollection($study_types, 'Project Study Types');
 		return $this;
 	}
 
@@ -523,10 +512,7 @@ class Project
 	 */
 	public function set_keywords(mixed $keywords): self
 	{
-		if (!is_array($keywords)) {
-			throw  new  InvalidArgumentException("Project Keywords Invalid!");
-		}
-		$this->keywords = $keywords;
+		$this->keywords = $this->textCollection($keywords, 'Project Keywords');
 		return $this;
 	}
 
@@ -805,6 +791,22 @@ class Project
 		}
 		$this->quality_scores = $quality_scores;
 		return $this;
+	}
+
+	/** @return array<int|string, string> */
+	private function textCollection(mixed $values, string $field): array
+	{
+		if (!is_array($values)) {
+			throw new InvalidArgumentException($field . ' Invalid!');
+		}
+
+		foreach ($values as $value) {
+			if (!is_string($value) || trim($value) === '') {
+				throw new InvalidArgumentException($field . ' contains an invalid value.');
+			}
+		}
+
+		return $values;
 	}
 
 	private function optionalProgress(mixed $value, string $field): int|float|string|null

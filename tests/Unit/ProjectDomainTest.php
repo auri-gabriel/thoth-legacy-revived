@@ -84,6 +84,25 @@ final class ProjectDomainTest extends TestCase
 		(new Project())->{$setter}($value);
 	}
 
+	/** @dataProvider invalidTextCollectionProvider */
+	public function testItRejectsInvalidTextCollectionElements(string $setter, array $value): void
+	{
+		$this->expectException(InvalidArgumentException::class);
+
+		(new Project())->{$setter}($value);
+	}
+
+	/** @return array<string, array{string, array<mixed>}> */
+	public static function invalidTextCollectionProvider(): array
+	{
+		return array(
+			'non-string domain' => array('set_domains', array(12)),
+			'blank language' => array('set_languages', array('   ')),
+			'null study type' => array('set_study_types', array(null)),
+			'boolean keyword' => array('set_keywords', array(false)),
+		);
+	}
+
 	/** @return array<string, array{string, mixed}> */
 	public static function invalidCollectionProvider(): array
 	{

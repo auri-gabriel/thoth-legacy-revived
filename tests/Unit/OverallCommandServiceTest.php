@@ -70,4 +70,33 @@ final class OverallCommandServiceTest extends PHPUnit\Framework\TestCase
 			self::assertFalse($gateway->called);
 		}
 	}
+
+	public function testAddDomainRejectsBlankValueBeforePersistence(): void
+	{
+		$gateway = new class implements OverallCommandGateway {
+			public bool $called = false;
+			public function addDomain(mixed $domain, int $projectId): void { $this->called = true; }
+			public function deleteDomain(mixed $domain, int $projectId): void {}
+			public function editDomain(mixed $current, mixed $old, int $projectId): void {}
+			public function addLanguage(mixed $language, int $projectId): void {}
+			public function deleteLanguage(mixed $language, int $projectId): void {}
+			public function addStudyType(mixed $studyType, int $projectId): void {}
+			public function deleteStudyType(mixed $studyType, int $projectId): void {}
+			public function addKeywords(mixed $keywords, int $projectId): void {}
+			public function deleteKeywords(mixed $keywords, int $projectId): void {}
+			public function editKeywords(mixed $current, mixed $old, int $projectId): void {}
+			public function addDate(mixed $startDate, mixed $endDate, int $projectId): void {}
+		};
+		$activity = new class implements ActivityLogWriter {
+			public function record(string $activity, int $module, ?int $projectId): void {}
+		};
+
+		$this->expectException(InvalidArgumentException::class);
+
+		try {
+			(new OverallCommandService($gateway, $activity))->addDomain('   ', 42);
+		} finally {
+			self::assertFalse($gateway->called);
+		}
+	}
 }
