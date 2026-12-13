@@ -10,8 +10,8 @@ The current modernization branch passed `npm run validate` on 2026-12-12.
 - Scoped PHPStan analysis passed for framework-independent application services at level 6. CodeIgniter adapters and the legacy framework layer remain outside this initial scope.
 - The application boundary check passed. It rejects framework globals in non-CodeIgniter services and direct model method calls from controllers.
 - PHP syntax validation passed for the application.
-- PHPUnit passed 170 tests and 281 assertions.
-- `npm run test:integration` passed. It created project 102 through the real model and service boundary, verified the project and owner membership inside the transaction, and rolled the transaction back.
+- PHPUnit passed 180 tests and 303 assertions.
+- `npm run test:integration` passed. It created project 103 through the real model and service boundary, verified the project and owner membership inside the transaction, and rolled the transaction back.
 - The same integration command passed the workflow boundary check for project 9 and paper 2525. It verified project-scoped selection and quality conflict reads, accepted-quality extraction eligibility, and authorization rejection for a non-member.
 - Existing unit coverage characterizes selection status and evaluation, quality scoring and evaluation, and extraction answer/status behavior through focused service and resolver tests.
 
@@ -126,6 +126,18 @@ The general-quality-score and question-score hardening increment passed the foll
 - PHPStan reported no errors at the configured level 6.
 
 The increment preserves model hydration, score associations, export data accessors, and the database schema.
+
+## User entity hardening
+
+The User entity hardening increment passed the following checks on 2026-12-12:
+
+- User entity tests passed for complete and partial projections, fluent hydration, and invalid input.
+- Existing authentication and user-profile service tests passed.
+- Full validation passed with 180 PHPUnit tests and 303 assertions.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+- PHPStan reported no errors at the configured level 6.
+
+The increment preserves partial user projections, password opacity, authentication behaviour, profile data handling, and the database schema. Password hashing and URL validation remain in their existing authentication and controller boundaries.
 
 The production image build also completed successfully with:
 
