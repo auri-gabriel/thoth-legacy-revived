@@ -600,6 +600,16 @@ The project-member write-path hardening increment passed the following checks on
 
 Project-member add, edit, and delete operations now validate their project identifier through the `Project` domain entity before persistence.
 
+## Extraction status invariant
+
+The extraction-status write-path hardening increment passed the following checks on 2026-12-12:
+
+- Extraction-status command tests passed for valid delegation and rejection of unsupported statuses before persistence.
+- Full validation passed with the current PHPUnit suite and no syntax, static-analysis, dependency, or architecture errors.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+
+Extraction status updates now validate paper identifiers and completion statuses through their domain contracts before persistence.
+
 ## Limitations and outstanding work
 
 - Integration fixtures for transaction rollback, project scoping, and eligibility rules are not yet part of the PHPUnit suite.
