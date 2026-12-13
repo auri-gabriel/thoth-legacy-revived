@@ -45,6 +45,8 @@ final class QualityPlanningCommandService
 
 	public function deleteScore(mixed $score, mixed $questionId, int $projectId): void
 	{
+		$this->validateScoreValue($score);
+		$this->validateQuestionId($questionId);
 		$this->gateway->deleteScore($score, $questionId, $projectId);
 		$this->activityLog->record('Deletes the score quality ' . $score, 1, $projectId);
 	}
@@ -72,6 +74,7 @@ final class QualityPlanningCommandService
 
 	public function deleteGeneralScore(mixed $description, int $projectId): void
 	{
+		$this->validateGeneralScoreDescription($description);
 		$this->gateway->deleteGeneralScore($description, $projectId);
 		$this->activityLog->record('Deleted general quality score ' . $description, 1, $projectId);
 	}
@@ -108,6 +111,16 @@ final class QualityPlanningCommandService
 			->set_score_rule($scoreRule)
 			->set_score($score)
 			->set_description($description);
+	}
+
+	private function validateScoreValue(mixed $score): void
+	{
+		(new ScoreQuality())->set_score($score);
+	}
+
+	private function validateGeneralScoreDescription(mixed $description): void
+	{
+		(new QualityScore())->set_description($description);
 	}
 
 	private function validateGeneralScore(mixed $start, mixed $end, mixed $description): void
