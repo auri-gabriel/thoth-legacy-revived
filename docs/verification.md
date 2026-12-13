@@ -570,6 +570,16 @@ The selection and quality execution write-path hardening increment passed the fo
 
 Selection and quality execution commands now validate paper identifiers and status values through their domain contracts before persistence.
 
+## Project deletion invariant
+
+The project deletion write-path hardening increment passed the following checks on 2026-12-12:
+
+- Project administration command tests passed for valid delegation and rejection of an invalid project identifier before persistence.
+- Full validation passed with the current PHPUnit suite and no syntax, static-analysis, dependency, or architecture errors.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+
+Project deletion now validates its identifier through the `Project` domain entity before persistence.
+
 ## Limitations and outstanding work
 
 - Integration fixtures for transaction rollback, project scoping, and eligibility rules are not yet part of the PHPUnit suite.
