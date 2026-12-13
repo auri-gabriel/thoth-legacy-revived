@@ -51,4 +51,31 @@ final class SelectionEvaluationServiceTest extends PHPUnit\Framework\TestCase
 		self::assertSame(array('select', array('status', 1)), $calls);
 		self::assertSame(array('status' => 1, 'change' => true), $result);
 	}
+
+	public function testEvaluationRejectsInvalidStatusBeforePersistence(): void
+	{
+		$called = false;
+		$gateway = new class($called) implements SelectionEvaluationGateway {
+			public function __construct(private bool &$called)
+			{
+			}
+
+			public function selectCriteria(int|string $paperId, int|string $criteriaId, int|string $projectId): void { $this->called = true; }
+			public function deselectCriteria(int|string $paperId, int|string $criteriaId, int|string $projectId): void { $this->called = true; }
+			public function getCriteria(int|string $projectId, string $type): array { return array(); }
+			public function getEvaluationCriteria(int|string $paperId, int|string $projectId): array { return array('inclusion' => array(), 'exclusion' => array()); }
+			public function getInclusionRule(int|string $projectId): string { return 'Any'; }
+			public function getExclusionRule(int|string $projectId): string { return 'Any'; }
+			public function editStatusSelection(int|string $paperId, int|string $status, int|string $projectId): void { $this->called = true; }
+		};
+
+		$this->expectException(InvalidArgumentException::class);
+
+		try {
+			(new SelectionEvaluationService($gateway, new SelectionStatusResolver()))
+				->evaluate(10, 'I1', 7, true, 'invalid');
+		} finally {
+			self::assertFalse($called);
+		}
+	}
 }

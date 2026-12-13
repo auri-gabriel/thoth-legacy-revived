@@ -630,6 +630,16 @@ The quality-evaluation write-path hardening increment passed the following check
 
 Quality evaluations now validate paper identifiers, quality-question identifiers, and scores through their domain entities before persistence.
 
+## Selection-evaluation invariants
+
+The selection-evaluation write-path hardening increment passed the following checks on 2026-12-12:
+
+- Selection-evaluation tests passed for selection persistence, status resolution, and rejection of invalid statuses before persistence.
+- Full validation passed with the current PHPUnit suite and no syntax, static-analysis, dependency, or architecture errors.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+
+Selection evaluations now validate paper identifiers, criterion identifiers, project identifiers, and previous selection statuses before persistence.
+
 ## Limitations and outstanding work
 
 - Integration fixtures for transaction rollback, project scoping, and eligibility rules are not yet part of the PHPUnit suite.
