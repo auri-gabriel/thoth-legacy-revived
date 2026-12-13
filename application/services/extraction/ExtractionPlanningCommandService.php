@@ -37,6 +37,7 @@ final class ExtractionPlanningCommandService
 
 	public function deleteOption(mixed $questionId, mixed $description, int $projectId): void
 	{
+		$this->validateOption($questionId, $description);
 		$this->gateway->deleteOption($questionId, $description, $projectId);
 		$this->activityLog->record('Deleted option to question extraction ' . $questionId, 1, $projectId);
 	}
