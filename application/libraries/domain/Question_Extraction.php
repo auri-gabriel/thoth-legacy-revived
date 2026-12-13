@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 defined('BASEPATH') OR exit('No direct script access allowed');
 
+require_once __DIR__ . '/QuestionExtractionType.php';
+
 /*
 * Class to represent the Question Extraction;
 */
