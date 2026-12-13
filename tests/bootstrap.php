@@ -50,6 +50,8 @@ require_once APPPATH . 'services/authentication/AuthenticationService.php';
 require_once APPPATH . 'services/authentication/CodeIgniterAuthenticationGateway.php';
 require_once APPPATH . 'services/infrastructure/health/DatabaseAvailabilityProbe.php';
 require_once APPPATH . 'services/infrastructure/health/HealthReadinessService.php';
+require_once APPPATH . 'libraries/domain/selection/SelectionDomainException.php';
+require_once APPPATH . 'libraries/domain/selection/SelectionStatus.php';
 require_once APPPATH . 'services/selection/SelectionStatusResolver.php';
 require_once APPPATH . 'services/selection/SelectionEvaluationGateway.php';
 require_once APPPATH . 'services/selection/CodeIgniterSelectionEvaluationGateway.php';
