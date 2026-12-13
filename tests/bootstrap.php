@@ -53,6 +53,8 @@ require_once APPPATH . 'services/infrastructure/health/HealthReadinessService.ph
 require_once APPPATH . 'libraries/domain/selection/SelectionDomainException.php';
 require_once APPPATH . 'libraries/domain/selection/SelectionStatus.php';
 require_once APPPATH . 'libraries/domain/selection/SelectionRule.php';
+require_once APPPATH . 'libraries/domain/selection/SelectionEvaluation.php';
+require_once APPPATH . 'libraries/domain/selection/SelectionStatusPolicy.php';
 require_once APPPATH . 'services/selection/SelectionStatusResolver.php';
 require_once APPPATH . 'services/selection/SelectionEvaluationGateway.php';
 require_once APPPATH . 'services/selection/CodeIgniterSelectionEvaluationGateway.php';
