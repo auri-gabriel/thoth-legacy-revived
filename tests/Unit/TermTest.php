@@ -30,4 +30,25 @@ final class TermTest extends TestCase
 
         (new Term())->set_synonyms(null);
     }
+
+    public function testItRejectsBlankValues(): void
+    {
+		$this->expectException(InvalidArgumentException::class);
+
+		(new Term())->set_description('   ');
+    }
+
+    public function testItRejectsNonStringSynonyms(): void
+    {
+		$this->expectException(InvalidArgumentException::class);
+
+		(new Term())->set_synonyms(array('SLR'));
+    }
+
+    public function testSettersReturnTheTermForHydrationComposition(): void
+    {
+		$term = new Term();
+
+		self::assertSame($term, $term->set_description('systematic')->set_synonyms('SLR'));
+    }
 }
