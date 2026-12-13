@@ -23,6 +23,9 @@ final class QualityEvaluator
 		$projectMinimum = $this->number($minimumProjectScore, 'project minimum score');
 		$score = 0.0;
 		$rejected = false;
+		foreach ($weights as $weight) {
+			$this->positiveNumber($weight, 'quality weight');
+		}
 
 		foreach ($answers as $questionId => $answer) {
 			if (!array_key_exists($questionId, $weights)) {
@@ -30,7 +33,7 @@ final class QualityEvaluator
 			}
 
 			$answerValue = $this->number($answer, 'answer');
-			$weightValue = $this->number($weights[$questionId], 'quality weight');
+			$weightValue = $this->positiveNumber($weights[$questionId], 'quality weight');
 			$score += $answerValue * $weightValue / 100;
 
 			if (array_key_exists($questionId, $minimumAnswers)) {
@@ -90,6 +93,16 @@ final class QualityEvaluator
 		$number = (float) $value;
 		if (!is_finite($number)) {
 			throw new QualityDomainException('Quality ' . $field . ' must be finite.');
+		}
+
+		return $number;
+	}
+
+	private function positiveNumber(mixed $value, string $field): float
+	{
+		$number = $this->number($value, $field);
+		if ($number <= 0.0) {
+			throw new QualityDomainException('Quality ' . $field . ' must be positive.');
 		}
 
 		return $number;

@@ -76,6 +76,23 @@ final class QualityEvaluatorTest extends TestCase
 		self::assertSame(QualityStatus::UNCLASSIFIED, $result->status()->value());
 	}
 
+	/** @dataProvider nonPositiveWeightProvider */
+	public function testRejectsNonPositiveWeights(mixed $weight): void
+	{
+		$this->expectException(QualityDomainException::class);
+
+		(new QualityEvaluator())->evaluate(array('q1' => 1), array('q1' => $weight), array(), 0, array('q1'));
+	}
+
+	/** @return array<string, array{mixed}> */
+	public static function nonPositiveWeightProvider(): array
+	{
+		return array(
+			'zero' => array(0),
+			'negative' => array('-1'),
+		);
+	}
+
 	/**
 	 * @dataProvider invalidConfiguration
 	 */
