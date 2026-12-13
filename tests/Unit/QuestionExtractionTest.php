@@ -36,4 +36,40 @@ final class QuestionExtractionTest extends TestCase
 
 		(new Question_Extraction())->set_options(array('Primary'));
 	}
+
+	/** @dataProvider supportedTypeProvider */
+	public function testItAcceptsSupportedTypes(string $type): void
+	{
+		$question = (new Question_Extraction())->set_type($type);
+
+		self::assertSame($type, $question->get_type());
+	}
+
+	/** @return array<string, array{string}> */
+	public static function supportedTypeProvider(): array
+	{
+		return array(
+			'text' => array('Text'),
+			'multiple choice list' => array('Multiple Choice List'),
+			'pick one list' => array('Pick One List'),
+		);
+	}
+
+	/** @dataProvider unsupportedTypeProvider */
+	public function testItRejectsUnsupportedTypes(mixed $type): void
+	{
+		$this->expectException(InvalidArgumentException::class);
+
+		(new Question_Extraction())->set_type($type);
+	}
+
+	/** @return array<string, array{mixed}> */
+	public static function unsupportedTypeProvider(): array
+	{
+		return array(
+			'blank string' => array(''),
+			'unknown string' => array('Numeric'),
+			'integer' => array(1),
+		);
+	}
 }

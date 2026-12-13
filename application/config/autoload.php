@@ -72,6 +72,7 @@ $autoload['libraries'] = array(
 	'domain/Quality_Score',
 	'domain/Question_Quality',
 	'domain/Score_Quality',
+	'domain/QuestionExtractionType',
 	'domain/Question_Extraction',
 	'form_validation',
 	'domain/Paper',

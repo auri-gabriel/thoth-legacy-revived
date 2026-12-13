@@ -12,6 +12,7 @@ require_once APPPATH . 'libraries/domain/Inclusion_Criteria.php';
 require_once APPPATH . 'libraries/domain/Exclusion_Criteria.php';
 require_once APPPATH . 'libraries/domain/Research_Question.php';
 require_once APPPATH . 'libraries/domain/Question_Extraction.php';
+require_once APPPATH . 'libraries/domain/QuestionExtractionType.php';
 require_once APPPATH . 'libraries/domain/Score_Quality.php';
 require_once APPPATH . 'libraries/domain/Question_Quality.php';
 require_once APPPATH . 'libraries/domain/Quality_Score.php';

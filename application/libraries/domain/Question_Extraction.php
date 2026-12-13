@@ -69,10 +69,10 @@ class Question_Extraction
 	 */
 	public function set_type(mixed $type): self
 	{
-		if (!is_string($type) || trim($type) === '') {
+		if (!is_string($type) || QuestionExtractionType::tryFrom($type) === null) {
 			throw  new  InvalidArgumentException("Question Extraction Type Invalid!");
 		}
-		$this->type = $type;
+		$this->type = QuestionExtractionType::from($type)->value;
 
 		return $this;
 	}
