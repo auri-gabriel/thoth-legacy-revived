@@ -60,4 +60,35 @@ final class PaperDomainTest extends TestCase
 			$paper->set_id(2525)->set_title('Review')->set_author('Ada')->set_year('2026')
 		);
 	}
+
+	public function testOptionalBibliographicFieldsAcceptNull(): void
+	{
+		$paper = new Paper();
+
+		$paper->set_doi(null)->set_pages('10-20')->set_num_pages(11)->set_publisher('Press');
+
+		self::assertNull($paper->get_doi());
+		self::assertSame('10-20', $paper->get_pages());
+		self::assertSame(11, $paper->get_num_pages());
+		self::assertSame('Press', $paper->get_publisher());
+	}
+
+	/** @dataProvider invalidBibliographicValueProvider */
+	public function testItRejectsInvalidBibliographicValues(string $setter, mixed $value): void
+	{
+		$this->expectException(InvalidArgumentException::class);
+
+		(new Paper())->{$setter}($value);
+	}
+
+	/** @return array<string, array{string, mixed}> */
+	public static function invalidBibliographicValueProvider(): array
+	{
+		return array(
+			'array DOI' => array('set_doi', array('doi')),
+			'integer journal' => array('set_journal', 12),
+			'array pages' => array('set_pages', array('1-10')),
+			'boolean number of pages' => array('set_num_pages', false),
+		);
+	}
 }

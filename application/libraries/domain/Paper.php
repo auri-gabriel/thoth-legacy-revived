@@ -13,24 +13,24 @@ class Paper
 	private int|string|null $id = null;
 	private ?string $title = null;
 	private ?string $author = null;
-	private $abstract;
+	private ?string $abstract = null;
 	private int|string|null $year = null;
-	private $keywords;
-	private $type;
-	private $publisher;
-	private $journal;
-	private $pages;
-	private $num_pages;
-	private $volume;
-	private $doi;
-	private $url;
-	private $issn;
-	private $address;
-	private $location;
-	private $isbn;
-	private $note;
-	private $book_title;
-	private $bib_key;
+	private ?string $keywords = null;
+	private ?string $type = null;
+	private ?string $publisher = null;
+	private ?string $journal = null;
+	private ?string $pages = null;
+	private int|string|null $num_pages = null;
+	private ?string $volume = null;
+	private ?string $doi = null;
+	private ?string $url = null;
+	private ?string $issn = null;
+	private ?string $address = null;
+	private ?string $location = null;
+	private ?string $isbn = null;
+	private ?string $note = null;
+	private ?string $book_title = null;
+	private ?string $bib_key = null;
 	private $added_at;
 	private $updated_at;
 	private $database;
@@ -131,7 +131,7 @@ class Paper
 	/**
 	 * @return mixed
 	 */
-	public function get_abstract()
+	public function get_abstract(): ?string
 	{
 		return $this->abstract;
 	}
@@ -140,9 +140,9 @@ class Paper
 	 * @param mixed $abstract
 	 * @return Paper
 	 */
-	public function set_abstract($abstract)
+	public function set_abstract(mixed $abstract): self
 	{
-		$this->abstract = $abstract;
+		$this->abstract = $this->optionalText($abstract, 'Abstract');
 		return $this;
 	}
 
@@ -170,7 +170,7 @@ class Paper
 	/**
 	 * @return mixed
 	 */
-	public function get_keywords()
+	public function get_keywords(): ?string
 	{
 		return $this->keywords;
 	}
@@ -179,16 +179,16 @@ class Paper
 	 * @param mixed $keywords
 	 * @return Paper
 	 */
-	public function set_keywords($keywords)
+	public function set_keywords(mixed $keywords): self
 	{
-		$this->keywords = $keywords;
+		$this->keywords = $this->optionalText($keywords, 'Keywords');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_type()
+	public function get_type(): ?string
 	{
 		return $this->type;
 	}
@@ -197,16 +197,16 @@ class Paper
 	 * @param mixed $type
 	 * @return Paper
 	 */
-	public function set_type($type)
+	public function set_type(mixed $type): self
 	{
-		$this->type = $type;
+		$this->type = $this->optionalText($type, 'Type');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_publisher()
+	public function get_publisher(): ?string
 	{
 		return $this->publisher;
 	}
@@ -215,16 +215,16 @@ class Paper
 	 * @param mixed $publisher
 	 * @return Paper
 	 */
-	public function set_publisher($publisher)
+	public function set_publisher(mixed $publisher): self
 	{
-		$this->publisher = $publisher;
+		$this->publisher = $this->optionalText($publisher, 'Publisher');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_journal()
+	public function get_journal(): ?string
 	{
 		return $this->journal;
 	}
@@ -233,16 +233,16 @@ class Paper
 	 * @param mixed $journal
 	 * @return Paper
 	 */
-	public function set_journal($journal)
+	public function set_journal(mixed $journal): self
 	{
-		$this->journal = $journal;
+		$this->journal = $this->optionalText($journal, 'Journal');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_pages()
+	public function get_pages(): ?string
 	{
 		return $this->pages;
 	}
@@ -251,16 +251,16 @@ class Paper
 	 * @param mixed $pages
 	 * @return Paper
 	 */
-	public function set_pages($pages)
+	public function set_pages(mixed $pages): self
 	{
-		$this->pages = $pages;
+		$this->pages = $this->optionalText($pages, 'Pages');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_num_pages()
+	public function get_num_pages(): int|string|null
 	{
 		return $this->num_pages;
 	}
@@ -269,8 +269,11 @@ class Paper
 	 * @param mixed $num_pages
 	 * @return Paper
 	 */
-	public function set_num_pages($num_pages)
+	public function set_num_pages(mixed $num_pages): self
 	{
+		if ($num_pages !== null && !is_int($num_pages) && !is_string($num_pages)) {
+			throw new InvalidArgumentException('Paper Number Of Pages Invalid!');
+		}
 		$this->num_pages = $num_pages;
 		return $this;
 	}
@@ -278,7 +281,7 @@ class Paper
 	/**
 	 * @return mixed
 	 */
-	public function get_volume()
+	public function get_volume(): ?string
 	{
 		return $this->volume;
 	}
@@ -287,16 +290,16 @@ class Paper
 	 * @param mixed $volume
 	 * @return Paper
 	 */
-	public function set_volume($volume)
+	public function set_volume(mixed $volume): self
 	{
-		$this->volume = $volume;
+		$this->volume = $this->optionalText($volume, 'Volume');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_doi()
+	public function get_doi(): ?string
 	{
 		return $this->doi;
 	}
@@ -305,16 +308,16 @@ class Paper
 	 * @param mixed $doi
 	 * @return Paper
 	 */
-	public function set_doi($doi)
+	public function set_doi(mixed $doi): self
 	{
-		$this->doi = $doi;
+		$this->doi = $this->optionalText($doi, 'DOI');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_url()
+	public function get_url(): ?string
 	{
 		return $this->url;
 	}
@@ -323,16 +326,16 @@ class Paper
 	 * @param mixed $url
 	 * @return Paper
 	 */
-	public function set_url($url)
+	public function set_url(mixed $url): self
 	{
-		$this->url = $url;
+		$this->url = $this->optionalText($url, 'URL');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_issn()
+	public function get_issn(): ?string
 	{
 		return $this->issn;
 	}
@@ -341,16 +344,16 @@ class Paper
 	 * @param mixed $issn
 	 * @return Paper
 	 */
-	public function set_issn($issn)
+	public function set_issn(mixed $issn): self
 	{
-		$this->issn = $issn;
+		$this->issn = $this->optionalText($issn, 'ISSN');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_address()
+	public function get_address(): ?string
 	{
 		return $this->address;
 	}
@@ -359,16 +362,16 @@ class Paper
 	 * @param mixed $address
 	 * @return Paper
 	 */
-	public function set_address($address)
+	public function set_address(mixed $address): self
 	{
-		$this->address = $address;
+		$this->address = $this->optionalText($address, 'Address');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_location()
+	public function get_location(): ?string
 	{
 		return $this->location;
 	}
@@ -377,16 +380,16 @@ class Paper
 	 * @param mixed $location
 	 * @return Paper
 	 */
-	public function set_location($location)
+	public function set_location(mixed $location): self
 	{
-		$this->location = $location;
+		$this->location = $this->optionalText($location, 'Location');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_isbn()
+	public function get_isbn(): ?string
 	{
 		return $this->isbn;
 	}
@@ -395,16 +398,16 @@ class Paper
 	 * @param mixed $isbn
 	 * @return Paper
 	 */
-	public function set_isbn($isbn)
+	public function set_isbn(mixed $isbn): self
 	{
-		$this->isbn = $isbn;
+		$this->isbn = $this->optionalText($isbn, 'ISBN');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_note()
+	public function get_note(): ?string
 	{
 		return $this->note;
 	}
@@ -413,16 +416,16 @@ class Paper
 	 * @param mixed $note
 	 * @return Paper
 	 */
-	public function set_note($note)
+	public function set_note(mixed $note): self
 	{
-		$this->note = $note;
+		$this->note = $this->optionalText($note, 'Note');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_book_title()
+	public function get_book_title(): ?string
 	{
 		return $this->book_title;
 	}
@@ -431,16 +434,16 @@ class Paper
 	 * @param mixed $book_title
 	 * @return Paper
 	 */
-	public function set_book_title($book_title)
+	public function set_book_title(mixed $book_title): self
 	{
-		$this->book_title = $book_title;
+		$this->book_title = $this->optionalText($book_title, 'Book Title');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_bib_key()
+	public function get_bib_key(): ?string
 	{
 		return $this->bib_key;
 	}
@@ -449,9 +452,9 @@ class Paper
 	 * @param mixed $bib_key
 	 * @return Paper
 	 */
-	public function set_bib_key($bib_key)
+	public function set_bib_key(mixed $bib_key): self
 	{
-		$this->bib_key = $bib_key;
+		$this->bib_key = $this->optionalText($bib_key, 'BibTeX Key');
 		return $this;
 	}
 
@@ -581,6 +584,14 @@ class Paper
 		return $this;
 	}
 
+	private function optionalText(mixed $value, string $field): ?string
+	{
+		if ($value !== null && !is_string($value)) {
+			throw new InvalidArgumentException('Paper ' . $field . ' Invalid!');
+		}
+
+		return $value;
+	}
 
 }
 
