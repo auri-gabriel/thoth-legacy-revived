@@ -109,4 +109,28 @@ final class ExtractionPlanningCommandServiceTest extends PHPUnit\Framework\TestC
 			self::assertFalse($gateway->called);
 		}
 	}
+
+	public function testEditQuestionRejectsInvalidPreviousIdentityBeforePersistence(): void
+	{
+		$gateway = new class implements ExtractionPlanningCommandGateway {
+			public bool $called = false;
+			public function addQuestion(mixed $id, mixed $description, mixed $type, int $projectId): void {}
+			public function addOption(mixed $questionId, mixed $description, int $projectId): void {}
+			public function deleteQuestion(mixed $id, int $projectId): void {}
+			public function deleteOption(mixed $questionId, mixed $description, int $projectId): void {}
+			public function editQuestion(mixed $id, mixed $description, mixed $type, mixed $oldId, mixed $oldType, int $projectId): void { $this->called = true; }
+			public function editOption(mixed $questionId, mixed $option, mixed $oldOption, int $projectId): void {}
+		};
+		$activity = new class implements ActivityLogWriter {
+			public function record(string $activity, int $module, ?int $projectId): void {}
+		};
+
+		$this->expectException(InvalidArgumentException::class);
+
+		try {
+			(new ExtractionPlanningCommandService($gateway, $activity))->editQuestion(1, 'Updated', 'Text', '   ', 'Text', 42);
+		} finally {
+			self::assertFalse($gateway->called);
+		}
+	}
 }

@@ -78,4 +78,25 @@ final class ResearchQuestionCommandServiceTest extends PHPUnit\Framework\TestCas
 			self::assertFalse($gateway->called);
 		}
 	}
+
+	public function testEditQuestionRejectsInvalidPreviousIdBeforePersistence(): void
+	{
+		$gateway = new class implements ResearchQuestionCommandGateway {
+			public bool $called = false;
+			public function addQuestion(mixed $id, mixed $description, int $projectId): void {}
+			public function deleteQuestion(mixed $id, int $projectId): void {}
+			public function editQuestion(mixed $currentId, mixed $question, mixed $oldId, int $projectId): void { $this->called = true; }
+		};
+		$activity = new class implements ActivityLogWriter {
+			public function record(string $activity, int $module, ?int $projectId): void {}
+		};
+
+		$this->expectException(InvalidArgumentException::class);
+
+		try {
+			(new ResearchQuestionCommandService($gateway, $activity))->editQuestion(3, 'Updated', '   ', 42, 'User ');
+		} finally {
+			self::assertFalse($gateway->called);
+		}
+	}
 }

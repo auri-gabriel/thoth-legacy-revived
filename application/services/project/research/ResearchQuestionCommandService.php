@@ -31,6 +31,7 @@ final class ResearchQuestionCommandService
 	public function editQuestion(mixed $currentId, mixed $question, mixed $oldId, int $projectId, string $actorName): void
 	{
 		$this->validateQuestion($currentId, $question);
+		$this->validateQuestionId($oldId);
 		$this->gateway->editQuestion($currentId, $question, $oldId, $projectId);
 		$this->activityLog->record($actorName . 'Edited the research_question ' . $currentId, 1, $projectId);
 	}

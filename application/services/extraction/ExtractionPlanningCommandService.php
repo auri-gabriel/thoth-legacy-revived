@@ -45,6 +45,8 @@ final class ExtractionPlanningCommandService
 	public function editQuestion(mixed $id, mixed $description, mixed $type, mixed $oldId, mixed $oldType, int $projectId): void
 	{
 		$this->validateQuestion($id, $description, $type);
+		$this->validateQuestionId($oldId);
+		$this->validateQuestionType($oldType);
 		$this->gateway->editQuestion($id, $description, $type, $oldId, $oldType, $projectId);
 		$this->activityLog->record('Edited question extraction ' . $id, 1, $projectId);
 	}
@@ -68,6 +70,11 @@ final class ExtractionPlanningCommandService
 	private function validateQuestionId(mixed $id): void
 	{
 		(new QuestionExtraction())->set_id($id);
+	}
+
+	private function validateQuestionType(mixed $type): void
+	{
+		(new QuestionExtraction())->set_type($type);
 	}
 
 	private function validateOption(mixed $questionId, mixed $description): void
