@@ -1,4 +1,7 @@
 <?php
+
+declare(strict_types=1);
+
 defined('BASEPATH') or exit('No direct script access allowed');
 
 /*
@@ -8,19 +11,19 @@ defined('BASEPATH') or exit('No direct script access allowed');
 class User
 {
 
-	private $id;
-	private $name;
-	private $email;
-	private $password;
-	private $level;
-	private $institution;
-	private $lattes_link;
+	private int|string|null $id = null;
+	private ?string $name = null;
+	private ?string $email = null;
+	private ?string $password = null;
+	private ?string $level = null;
+	private ?string $institution = null;
+	private ?string $lattes_link = null;
 
 	/**
 	 * Method to retrieve the user id.
 	 * @return int id
 	 */
-	public function get_id()
+	public function get_id(): int|string|null
 	{
 		return $this->id;
 	}
@@ -34,7 +37,7 @@ class User
 	 * Method to retrieve the term name.
 	 * @return String name
 	 */
-	public function get_name()
+	public function get_name(): ?string
 	{
 		return $this->name;
 	}
@@ -44,19 +47,21 @@ class User
 	 * @param String $name
 	 * @throws InvalidArgumentException
 	 */
-	public function set_name($name)
+	public function set_name(mixed $name): self
 	{
-		if (is_null($name) || empty($name)) {
+		if (!is_string($name) || trim($name) === '') {
 			throw  new  InvalidArgumentException("User Name Invalid!");
 		}
 		$this->name = $name;
+
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the user email.
 	 * @return String email
 	 */
-	public function get_email()
+	public function get_email(): ?string
 	{
 		return $this->email;
 	}
@@ -66,19 +71,21 @@ class User
 	 * @param String $email
 	 * @throws InvalidArgumentException
 	 */
-	public function set_email($email)
+	public function set_email(mixed $email): self
 	{
-		if (is_null($email) || empty($email)) {
+		if (!is_string($email) || trim($email) === '') {
 			throw  new  InvalidArgumentException("User E-mail Invalid!");
 		}
 		$this->email = $email;
+
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the user password.
 	 * @return String password
 	 */
-	public function get_password()
+	public function get_password(): ?string
 	{
 		return $this->password;
 	}
@@ -88,19 +95,21 @@ class User
 	 * @param String $password
 	 * @throws InvalidArgumentException
 	 */
-	public function set_password($password)
+	public function set_password(mixed $password): self
 	{
-		if (is_null($password) || empty($password)) {
+		if (!is_string($password) || trim($password) === '') {
 			throw  new  InvalidArgumentException("User Password Invalid!");
 		}
 		$this->password = $password;
+
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the user status.
 	 * @return String level
 	 */
-	public function get_level()
+	public function get_level(): ?string
 	{
 		return $this->level;
 	}
@@ -110,19 +119,21 @@ class User
 	 * @param String $level
 	 * @throws InvalidArgumentException
 	 */
-	public function set_level($level)
+	public function set_level(mixed $level): self
 	{
-		if (is_null($level) || empty($level)) {
+		if (!is_string($level) || trim($level) === '') {
 			throw  new  InvalidArgumentException("User Status Invalid!");
 		}
 		$this->level = $level;
+
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the user institution.
 	 * @return String institution
 	 */
-	public function get_institution()
+	public function get_institution(): ?string
 	{
 		return $this->institution;
 	}
@@ -132,19 +143,21 @@ class User
 	 * @param String $institution
 	 * @throws InvalidArgumentException
 	 */
-	public function set_institution($institution)
+	public function set_institution(mixed $institution): self
 	{
-		if (is_null($institution) || empty($institution)) {
+		if (!is_string($institution) || trim($institution) === '') {
 			throw  new  InvalidArgumentException("User Institution Invalid!");
 		}
 		$this->institution = $institution;
+
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the user lattes link.
 	 * @return String lattes_link
 	 */
-	public function get_lattes_link()
+	public function get_lattes_link(): ?string
 	{
 		return $this->lattes_link;
 	}
@@ -154,16 +167,24 @@ class User
 	 * @param String $lattes_link
 	 * @throws InvalidArgumentException
 	 */
-	public function set_lattes_link($lattes_link)
+	public function set_lattes_link(mixed $lattes_link): self
 	{
-		if (is_null($lattes_link) || empty($lattes_link)) {
+		if (!is_string($lattes_link) || trim($lattes_link) === '') {
 			throw  new  InvalidArgumentException("User Lattes Link Invalid!");
 		}
 		$this->lattes_link = $lattes_link;
+
+		return $this;
 	}
 
-	public function set_id($id)
+	public function set_id(mixed $id): self
 	{
+		if ((!is_int($id) && !is_string($id)) || (is_string($id) && trim($id) === '') || $id === 0) {
+			throw new InvalidArgumentException('User Id Invalid!');
+		}
+
 		$this->id = $id;
+
+		return $this;
 	}
 }
