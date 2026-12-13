@@ -1,6 +1,8 @@
 <?php
 defined('BASEPATH') or exit('No direct script access allowed');
 
+require_once APPPATH . 'services/authentication/PasswordVerifier.php';
+
 class Login_Model extends CI_Model
 {
 
@@ -41,15 +43,23 @@ class Login_Model extends CI_Model
 
 	public function check_login($email, $password)
 	{
-		$user = new User();
-		$password = md5($password);
-
 		$this->db->select('*');
 		$this->db->from('user');
-		$this->db->where(array('email =' => $email, 'password' => $password));
+		$this->db->where('email', $email);
 		$query = $this->db->get();
 
 		foreach ($query->result() as $row) {
+			$verification = (new PasswordVerifier())->verify($password, $row->password);
+			if (!$verification['verified']) {
+				return null;
+			}
+
+			if ($verification['needsUpgrade']) {
+				$this->db->where('id_user', $row->id_user);
+				$this->db->update('user', array('password' => $verification['upgradedHash']));
+			}
+
+			$user = new User();
 			$user->set_id($row->id_user);
 			$user->set_email($row->email);
 			$user->set_name($row->name);
@@ -116,7 +126,7 @@ class Login_Model extends CI_Model
 	// Update password
 	public function update_password($user_id, $new_password)
 	{
-		$password = md5($new_password);
+		$password = PasswordVerifier::hash($new_password);
 		$this->db->where('id_user', $user_id);
 		$this->db->update('user', array('password' => $password));
 	}

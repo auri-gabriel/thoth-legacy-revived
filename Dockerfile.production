@@ -1,4 +1,4 @@
-FROM composer:2 AS php-dependencies
+FROM composer:2.8 AS php-dependencies
 
 WORKDIR /app
 COPY composer.json composer.lock ./
@@ -13,12 +13,12 @@ COPY assets/scss ./assets/scss
 COPY assets/css ./assets/css
 RUN npm run build-css
 
-FROM php:8.4-apache
+FROM php:8.1-apache
 
-RUN docker-php-ext-install mysqli pdo pdo_mysql \
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libonig-dev libxml2-dev libzip-dev curl \
+    && docker-php-ext-install mysqli pdo pdo_mysql mbstring xml zip \
     && a2enmod rewrite headers expires \
-    && apt-get update \
-    && apt-get install -y --no-install-recommends curl \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /var/www/html
@@ -39,4 +39,4 @@ ENV CI_ENV=production
 EXPOSE 80
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
-    CMD curl --fail http://localhost/health.html || exit 1
+    CMD curl --fail http://localhost/health || exit 1

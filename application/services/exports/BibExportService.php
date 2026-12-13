@@ -77,7 +77,7 @@ class BibExportService
     /**
      * Escape all LaTeX-sensitive characters in a paper's text fields.
      */
-    private function escape_paper_fields($paper)
+    private function escape_paper_fields(object $paper): object
     {
         foreach (self::ESCAPABLE_FIELDS as $field) {
             $getter = 'get_' . $field;
@@ -91,7 +91,7 @@ class BibExportService
     /**
      * Build a single BibTeX entry string for one paper.
      */
-    private function build_entry($paper): string
+    private function build_entry(object $paper): string
     {
         $out  = '@' . $paper->get_type() . '{' . $paper->get_id() . ",\n";
         $out .= 'title={'      . $paper->get_title()      . "},\n";

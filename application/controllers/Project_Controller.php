@@ -2,6 +2,33 @@
 defined('BASEPATH') or exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
+require_once APPPATH . 'services/shared/CodeIgniterActivityLogWriter.php';
+require_once APPPATH . 'services/project/creation/CodeIgniterProjectCreationGateway.php';
+require_once APPPATH . 'services/project/protocol/CodeIgniterProjectProtocolGateway.php';
+require_once APPPATH . 'services/project/creation/ProjectCreationService.php';
+require_once APPPATH . 'services/project/creation/CodeIgniterProjectCreationSourceReader.php';
+require_once APPPATH . 'services/project/creation/ProjectCreationSourceQueryService.php';
+require_once APPPATH . 'services/shared/CodeIgniterTransactionRunner.php';
+require_once APPPATH . 'services/project/overview/CodeIgniterProjectOverviewReader.php';
+require_once APPPATH . 'services/project/planning/CodeIgniterProjectPlanningReader.php';
+require_once APPPATH . 'services/project/overview/ProjectOverviewQueryService.php';
+require_once APPPATH . 'services/project/planning/ProjectPlanningQueryService.php';
+require_once APPPATH . 'services/project/reporting/CodeIgniterProjectReportingReader.php';
+require_once APPPATH . 'services/project/reporting/ProjectReportingQueryService.php';
+require_once APPPATH . 'services/selection/CodeIgniterSelectionConflictReader.php';
+require_once APPPATH . 'services/selection/SelectionConflictQueryService.php';
+require_once APPPATH . 'services/quality/CodeIgniterQualityConflictReader.php';
+require_once APPPATH . 'services/quality/QualityConflictQueryService.php';
+require_once APPPATH . 'services/project/conducting/CodeIgniterProjectConductingReader.php';
+require_once APPPATH . 'services/project/conducting/ProjectConductingQueryService.php';
+require_once APPPATH . 'services/project/review/CodeIgniterProjectReviewReader.php';
+require_once APPPATH . 'services/project/review/ProjectReviewQueryService.php';
+require_once APPPATH . 'services/project/export/CodeIgniterProjectExportReader.php';
+require_once APPPATH . 'services/project/export/ProjectExportQueryService.php';
+require_once APPPATH . 'services/project/administration/CodeIgniterProjectAdministrationReader.php';
+require_once APPPATH . 'services/project/administration/ProjectAdministrationQueryService.php';
+require_once APPPATH . 'services/project/administration/CodeIgniterProjectAdministrationCommandGateway.php';
+require_once APPPATH . 'services/project/administration/ProjectAdministrationCommandService.php';
 
 /**
  * @property CI_Loader $load
@@ -28,10 +55,10 @@ class Project_Controller extends Pattern_Controller
 	{
 		try {
 			$this->validate_level($id, [1, 2, 3, 4]);
-			$this->load->model('Project_Model');
 
-			$data['project'] = $this->Project_Model->get_project_overview($id);
-			$data['logs']    = $this->Project_Model->get_logs_project($id);
+			$data = (new ProjectOverviewQueryService(
+				new CodeIgniterProjectOverviewReader($this->Project_Model)
+			))->get((int) $id);
 
 			$this->render(
 				'pages/project/index',
@@ -51,14 +78,10 @@ class Project_Controller extends Pattern_Controller
 	{
 		try {
 			$this->validate_level($id, [1, 2, 3, 4]);
-			$this->load->model('Project_Model');
 
-			$data['project']        = $this->Project_Model->get_project_planning($id);
-			$data['languages']      = $this->Project_Model->get_all_languages();
-			$data['study_types']    = $this->Project_Model->get_all_study_types();
-			$data['databases']      = $this->Project_Model->get_all_databases();
-			$data['rules']          = $this->Project_Model->get_all_rules();
-			$data['question_types'] = $this->Project_Model->get_all_types();
+			$data = (new ProjectPlanningQueryService(
+				new CodeIgniterProjectPlanningReader($this->Project_Model)
+			))->get((int) $id);
 
 			$this->render(
 				'pages/project/planning/index',
@@ -80,27 +103,10 @@ class Project_Controller extends Pattern_Controller
 	{
 		try {
 			$this->validate_level($id, [1, 2, 3, 4]);
-			$this->load->model('Project_Model');
 
-			$data = [];
-
-			// Shared / Import tab
-			$data['project']     = $this->Project_Model->get_project_selection($id);
-			$data['bib']         = $this->Project_Model->get_name_bibs($id);
-			$data['num_papers']  = $this->Project_Model->get_num_papers($id);
-
-			// Study Selection tab
-			$data['count_papers'] = $this->Project_Model->count_papers_sel_by_user($id);
-			$data['criterias']    = $this->Project_Model->get_evaluation_selection($id);
-
-			// Quality Assessment tab
-			$data['project_quality']  = $this->Project_Model->get_project_quality($id);
-			$data['count_papers_qa']  = $this->Project_Model->count_papers_qa_by_user($id);
-			$data['qas_score']        = $this->Project_Model->get_evaluation_qa($id);
-
-			// Data Extraction tab
-			$data['count_papers_extraction'] = $this->Project_Model->count_papers_extraction($id);
-			$data['project_extraction']     = $this->Project_Model->get_project_extraction($id);
+			$data = (new ProjectConductingQueryService(
+				new CodeIgniterProjectConductingReader($this->Project_Model)
+			))->get((int) $id);
 
 			$this->render(
 				'pages/project/conducting/index',
@@ -119,26 +125,11 @@ class Project_Controller extends Pattern_Controller
 	{
 		try {
 			$this->validate_level($id, [1, 2, 3, 4]);
-			$this->load->model('Project_Model');
 
 
-			$data['project']            = $this->Project_Model->get_project_report($id);
-			$data['databases']          = $this->Project_Model->get_papers_database($id);
-			$data['status_selection']   = $this->Project_Model->get_papers_status_selection($id);
-			$data['status_qa']          = $this->Project_Model->get_papers_status_quality($id);
-			$data['funnel']             = $this->Project_Model->get_papers_step($id);
-			$activity                   = $this->Project_Model->get_act_project($id);
-			$data['activity_categories'] = $activity['categories'] ?? [];
-			$data['activity_series']     = $activity['series'] ?? [];
-			$data['gen_score']          = $this->Project_Model->get_papers_score_quality($id);
-			$data['extraction']         = $this->Project_Model->get_data_qes_select($id);
-			$data['multiple']           = $this->Project_Model->get_data_qes_multiple($id);
-			$data['count_project']      = $this->Project_Model->count_papers_by_status_qa($id);
-			$data['papers']             = $this->Project_Model->get_papers_qa_visitor($id);
-			$data['qas_score']          = $this->Project_Model->get_evaluation_qa_latex($id);
-			$data['count_papers']       = $this->Project_Model->count_papers_reviewer_qa($id);
-			$data['count_project_sel']  = $this->Project_Model->count_papers_by_status_sel($id);
-			$data['count_papers_sel']   = $this->Project_Model->count_papers_reviewer($id);
+			$data = (new ProjectReportingQueryService(
+				new CodeIgniterProjectReportingReader($this->Project_Model)
+			))->get((int) $id);
 
 			$this->render(
 				'pages/project/reporting/index',
@@ -158,14 +149,18 @@ class Project_Controller extends Pattern_Controller
 	{
 		try {
 			$this->validate_level($id, [1, 2, 3, 4]);
-			$this->load->model('Project_Model');
 			$this->load->model('Selection_Model');
+			$this->load->model('Quality_Model');
 
-			$data['project']       = $this->Project_Model->get_project_reviewer_selection($id);
-			$data['count_project'] = $this->Project_Model->count_papers_by_status_sel($id);
-			$data['count_papers']  = $this->Project_Model->count_papers_reviewer($id);
-			$data['status']        = $this->Project_Model->get_status();
-			$data['conflicts']     = $this->Selection_Model->get_conflicts($id);
+			$data = (new ProjectReviewQueryService(new CodeIgniterProjectReviewReader(
+				$this->Project_Model,
+				new SelectionConflictQueryService(
+				new CodeIgniterSelectionConflictReader($this->Selection_Model)
+				),
+				new QualityConflictQueryService(
+					new CodeIgniterQualityConflictReader($this->Quality_Model)
+				)
+			)))->getSelectionReview((int) $id);
 
 			$this->render(
 				'pages/project/reviewer/study_selection',
@@ -185,14 +180,18 @@ class Project_Controller extends Pattern_Controller
 	{
 		try {
 			$this->validate_level($id, [1, 2, 3, 4]);
-			$this->load->model('Project_Model');
+			$this->load->model('Selection_Model');
 			$this->load->model('Quality_Model');
 
-			$data['project']       = $this->Project_Model->get_project_quality($id);
-			$data['count_project'] = $this->Project_Model->count_papers_by_status_qa($id);
-			$data['count_papers']  = $this->Project_Model->count_papers_reviewer_qa($id);
-			$data['status']        = $this->Project_Model->get_status_qa();
-			$data['conflicts']     = $this->Quality_Model->get_conflicts($id);
+			$data = (new ProjectReviewQueryService(new CodeIgniterProjectReviewReader(
+				$this->Project_Model,
+				new SelectionConflictQueryService(
+					new CodeIgniterSelectionConflictReader($this->Selection_Model)
+				),
+				new QualityConflictQueryService(
+					new CodeIgniterQualityConflictReader($this->Quality_Model)
+				)
+			)))->getQualityReview((int) $id);
 
 			$this->render(
 				'pages/project/reviewer/quality_assessment',
@@ -212,9 +211,10 @@ class Project_Controller extends Pattern_Controller
 	{
 		try {
 			$this->validate_level($id, [1, 2, 3, 4]);
-			$this->load->model('Project_Model');
 
-			$data['project'] = $this->Project_Model->get_project_export($id);
+			$data['project'] = (new ProjectExportQueryService(
+				new CodeIgniterProjectExportReader($this->Project_Model)
+			))->getDocxProject((int) $id);
 
 			$this->render(
 				'pages/project/export',
@@ -236,7 +236,9 @@ class Project_Controller extends Pattern_Controller
 			$this->logged_in();
 			$this->load->model('User_Model');
 
-			$data['projects'] = $this->User_Model->get_projects_new($this->session->email);
+			$data['projects'] = (new ProjectCreationSourceQueryService(
+				new CodeIgniterProjectCreationSourceReader($this->User_Model)
+			))->getAvailableProjects($this->session->email);
 
 			$this->render(
 				'pages/project/new',
@@ -256,9 +258,10 @@ class Project_Controller extends Pattern_Controller
 	{
 		try {
 			$this->validate_level($id, [1]);
-			$this->load->model('Project_Model');
 
-			$data['project'] = $this->Project_Model->get_project_edit($id);
+			$data['project'] = (new ProjectAdministrationQueryService(
+				new CodeIgniterProjectAdministrationReader($this->Project_Model)
+			))->getEditProject((int) $id);
 
 			$this->render(
 				'pages/project/edit',
@@ -278,11 +281,10 @@ class Project_Controller extends Pattern_Controller
 	{
 		try {
 			$this->validate_level($id, [1]);
-			$this->load->model('Project_Model');
 
-			$data['project'] = $this->Project_Model->get_project_members($id);
-			$data['users']   = $this->Project_Model->get_users($id);
-			$data['levels']  = $this->Project_Model->get_levels();
+			$data = (new ProjectAdministrationQueryService(
+				new CodeIgniterProjectAdministrationReader($this->Project_Model)
+			))->getMembersPage((int) $id);
 
 			$this->render(
 				'pages/project/add_member',
@@ -313,19 +315,22 @@ class Project_Controller extends Pattern_Controller
 			$protocol    = $this->input->post('protocol');
 
 			$this->load->model('Project_Model');
-			$id_project = $this->Project_Model->create_project(
+			$this->load->model('User_Model');
+
+			$input = new CreateProjectInput(
 				$title,
 				$description,
 				$objectives,
-				$this->session->email
+				$protocol === '' ? null : (int) $protocol
 			);
 
-			if ($protocol !== '') {
-				$service = new ProjectProtocolService();
-				$service->copy($protocol, $id_project);
-			}
-
-			$this->insert_log('Created the project ' . $title, 1, $id_project);
+			$service = new ProjectCreationService(
+				new CodeIgniterProjectCreationGateway($this->Project_Model),
+				new ProjectProtocolService(new CodeIgniterProjectProtocolGateway($this)),
+				new CodeIgniterActivityLogWriter($this->User_Model),
+				new CodeIgniterTransactionRunner($this->db)
+			);
+			$id_project = $service->create($input, $this->session->email);
 
 			redirect('projects/' . $id_project);
 		} catch (Exception $e) {
@@ -347,10 +352,14 @@ class Project_Controller extends Pattern_Controller
 			$objectives  = $this->input->post('objectives');
 
 			$this->validate_level($id_project, [1]);
-			$this->load->model('Project_Model');
-			$this->Project_Model->edit_project($title, $description, $objectives, $id_project);
+			$this->load->model('User_Model');
 
-			$this->insert_log('Edited project', 1, $id_project);
+			$this->administration_command_service()->editProject(
+				(string) $title,
+				(string) $description,
+				(string) $objectives,
+				(int) $id_project
+			);
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
 			redirect(base_url());
@@ -367,13 +376,20 @@ class Project_Controller extends Pattern_Controller
 			$id_project = $this->input->post('id_project');
 
 			$this->validate_level($id_project, [1]);
-			$this->load->model('Project_Model');
-			$this->Project_Model->delete_project($id_project);
+			$this->load->model('User_Model');
 
-			$this->insert_log('Deleted project ' . $id_project, 1, null);
+			$this->administration_command_service()->deleteProject((int) $id_project);
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
 			redirect(base_url());
 		}
+	}
+
+	private function administration_command_service(): ProjectAdministrationCommandService
+	{
+		return new ProjectAdministrationCommandService(
+			new CodeIgniterProjectAdministrationCommandGateway($this->Project_Model),
+			new CodeIgniterActivityLogWriter($this->User_Model)
+		);
 	}
 }

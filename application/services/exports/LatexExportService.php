@@ -19,7 +19,7 @@ class LatexExportService
      *
      * @param  object   $project   Project domain object
      * @param  string[] $steps     Sections to include: 'Planning', 'Import', 'Selection', 'Quality'
-     * @param  array    $extra     Extra step-specific data fetched by the controller:
+     * @param  array<string, mixed> $extra Extra step-specific data fetched by the controller:
      *                               'num_papers'  => for Import
      *                               'cont_papers' => for Selection
      *                               'papers'      => for Quality
@@ -62,7 +62,7 @@ class LatexExportService
     // Document structure
     // -------------------------------------------------------------------------
 
-    private function build_preamble($project): string
+    private function build_preamble(object $project): string
     {
         $members = implode(',\\\ ', array_map(
             fn($m) => $m->get_name() . ' (' . $m->get_email() . ')',
@@ -94,7 +94,7 @@ class LatexExportService
         return $out;
     }
 
-    private function build_document_open($project): string
+    private function build_document_open(object $project): string
     {
         $out  = "\\begin{document}\n";
         $out .= "\\maketitle\n\n";
@@ -108,7 +108,7 @@ class LatexExportService
     // Section: Planning
     // -------------------------------------------------------------------------
 
-    private function build_planning_section($project): string
+    private function build_planning_section(object $project): string
     {
         $out  = "\\section{Planning}\n\n";
         $out .= "\\subsection{Description}\n" . $project->get_description() . "\n\n";
@@ -130,6 +130,7 @@ class LatexExportService
         return $out;
     }
 
+    /** @param array<int, scalar> $items */
     private function build_itemize_section(string $title, array $items): string
     {
         $out  = "\\subsection{" . $title . "}\n";
@@ -142,6 +143,7 @@ class LatexExportService
         return $out;
     }
 
+    /** @param array<int, scalar> $keywords */
     private function build_keywords_subsection(array $keywords): string
     {
         $out  = "\\subsection{Keywords}\n";
@@ -150,6 +152,7 @@ class LatexExportService
         return $out;
     }
 
+    /** @param object[] $questions */
     private function build_research_questions_subsection(array $questions): string
     {
         $out  = "\\subsection{Research Questions}\n";
@@ -162,6 +165,7 @@ class LatexExportService
         return $out;
     }
 
+    /** @param object[] $databases */
     private function build_databases_table(array $databases): string
     {
         $out  = "\\subsection{Databases}\n";
@@ -182,6 +186,7 @@ class LatexExportService
         return $out;
     }
 
+    /** @param object[] $terms */
     private function build_terms_table(array $terms): string
     {
         $out  = "\\subsection{Terms and Synonyms}\n";
@@ -203,6 +208,7 @@ class LatexExportService
         return $out;
     }
 
+    /** @param object[] $strings */
     private function build_search_strings_subsection(array $strings): string
     {
         $out  = "\\subsection{Search Strings}\n";
@@ -215,7 +221,7 @@ class LatexExportService
         return $out;
     }
 
-    private function build_criteria_subsection($project): string
+    private function build_criteria_subsection(object $project): string
     {
         $out  = "\\subsection{Inclusion and Exclusion Criteria}\n";
         $out .= "Inclusion Rule: " . $project->get_inclusion_rule() . "\n\n";
@@ -235,7 +241,7 @@ class LatexExportService
         return $out;
     }
 
-    private function build_general_scores_subsection($project): string
+    private function build_general_scores_subsection(object $project): string
     {
         $score_min = $project->get_score_min();
         $min_label = is_null($score_min)
@@ -258,7 +264,7 @@ class LatexExportService
         return $out;
     }
 
-    private function build_quality_questions_subsection($project): string
+    private function build_quality_questions_subsection(object $project): string
     {
         $out  = "\\subsection{Quality Questions}\n";
         $out .= "\\begin{itemize}\n";
@@ -289,7 +295,7 @@ class LatexExportService
         return $out;
     }
 
-    private function build_extraction_questions_subsection($project): string
+    private function build_extraction_questions_subsection(object $project): string
     {
         $out  = "\\subsection{Extraction Questions}\n";
         $out .= "\\begin{itemize}\n";
@@ -321,7 +327,8 @@ class LatexExportService
     // Section: Import
     // -------------------------------------------------------------------------
 
-    private function build_import_section($project, array $num_papers): string
+    /** @param array<string, int|float> $num_papers */
+    private function build_import_section(object $project, array $num_papers): string
     {
         $out  = "\\section{Import Studies}\n\n";
         $out .= "\\subsection{Studies per Database}\n";
@@ -345,6 +352,7 @@ class LatexExportService
     // Section: Selection
     // -------------------------------------------------------------------------
 
+    /** @param array<int|string, int|float> $cont_papers */
     private function build_selection_section(array $cont_papers): string
     {
         $status_labels = [
@@ -378,7 +386,12 @@ class LatexExportService
     // Section: Quality
     // -------------------------------------------------------------------------
 
-    private function build_quality_section($project, array $papers, array $qas_score): string
+    /**
+     * @param object $project
+     * @param object[] $papers
+     * @param array<int|string, array<int|string, scalar>> $qas_score
+     */
+    private function build_quality_section(object $project, array $papers, array $qas_score): string
     {
         $qa_questions = $project->get_questions_quality();
         $col_count    = count($qa_questions) + 4;

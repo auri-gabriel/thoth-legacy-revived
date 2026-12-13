@@ -2,6 +2,9 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
+require_once APPPATH . 'services/shared/CodeIgniterActivityLogWriter.php';
+require_once APPPATH . 'services/project/criteria/CodeIgniterCriteriaCommandGateway.php';
+require_once APPPATH . 'services/project/criteria/CriteriaCommandService.php';
 
 class Criteria_Controller extends Pattern_Controller
 {
@@ -18,10 +21,8 @@ class Criteria_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Criteria_Model");
-			$this->Criteria_Model->edit_exclusion_rule($rule, $id_project);
-
-			$activity = "Edited exclusion rule";
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->criteria_command_service()->editExclusionRule($rule, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -46,10 +47,8 @@ class Criteria_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Criteria_Model");
-			$this->Criteria_Model->edit_inclusion_rule($rule, $id_project);
-
-			$activity = "Edited inclusion rule";
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->criteria_command_service()->editInclusionRule($rule, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -76,10 +75,8 @@ class Criteria_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Criteria_Model");
-			$this->Criteria_Model->add_criteria($id, $description, false, $id_project, $type);
-
-			$activity = "Added inclusion criteria " . $id;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->criteria_command_service()->addCriteria($id, $description, (int) $id_project, $type);
 
 
 		} catch (Exception $e) {
@@ -107,15 +104,13 @@ class Criteria_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Criteria_Model");
-			$this->Criteria_Model->selected_pre_select($id, $pre_selected, $id_project);
-
-			if ($pre_selected) {
-				$activity = "Selected criteria " . $id;
-				$this->insert_log($activity, 1, $id_project);
-			} else {
-				$activity = $this->session->name . " deselected criteria " . $id;
-				$this->insert_log($activity, 1, $id_project);
-			}
+			$this->load->model('User_Model');
+			$this->criteria_command_service()->updatePreSelection(
+				$id,
+				$pre_selected,
+				(int) $id_project,
+				(string) $this->session->name
+			);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -140,10 +135,8 @@ class Criteria_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Criteria_Model");
-			$this->Criteria_Model->delete_criteria($id, $id_project);
-
-			$activity = "Deleted criteria " . $id;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->criteria_command_service()->deleteCriteria($id, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -173,10 +166,15 @@ class Criteria_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Criteria_Model");
-			$this->Criteria_Model->update_criteria($old_id, $new_id, $description, $pre_selected, $id_project, $new_type);
-
-			$activity = "Updated criteria " . $new_id;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->criteria_command_service()->editCriteria(
+				$old_id,
+				$new_id,
+				$description,
+				$pre_selected,
+				(int) $id_project,
+				$new_type
+			);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -188,4 +186,11 @@ class Criteria_Controller extends Pattern_Controller
 		}
 	}
 
+	private function criteria_command_service(): CriteriaCommandService
+	{
+		return new CriteriaCommandService(
+			new CodeIgniterCriteriaCommandGateway($this->Criteria_Model),
+			new CodeIgniterActivityLogWriter($this->User_Model)
+		);
+	}
 }

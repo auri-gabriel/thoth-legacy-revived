@@ -2,6 +2,8 @@
 
 defined('BASEPATH') OR exit('No direct script access allowed');
 
+require_once APPPATH . 'services/quality/QualityScoreCalculator.php';
+
 class Quality_Model extends Pattern_Model
 {
 	public function add_qa($id, $qa, $weight, $id_project)
@@ -848,18 +850,6 @@ class Quality_Model extends Pattern_Model
 			}
 		}
 
-		$status = 1;
-
-		$score = 0.0;
-		foreach ($qa_ev_not_null as $key => $value) {
-			$weight = $weights[$key];
-			$score += $value * $weight / 100;
-			if ($value < $min_to_app[$key]) {
-				$status = 2;
-			}
-
-		}
-
 		$qa_ev_null = array();
 		foreach ($ids_qa_null as $id_qa) {
 			$this->db->select('score_quality.score');
@@ -875,22 +865,15 @@ class Quality_Model extends Pattern_Model
 			}
 		}
 
-		foreach ($qa_ev_null as $key => $value) {
-			$weight = $weights[$key];
-			$score += $value * $weight / 100;
-		}
-
-		if ($score < $start) {
-			$status = 2;
-		}
-
-		if (sizeof($qa_ev_null) != sizeof($ids_qa_null)) {
-			$status = 3;
-		}
-
-		if (sizeof($qa_ev_not_null) != sizeof($ids_qa_not_null)) {
-			$status = 3;
-		}
+		$calculation = (new QualityScoreCalculator())->calculate(
+			$qa_ev_not_null + $qa_ev_null,
+			$weights,
+			$min_to_app,
+			$start,
+			array_merge($ids_qa_not_null, $ids_qa_null)
+		);
+		$score = $calculation['score'];
+		$status = $calculation['status'];
 
 		$result = $this->edit_score_qa($num_paper, $score, $status, $id_project);
 
@@ -931,18 +914,6 @@ class Quality_Model extends Pattern_Model
 			}
 		}
 
-		$status = 1;
-
-		$score = 0.0;
-		foreach ($qa_ev_not_null as $key => $value) {
-			$weight = $weights[$key];
-			$score += $value * $weight / 100;
-			if ($value < $min_to_app[$key]) {
-				$status = 2;
-			}
-
-		}
-
 		$qa_ev_null = array();
 		foreach ($ids_qa_null as $id_qa) {
 			$this->db->select('score_quality.score');
@@ -957,22 +928,15 @@ class Quality_Model extends Pattern_Model
 			}
 		}
 
-		foreach ($qa_ev_null as $key => $value) {
-			$weight = $weights[$key];
-			$score += $value * $weight / 100;
-		}
-
-		if ($score < $start) {
-			$status = 2;
-		}
-
-		if (sizeof($qa_ev_null) != sizeof($ids_qa_null)) {
-			$status = 3;
-		}
-
-		if (sizeof($qa_ev_not_null) != sizeof($ids_qa_not_null)) {
-			$status = 3;
-		}
+		$calculation = (new QualityScoreCalculator())->calculate(
+			$qa_ev_not_null + $qa_ev_null,
+			$weights,
+			$min_to_app,
+			$start,
+			array_merge($ids_qa_not_null, $ids_qa_null)
+		);
+		$score = $calculation['score'];
+		$status = $calculation['status'];
 
 		$result = $this->edit_score_qa_conf($num_paper, $score, $status, $id_project);
 

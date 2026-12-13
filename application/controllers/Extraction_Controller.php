@@ -2,6 +2,15 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
+require_once APPPATH . 'services/extraction/CodeIgniterExtractionAnswerGateway.php';
+require_once APPPATH . 'services/extraction/ExtractionAnswerService.php';
+require_once APPPATH . 'services/extraction/CodeIgniterExtractionPaperReader.php';
+require_once APPPATH . 'services/extraction/ExtractionPaperQueryService.php';
+require_once APPPATH . 'services/extraction/CodeIgniterExtractionStatusGateway.php';
+require_once APPPATH . 'services/extraction/ExtractionStatusService.php';
+require_once APPPATH . 'services/shared/CodeIgniterActivityLogWriter.php';
+require_once APPPATH . 'services/extraction/CodeIgniterExtractionPlanningCommandGateway.php';
+require_once APPPATH . 'services/extraction/ExtractionPlanningCommandService.php';
 
 class Extraction_Controller extends Pattern_Controller
 {
@@ -20,10 +29,8 @@ class Extraction_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Extraction_Model");
-			$this->Extraction_Model->add_question_extraction($id, $desc, $type, $id_project);
-
-			$activity = "Added question extraction " . $id;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->planning_command_service()->addQuestion($id, $desc, $type, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -49,10 +56,8 @@ class Extraction_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Extraction_Model");
-			$this->Extraction_Model->add_option($id_qe, $desc, $id_project);
-
-			$activity = "Added option to question extraction " . $id_qe;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->planning_command_service()->addOption($id_qe, $desc, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -77,10 +82,8 @@ class Extraction_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Extraction_Model");
-			$this->Extraction_Model->delete_extraction($id, $id_project);
-
-			$activity = "Deleted question extraction " . $id;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->planning_command_service()->deleteQuestion($id, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -106,10 +109,8 @@ class Extraction_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Extraction_Model");
-			$this->Extraction_Model->delete_option($id_qe, $desc, $id_project);
-
-			$activity = "Deleted option to question extraction " . $id_qe;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->planning_command_service()->deleteOption($id_qe, $desc, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -138,10 +139,8 @@ class Extraction_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Extraction_Model");
-			$this->Extraction_Model->edit_de($id, $desc, $type, $old_id, $old_type, $id_project);
-
-			$activity = "Edited question extraction " . $id;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->planning_command_service()->editQuestion($id, $desc, $type, $old_id, $old_type, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -168,10 +167,8 @@ class Extraction_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Extraction_Model");
-			$this->Extraction_Model->edit_option($id_qe, $op, $old_op, $id_project);
-
-			$activity = "Edited option to question extraction" . $id_qe;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->planning_command_service()->editOption($id_qe, $op, $old_op, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -195,7 +192,9 @@ class Extraction_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 2, 3, 4));
 
 			$this->load->model("Extraction_Model");
-			$data = $this->Extraction_Model->get_paper_ex($id, $id_project);
+			$data = (new ExtractionPaperQueryService(
+				new CodeIgniterExtractionPaperReader($this->Extraction_Model)
+			))->getPaper((int) $id, (int) $id_project);
 
 			echo json_encode($data);
 		} catch (Exception $e) {
@@ -217,7 +216,7 @@ class Extraction_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Extraction_Model");
-			$this->Extraction_Model->edit_status_ex($id_paper, $status, $id_project);
+			$this->status_service()->updateStatus($id_paper, $status, $id_project);
 
 			$activity = "Edited status extraction to paper " . $id_paper;
 			$this->insert_log($activity, 3, $id_project);
@@ -243,7 +242,7 @@ class Extraction_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Extraction_Model");
-			$result = $this->Extraction_Model->edit_txt_qe($id_paper, $id_qe, $text, $old, $id_project);
+			$result = $this->answer_service()->editText($id_paper, $id_qe, $text, $old, $id_project);
 
 			if ($result['change']) {
 				$activity = "Edited status extraction to paper " . $id_paper;
@@ -272,7 +271,7 @@ class Extraction_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Extraction_Model");
-			$result = $this->Extraction_Model->edit_op_qe($id_paper, $id_qe, $op, $old, $id_project);
+			$result = $this->answer_service()->editOption($id_paper, $id_qe, $op, $old, $id_project);
 
 			if ($result['change']) {
 				$activity = "Edited status extraction to paper " . $id_paper;
@@ -301,7 +300,7 @@ class Extraction_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Extraction_Model");
-			$result = $this->Extraction_Model->edit_check_qe($id_paper, $id_qe, $op, $old, $id_project);
+			$result = $this->answer_service()->editCheck($id_paper, $id_qe, $op, $old, $id_project);
 
 			if ($result['change']) {
 				$activity = "Edited status extraction to paper " . $id_paper;
@@ -313,6 +312,28 @@ class Extraction_Controller extends Pattern_Controller
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
 		}
+	}
+
+	private function answer_service(): ExtractionAnswerService
+	{
+		return new ExtractionAnswerService(
+			new CodeIgniterExtractionAnswerGateway($this->Extraction_Model)
+		);
+	}
+
+	private function status_service(): ExtractionStatusService
+	{
+		return new ExtractionStatusService(
+			new CodeIgniterExtractionStatusGateway($this->Extraction_Model)
+		);
+	}
+
+	private function planning_command_service(): ExtractionPlanningCommandService
+	{
+		return new ExtractionPlanningCommandService(
+			new CodeIgniterExtractionPlanningCommandGateway($this->Extraction_Model),
+			new CodeIgniterActivityLogWriter($this->User_Model)
+		);
 	}
 
 }

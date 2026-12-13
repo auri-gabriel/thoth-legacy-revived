@@ -6,7 +6,7 @@
 					<label for="id_qa" class="mb-0"><strong>Study Selection</strong></label>
 					<a onclick="modal_help('modal_help_selection')" class="ms-auto opt" tabindex="0" aria-label="Help about study selection" data-bs-toggle="tooltip" title="How to select studies?"><i class="fas fa-question-circle"></i></a>
 				</div>
-				{% if data.project.get_planning == 100 and data.project.get_import == 100 %}
+				{% if data.project.get_planning|number_format(0) == "100" and data.project.get_import|number_format(0) == "100" %}
 					   {% if data.count_papers[6] > 0 %}
 						   {% set acc = ((data.count_papers[1] * 100) / data.count_papers[6])|number_format(2) %}
 						   {% set rej = ((data.count_papers[2] * 100) / data.count_papers[6])|number_format(2) %}

@@ -1,4 +1,7 @@
 <?php
+
+declare(strict_types=1);
+
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 /*
@@ -8,8 +11,9 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 class Term
 {
 
-	private $description;
-	private $synonyms = array();
+	private ?string $description = null;
+	/** @var array<int, string> */
+	private array $synonyms = array();
 
 	/**
 	 * Term constructor.
@@ -22,8 +26,12 @@ class Term
 	 * Method to retrieve the term description.
 	 * @return String description
 	 */
-	public function get_description()
+	public function get_description(): string
 	{
+		if ($this->description === null) {
+			throw new InvalidArgumentException('Term Description Invalid!');
+		}
+
 		return $this->description;
 	}
 
@@ -32,34 +40,39 @@ class Term
 	 * @param String $description
 	 * @throws InvalidArgumentException
 	 */
-	public function set_description($description)
+	public function set_description(mixed $description): self
 	{
-		if (is_null($description) || empty($description)) {
+		if (!is_string($description) || trim($description) === '') {
 			throw  new  InvalidArgumentException("Term Description Invalid!");
 		}
 		$this->description = $description;
+
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the term synonyms.
 	 * @return array(String) synonyms
 	 */
-	public function get_synonyms()
+	/** @return array<int, string> */
+	public function get_synonyms(): array
 	{
 		return $this->synonyms;
 	}
 
 	/**
 	 * Method to change the term synonyms.
-	 * @param array(String) $synonyms
+	 * @param string $synonym
 	 * @throws InvalidArgumentException
 	 */
-	public function set_synonyms($synonyms)
+	public function set_synonyms(mixed $synonym): self
 	{
-		if (is_null($synonyms)) {
+		if (!is_string($synonym) || trim($synonym) === '') {
 			throw  new  InvalidArgumentException("Term Synonyms Invalid!");
 		}
-		array_push($this->synonyms, $synonyms);
+		$this->synonyms[] = $synonym;
+
+		return $this;
 	}
 
 }

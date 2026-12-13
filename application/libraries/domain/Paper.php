@@ -1,4 +1,7 @@
 <?php
+
+declare(strict_types=1);
+
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 /**
@@ -7,35 +10,35 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 class Paper
 {
 
-	private $id;
-	private $title;
-	private $author;
-	private $abstract;
-	private $year;
-	private $keywords;
-	private $type;
-	private $publisher;
-	private $journal;
-	private $pages;
-	private $num_pages;
-	private $volume;
-	private $doi;
-	private $url;
-	private $issn;
-	private $address;
-	private $location;
-	private $isbn;
-	private $note;
-	private $book_title;
-	private $bib_key;
-	private $added_at;
-	private $updated_at;
-	private $database;
-	private $status_selection;
-	private $status_extraction;
-	private $score;
-	private $status_quality;
-	private $rule_quality;
+	private int|string|null $id = null;
+	private ?string $title = null;
+	private ?string $author = null;
+	private ?string $abstract = null;
+	private int|string|null $year = null;
+	private ?string $keywords = null;
+	private ?string $type = null;
+	private ?string $publisher = null;
+	private ?string $journal = null;
+	private ?string $pages = null;
+	private int|string|null $num_pages = null;
+	private ?string $volume = null;
+	private ?string $doi = null;
+	private ?string $url = null;
+	private ?string $issn = null;
+	private ?string $address = null;
+	private ?string $location = null;
+	private ?string $isbn = null;
+	private ?string $note = null;
+	private ?string $book_title = null;
+	private ?string $bib_key = null;
+	private ?string $added_at = null;
+	private ?string $updated_at = null;
+	private ?string $database = null;
+	private int|string|null $status_selection = null;
+	private int|string|null $status_extraction = null;
+	private int|float|string|null $score = null;
+	private int|string|null $status_quality = null;
+	private ?string $rule_quality = null;
 
 	/**
 	 * Paper constructor.
@@ -47,7 +50,7 @@ class Paper
 	/**
 	 * @return mixed
 	 */
-	public function get_rule_quality()
+	public function get_rule_quality(): ?string
 	{
 		return $this->rule_quality;
 	}
@@ -56,16 +59,16 @@ class Paper
 	 * @param mixed $rule_quality
 	 * @return Paper
 	 */
-	public function set_rule_quality($rule_quality)
+	public function set_rule_quality(mixed $rule_quality): self
 	{
-		$this->rule_quality = $rule_quality;
+		$this->rule_quality = $this->optionalText($rule_quality, 'Quality Rule');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_id()
+	public function get_id(): int|string|null
 	{
 		return $this->id;
 	}
@@ -74,8 +77,11 @@ class Paper
 	 * @param mixed $id
 	 * @return Paper
 	 */
-	public function set_id($id)
+	public function set_id(mixed $id): self
 	{
+		if ((!is_int($id) && !is_string($id)) || (is_string($id) && trim($id) === '') || $id === 0) {
+			throw new InvalidArgumentException('Paper Id Invalid!');
+		}
 		$this->id = $id;
 		return $this;
 	}
@@ -83,7 +89,7 @@ class Paper
 	/**
 	 * @return mixed
 	 */
-	public function get_title()
+	public function get_title(): ?string
 	{
 		return $this->title;
 	}
@@ -92,8 +98,11 @@ class Paper
 	 * @param mixed $title
 	 * @return Paper
 	 */
-	public function set_title($title)
+	public function set_title(mixed $title): self
 	{
+		if (!is_string($title) || trim($title) === '') {
+			throw new InvalidArgumentException('Paper Title Invalid!');
+		}
 		$this->title = $title;
 		return $this;
 	}
@@ -101,7 +110,7 @@ class Paper
 	/**
 	 * @return mixed
 	 */
-	public function get_author()
+	public function get_author(): ?string
 	{
 		return $this->author;
 	}
@@ -110,8 +119,11 @@ class Paper
 	 * @param mixed $author
 	 * @return Paper
 	 */
-	public function set_author($author)
+	public function set_author(mixed $author): self
 	{
+		if (!is_string($author) || trim($author) === '') {
+			throw new InvalidArgumentException('Paper Author Invalid!');
+		}
 		$this->author = $author;
 		return $this;
 	}
@@ -119,7 +131,7 @@ class Paper
 	/**
 	 * @return mixed
 	 */
-	public function get_abstract()
+	public function get_abstract(): ?string
 	{
 		return $this->abstract;
 	}
@@ -128,16 +140,16 @@ class Paper
 	 * @param mixed $abstract
 	 * @return Paper
 	 */
-	public function set_abstract($abstract)
+	public function set_abstract(mixed $abstract): self
 	{
-		$this->abstract = $abstract;
+		$this->abstract = $this->optionalText($abstract, 'Abstract');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_year()
+	public function get_year(): int|string|null
 	{
 		return $this->year;
 	}
@@ -146,8 +158,11 @@ class Paper
 	 * @param mixed $year
 	 * @return Paper
 	 */
-	public function set_year($year)
+	public function set_year(mixed $year): self
 	{
+		if ((!is_int($year) && !is_string($year)) || (is_string($year) && trim($year) === '') || $year === 0) {
+			throw new InvalidArgumentException('Paper Year Invalid!');
+		}
 		$this->year = $year;
 		return $this;
 	}
@@ -155,7 +170,7 @@ class Paper
 	/**
 	 * @return mixed
 	 */
-	public function get_keywords()
+	public function get_keywords(): ?string
 	{
 		return $this->keywords;
 	}
@@ -164,16 +179,16 @@ class Paper
 	 * @param mixed $keywords
 	 * @return Paper
 	 */
-	public function set_keywords($keywords)
+	public function set_keywords(mixed $keywords): self
 	{
-		$this->keywords = $keywords;
+		$this->keywords = $this->optionalText($keywords, 'Keywords');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_type()
+	public function get_type(): ?string
 	{
 		return $this->type;
 	}
@@ -182,16 +197,16 @@ class Paper
 	 * @param mixed $type
 	 * @return Paper
 	 */
-	public function set_type($type)
+	public function set_type(mixed $type): self
 	{
-		$this->type = $type;
+		$this->type = $this->optionalText($type, 'Type');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_publisher()
+	public function get_publisher(): ?string
 	{
 		return $this->publisher;
 	}
@@ -200,16 +215,16 @@ class Paper
 	 * @param mixed $publisher
 	 * @return Paper
 	 */
-	public function set_publisher($publisher)
+	public function set_publisher(mixed $publisher): self
 	{
-		$this->publisher = $publisher;
+		$this->publisher = $this->optionalText($publisher, 'Publisher');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_journal()
+	public function get_journal(): ?string
 	{
 		return $this->journal;
 	}
@@ -218,16 +233,16 @@ class Paper
 	 * @param mixed $journal
 	 * @return Paper
 	 */
-	public function set_journal($journal)
+	public function set_journal(mixed $journal): self
 	{
-		$this->journal = $journal;
+		$this->journal = $this->optionalText($journal, 'Journal');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_pages()
+	public function get_pages(): ?string
 	{
 		return $this->pages;
 	}
@@ -236,16 +251,16 @@ class Paper
 	 * @param mixed $pages
 	 * @return Paper
 	 */
-	public function set_pages($pages)
+	public function set_pages(mixed $pages): self
 	{
-		$this->pages = $pages;
+		$this->pages = $this->optionalText($pages, 'Pages');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_num_pages()
+	public function get_num_pages(): int|string|null
 	{
 		return $this->num_pages;
 	}
@@ -254,8 +269,11 @@ class Paper
 	 * @param mixed $num_pages
 	 * @return Paper
 	 */
-	public function set_num_pages($num_pages)
+	public function set_num_pages(mixed $num_pages): self
 	{
+		if ($num_pages !== null && !is_int($num_pages) && !is_string($num_pages)) {
+			throw new InvalidArgumentException('Paper Number Of Pages Invalid!');
+		}
 		$this->num_pages = $num_pages;
 		return $this;
 	}
@@ -263,7 +281,7 @@ class Paper
 	/**
 	 * @return mixed
 	 */
-	public function get_volume()
+	public function get_volume(): ?string
 	{
 		return $this->volume;
 	}
@@ -272,16 +290,16 @@ class Paper
 	 * @param mixed $volume
 	 * @return Paper
 	 */
-	public function set_volume($volume)
+	public function set_volume(mixed $volume): self
 	{
-		$this->volume = $volume;
+		$this->volume = $this->optionalText($volume, 'Volume');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_doi()
+	public function get_doi(): ?string
 	{
 		return $this->doi;
 	}
@@ -290,16 +308,16 @@ class Paper
 	 * @param mixed $doi
 	 * @return Paper
 	 */
-	public function set_doi($doi)
+	public function set_doi(mixed $doi): self
 	{
-		$this->doi = $doi;
+		$this->doi = $this->optionalText($doi, 'DOI');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_url()
+	public function get_url(): ?string
 	{
 		return $this->url;
 	}
@@ -308,16 +326,16 @@ class Paper
 	 * @param mixed $url
 	 * @return Paper
 	 */
-	public function set_url($url)
+	public function set_url(mixed $url): self
 	{
-		$this->url = $url;
+		$this->url = $this->optionalText($url, 'URL');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_issn()
+	public function get_issn(): ?string
 	{
 		return $this->issn;
 	}
@@ -326,16 +344,16 @@ class Paper
 	 * @param mixed $issn
 	 * @return Paper
 	 */
-	public function set_issn($issn)
+	public function set_issn(mixed $issn): self
 	{
-		$this->issn = $issn;
+		$this->issn = $this->optionalText($issn, 'ISSN');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_address()
+	public function get_address(): ?string
 	{
 		return $this->address;
 	}
@@ -344,16 +362,16 @@ class Paper
 	 * @param mixed $address
 	 * @return Paper
 	 */
-	public function set_address($address)
+	public function set_address(mixed $address): self
 	{
-		$this->address = $address;
+		$this->address = $this->optionalText($address, 'Address');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_location()
+	public function get_location(): ?string
 	{
 		return $this->location;
 	}
@@ -362,16 +380,16 @@ class Paper
 	 * @param mixed $location
 	 * @return Paper
 	 */
-	public function set_location($location)
+	public function set_location(mixed $location): self
 	{
-		$this->location = $location;
+		$this->location = $this->optionalText($location, 'Location');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_isbn()
+	public function get_isbn(): ?string
 	{
 		return $this->isbn;
 	}
@@ -380,16 +398,16 @@ class Paper
 	 * @param mixed $isbn
 	 * @return Paper
 	 */
-	public function set_isbn($isbn)
+	public function set_isbn(mixed $isbn): self
 	{
-		$this->isbn = $isbn;
+		$this->isbn = $this->optionalText($isbn, 'ISBN');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_note()
+	public function get_note(): ?string
 	{
 		return $this->note;
 	}
@@ -398,16 +416,16 @@ class Paper
 	 * @param mixed $note
 	 * @return Paper
 	 */
-	public function set_note($note)
+	public function set_note(mixed $note): self
 	{
-		$this->note = $note;
+		$this->note = $this->optionalText($note, 'Note');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_book_title()
+	public function get_book_title(): ?string
 	{
 		return $this->book_title;
 	}
@@ -416,16 +434,16 @@ class Paper
 	 * @param mixed $book_title
 	 * @return Paper
 	 */
-	public function set_book_title($book_title)
+	public function set_book_title(mixed $book_title): self
 	{
-		$this->book_title = $book_title;
+		$this->book_title = $this->optionalText($book_title, 'Book Title');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_bib_key()
+	public function get_bib_key(): ?string
 	{
 		return $this->bib_key;
 	}
@@ -434,16 +452,16 @@ class Paper
 	 * @param mixed $bib_key
 	 * @return Paper
 	 */
-	public function set_bib_key($bib_key)
+	public function set_bib_key(mixed $bib_key): self
 	{
-		$this->bib_key = $bib_key;
+		$this->bib_key = $this->optionalText($bib_key, 'BibTeX Key');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_added_at()
+	public function get_added_at(): ?string
 	{
 		return $this->added_at;
 	}
@@ -452,16 +470,16 @@ class Paper
 	 * @param mixed $added_at
 	 * @return Paper
 	 */
-	public function set_added_at($added_at)
+	public function set_added_at(mixed $added_at): self
 	{
-		$this->added_at = $added_at;
+		$this->added_at = $this->optionalText($added_at, 'Added At');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_updated_at()
+	public function get_updated_at(): ?string
 	{
 		return $this->updated_at;
 	}
@@ -470,16 +488,16 @@ class Paper
 	 * @param mixed $updated_at
 	 * @return Paper
 	 */
-	public function set_updated_at($updated_at)
+	public function set_updated_at(mixed $updated_at): self
 	{
-		$this->updated_at = $updated_at;
+		$this->updated_at = $this->optionalText($updated_at, 'Updated At');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_database()
+	public function get_database(): ?string
 	{
 		return $this->database;
 	}
@@ -488,16 +506,16 @@ class Paper
 	 * @param mixed $database
 	 * @return Paper
 	 */
-	public function set_database($database)
+	public function set_database(mixed $database): self
 	{
-		$this->database = $database;
+		$this->database = $this->optionalText($database, 'Database');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_status_selection()
+	public function get_status_selection(): int|string|null
 	{
 		return $this->status_selection;
 	}
@@ -506,16 +524,16 @@ class Paper
 	 * @param mixed $status_selection
 	 * @return Paper
 	 */
-	public function set_status_selection($status_selection)
+	public function set_status_selection(mixed $status_selection): self
 	{
-		$this->status_selection = $status_selection;
+		$this->status_selection = $this->optionalScalar($status_selection, 'Selection Status');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_status_extraction()
+	public function get_status_extraction(): int|string|null
 	{
 		return $this->status_extraction;
 	}
@@ -524,16 +542,16 @@ class Paper
 	 * @param mixed $status_extraction
 	 * @return Paper
 	 */
-	public function set_status_extraction($status_extraction)
+	public function set_status_extraction(mixed $status_extraction): self
 	{
-		$this->status_extraction = $status_extraction;
+		$this->status_extraction = $this->optionalScalar($status_extraction, 'Extraction Status');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_score()
+	public function get_score(): int|float|string|null
 	{
 		return $this->score;
 	}
@@ -542,8 +560,20 @@ class Paper
 	 * @param mixed $score
 	 * @return Paper
 	 */
-	public function set_score($score)
+	public function set_score(mixed $score): self
 	{
+		if (
+			$score !== null
+			&& (
+				is_bool($score)
+				|| !is_int($score) && !is_float($score) && !is_string($score)
+				|| is_string($score) && trim($score) === ''
+				|| !is_numeric($score)
+				|| !is_finite((float) $score)
+			)
+		) {
+			throw new InvalidArgumentException('Paper Score Invalid!');
+		}
 		$this->score = $score;
 		return $this;
 	}
@@ -551,7 +581,7 @@ class Paper
 	/**
 	 * @return mixed
 	 */
-	public function get_status_quality()
+	public function get_status_quality(): int|string|null
 	{
 		return $this->status_quality;
 	}
@@ -560,12 +590,29 @@ class Paper
 	 * @param mixed $status_quality
 	 * @return Paper
 	 */
-	public function set_status_quality($status_quality)
+	public function set_status_quality(mixed $status_quality): self
 	{
-		$this->status_quality = $status_quality;
+		$this->status_quality = $this->optionalScalar($status_quality, 'Quality Status');
 		return $this;
 	}
 
+	private function optionalText(mixed $value, string $field): ?string
+	{
+		if ($value !== null && !is_string($value)) {
+			throw new InvalidArgumentException('Paper ' . $field . ' Invalid!');
+		}
+
+		return $value;
+	}
+
+	private function optionalScalar(mixed $value, string $field): int|string|null
+	{
+		if ($value !== null && !is_int($value) && !is_string($value)) {
+			throw new InvalidArgumentException('Paper ' . $field . ' Invalid!');
+		}
+
+		return $value;
+	}
 
 }
 

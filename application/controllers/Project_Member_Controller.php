@@ -2,6 +2,9 @@
 defined('BASEPATH') or exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
+require_once APPPATH . 'services/shared/CodeIgniterActivityLogWriter.php';
+require_once APPPATH . 'services/project/administration/CodeIgniterProjectMemberCommandGateway.php';
+require_once APPPATH . 'services/project/administration/ProjectMemberCommandService.php';
 
 /**
  * Handles all project membership actions: adding, removing, and changing
@@ -29,11 +32,9 @@ class Project_Member_Controller extends Pattern_Controller
             $level      = $this->input->post('level');
 
             $this->validate_level($id_project, [1]);
-            $this->load->model('Project_Model');
 
-            $name = $this->Project_Model->add_member($email, $level, $id_project);
-
-            $this->insert_log('Added member ' . $email, 1, $id_project);
+			$this->load->model('User_Model');
+			$name = $this->member_command_service()->addMember((string) $email, (string) $level, (int) $id_project);
 
             echo $name;
         } catch (Exception $e) {
@@ -54,11 +55,9 @@ class Project_Member_Controller extends Pattern_Controller
             $email      = $this->input->post('email');
 
             $this->validate_level($id_project, [1]);
-            $this->load->model('Project_Model');
 
-            $this->Project_Model->delete_member($email, $id_project);
-
-            $this->insert_log('Deleted member ' . $email, 1, null);
+			$this->load->model('User_Model');
+			$this->member_command_service()->deleteMember((string) $email, (int) $id_project);
         } catch (Exception $e) {
             echo $e->getMessage();
         }
@@ -77,13 +76,19 @@ class Project_Member_Controller extends Pattern_Controller
             $level      = $this->input->post('level');
 
             $this->validate_level($id_project, [1]);
-            $this->load->model('Project_Model');
 
-            $this->Project_Model->edit_level($email, $level, $id_project);
-
-            $this->insert_log('Edit level ' . $level . ' member ' . $email, 1, null);
+			$this->load->model('User_Model');
+			$this->member_command_service()->editLevel((string) $email, (string) $level, (int) $id_project);
         } catch (Exception $e) {
             echo $e->getMessage();
         }
     }
+
+	private function member_command_service(): ProjectMemberCommandService
+	{
+		return new ProjectMemberCommandService(
+			new CodeIgniterProjectMemberCommandGateway($this->Project_Model),
+			new CodeIgniterActivityLogWriter($this->User_Model)
+		);
+	}
 }

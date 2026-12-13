@@ -6,7 +6,7 @@
 					<label class="mb-0"><strong>Quality Assessment</strong></label>
 					<a onclick="modal_help('modal_help_quality')" class="ms-auto opt" tabindex="0" aria-label="Help about quality assessment" data-bs-toggle="tooltip" title="How to assess quality?"><i class="fas fa-question-circle"></i></a>
 				</div>
-				{% if data.project_quality.get_planning == 100 and data.project_quality.get_import == 100 and data.project_quality.get_selection > 0 %}
+				{% if data.project_quality.get_planning|number_format(0) == "100" and data.project_quality.get_import|number_format(0) == "100" and data.project_quality.get_selection > 0 %}
 					{% set total = data.count_papers_qa[5] %}
 					{% if total > 0 %}
 						{% set acc = ((data.count_papers_qa[1] * 100) / total)|number_format(2) %}

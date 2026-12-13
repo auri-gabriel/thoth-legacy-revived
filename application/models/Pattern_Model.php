@@ -65,21 +65,6 @@ class Pattern_Model extends CI_Model
 		return null;
 	}
 
-	public function get_ids_members($id_project)
-	{
-		$ids_members = array();
-		$this->db->select('id_members');
-		$this->db->from('members');
-		$this->db->where('id_project', $id_project);
-		$query = $this->db->get();
-
-		foreach ($query->result() as $row) {
-			array_push($ids_members, $row->id_members);
-		}
-
-		return $ids_members;
-	}
-
 	public function get_members_name_id($id_project)
 	{
 		$ids_members = array();
@@ -292,23 +277,6 @@ class Pattern_Model extends CI_Model
 		return $papers;
 	}
 
-	public function get_score_evaluation($id_paper, $id_qa, $id_member)
-	{
-		$this->db->select('score_rule');
-		$this->db->from('evaluation_qa');
-		$this->db->join('score_quality', 'score_quality.id_score = evaluation_qa.id_score_qa');
-		$this->db->where('evaluation_qa.id_paper', $id_paper);
-		$this->db->where('evaluation_qa.id_qa', $id_qa);
-		$this->db->where('evaluation_qa.id_member', $id_member);
-		$query = $this->db->get();
-
-		foreach ($query->result() as $row) {
-			return $row->score_rule;
-		}
-
-		return null;
-	}
-
 	public function get_score_evaluation_latex($id_paper, $id_qa)
 	{
 		$this->db->select('score_rule');
@@ -500,7 +468,7 @@ class Pattern_Model extends CI_Model
 		if ($type == "Inclusion") {
 			foreach ($query->result() as $row) {
 
-				$ic = new Inclusion_Criteria();
+				$ic = new InclusionCriteria();
 				$ic->set_description($row->description);
 				$ic->set_id($row->id);
 				if ($row->pre_selected == 0) {
@@ -513,7 +481,7 @@ class Pattern_Model extends CI_Model
 		} else {
 			foreach ($query->result() as $row) {
 
-				$ec = new Exclusion_Criteria();
+				$ec = new ExclusionCriteria();
 				$ec->set_description($row->description);
 				$ec->set_id($row->id);
 				if ($row->pre_selected == 0) {
@@ -582,7 +550,7 @@ class Pattern_Model extends CI_Model
 		$query = $this->db->get();
 
 		foreach ($query->result() as $row) {
-			$qa = new Question_Quality();
+				$qa = new QuestionQuality();
 			$qa->set_description($row->description);
 			$qa->set_id($row->id);
 			$qa->set_weight($row->weight);
@@ -594,7 +562,7 @@ class Pattern_Model extends CI_Model
 			$query3 = $this->db->get();
 
 			foreach ($query3->result() as $row3) {
-				$sc = new Score_Quality();
+				$sc = new ScoreQuality();
 				$sc->set_score($row3->score);
 				$sc->set_description($row3->description);
 				$sc->set_score_rule($row3->score_rule);
@@ -607,7 +575,7 @@ class Pattern_Model extends CI_Model
 			$query2 = $this->db->get();
 
 			foreach ($query2->result() as $row2) {
-				$sc = new Score_Quality();
+				$sc = new ScoreQuality();
 				$sc->set_score($row2->score);
 				$sc->set_description($row2->description);
 				$sc->set_score_rule($row2->score_rule);
@@ -636,22 +604,6 @@ class Pattern_Model extends CI_Model
 		return $names;
 	}
 
-
-	public function get_id_researches($id_project)
-	{
-		$names = array();
-		$this->db->select('id_members');
-		$this->db->from('members');
-		$this->db->where('id_project', $id_project);
-		$this->db->where_in('level', array(1, 3));
-		$query = $this->db->get();
-
-		foreach ($query->result() as $row) {
-			array_push($names, $row->id_members);
-		}
-
-		return $names;
-	}
 
 	public function get_ids_qas($id_project)
 	{
@@ -691,7 +643,7 @@ class Pattern_Model extends CI_Model
 		$query = $this->db->get();
 
 		foreach ($query->result() as $row) {
-			$qe = new Question_Extraction();
+				$qe = new QuestionExtraction();
 			$qe->set_description($row->description);
 			$qe->set_id($row->id);
 			$qe->set_type($row->type);

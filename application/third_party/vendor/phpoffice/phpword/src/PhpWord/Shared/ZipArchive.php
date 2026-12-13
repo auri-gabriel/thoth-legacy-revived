@@ -127,6 +127,7 @@ class ZipArchive
      */
     public function open($filename, $flags = null)
     {
+		$flags = $flags ?? 0;
         $result = true;
         $this->filename = $filename;
         $this->tempDir = Settings::getTempDir();

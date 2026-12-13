@@ -49,12 +49,6 @@ trait Project_Model_Members
         return $this->load_members($id_project, [self::LEVEL_ADMIN, self::LEVEL_REVIEWER, 4]);
     }
 
-    /** @deprecated Use get_researchers() */
-    public function get_researchs($id_project)
-    {
-        return $this->get_researchers($id_project);
-    }
-
     public function get_members_name_id($id_project)
     {
         $this->db->select('user.id_user, user.name');

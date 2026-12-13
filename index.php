@@ -56,6 +56,16 @@
  */
 define('ENVIRONMENT', isset($_SERVER['CI_ENV']) ? $_SERVER['CI_ENV'] : 'development');
 
+require_once __DIR__ . '/application/libraries/RuntimeConfiguration.php';
+
+try {
+	RuntimeConfiguration::fromEnvironment();
+} catch (InvalidArgumentException $exception) {
+	header('HTTP/1.1 503 Service Unavailable.', TRUE, 503);
+	echo 'The application runtime configuration is invalid.';
+	exit(1);
+}
+
 /*
  *---------------------------------------------------------------
  * ERROR REPORTING

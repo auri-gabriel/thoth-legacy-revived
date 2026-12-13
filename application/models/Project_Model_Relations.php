@@ -108,7 +108,7 @@ trait Project_Model_Relations
 
         $rqs = [];
         foreach ($this->db->get()->result() as $row) {
-            $rq = new Research_Question();
+            $rq = new ResearchQuestion();
             $rq->set_id($row->id);
             $rq->set_description($row->description);
             $rqs[] = $rq;
@@ -140,7 +140,7 @@ trait Project_Model_Relations
             $db->set_name("Generic");
             $db->set_link("#");
 
-            $ss = new Search_String();
+            $ss = new SearchString();
             $ss->set_description($row->description);
             $ss->set_database($db);
             $sss[] = $ss;
@@ -158,7 +158,7 @@ trait Project_Model_Relations
             $db->set_name($row->name);
             $db->set_link($row->link);
 
-            $ss = new Search_String();
+            $ss = new SearchString();
             $ss->set_description($row->description);
             $ss->set_database($db);
             $sss[] = $ss;
@@ -198,7 +198,7 @@ trait Project_Model_Relations
 
         $scores = [];
         foreach ($this->db->get()->result() as $row) {
-            $score = new Quality_Score();
+            $score = new QualityScore();
             $score->set_description($row->description);
             $score->set_end_interval($row->end);
             $score->set_start_interval($row->start);
@@ -219,7 +219,7 @@ trait Project_Model_Relations
             return null;
         }
 
-        $score = new Quality_Score();
+        $score = new QualityScore();
         $score->set_description($row->description);
         $score->set_end_interval($row->end);
         $score->set_start_interval($row->start);

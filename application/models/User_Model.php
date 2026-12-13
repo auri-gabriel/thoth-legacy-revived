@@ -240,4 +240,16 @@ class User_Model extends CI_Model
 		$this->db->where('email', $email);
 		return $this->db->update('user', $data);
 	}
+
+	/**
+	 * Check whether an email is not used by another account.
+	 * @param string $email Email to check
+	 * @return bool True when no account uses the email
+	 */
+	public function is_email_unique($email)
+	{
+		$this->db->from('user');
+		$this->db->where('email', $email);
+		return $this->db->count_all_results() === 0;
+	}
 }

@@ -105,15 +105,6 @@ class Project_Model extends Pattern_Model
 	// Public — get_project_* methods
 	// =========================================================================
 
-	public function get_project_import($id_project)
-	{
-		$project = $this->fetch_base_project($id_project, ['planning']);
-		$project->set_errors($this->update_progress_up_to($id_project, 'planning'));
-		$project->set_databases($this->get_databases($id_project));
-
-		return $project;
-	}
-
 	public function get_project_reviewer_selection($id_project)
 	{
 		$project = $this->fetch_base_project($id_project, ['planning', 'import']);
@@ -249,12 +240,6 @@ class Project_Model extends Pattern_Model
 		return $id_project;
 	}
 
-	/** @deprecated Use create_project() */
-	public function created_project($title, $description, $objectives, $email)
-	{
-		return $this->create_project($title, $description, $objectives, $email);
-	}
-
 	public function edit_project($title, $description, $objectives, $id_project)
 	{
 		$this->db->where('id_project', $id_project);
@@ -269,12 +254,6 @@ class Project_Model extends Pattern_Model
 	{
 		$this->db->where('id_project', $id_project);
 		$this->db->delete('project');
-	}
-
-	/** @deprecated Use delete_project() */
-	public function deleted_project($id_project)
-	{
-		$this->delete_project($id_project);
 	}
 
 	// =========================================================================

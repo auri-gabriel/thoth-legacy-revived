@@ -1,4 +1,7 @@
 <?php
+
+declare(strict_types=1);
+
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 /*
@@ -7,39 +10,39 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 class Project
 {
-	private $id;
-	private $title;
-	private $description;
-	private $objectives;
-	private $created_by;
-	private $start_date;
-	private $end_date;
-	private $has_date;
-	private $inclusion_rule;
-	private $exclusion_rule;
-	private $score_min;
-	private $domains = array();
-	private $languages = array();
-	private $study_types = array();
-	private $keywords = array();
-	private $research_questions = array();
-	private $databases = array();
-	private $search_strings = array();
-	private $search_strategy;
-	private $inclusion_criteria = array();
-	private $exclusion_criteria = array();
-	private $questions_quality = array();
-	private $questions_extraction = array();
-	private $papers = array();
-	private $terms = array();
-	private $members = array();
-	private $quality_scores = array();
-	private $planning;
-	private $import;
-	private $selection;
-	private $quality;
-	private $extraction;
-	private $errors = array();
+	private int|string|null $id = null;
+	private ?string $title = null;
+	private ?string $description = null;
+	private ?string $objectives = null;
+	private ?string $created_by = null;
+	private ?string $start_date = null;
+	private ?string $end_date = null;
+	private ?bool $has_date = null;
+	private ?string $inclusion_rule = null;
+	private ?string $exclusion_rule = null;
+	private ?object $score_min = null;
+	private array $domains = array();
+	private array $languages = array();
+	private array $study_types = array();
+	private array $keywords = array();
+	private array $research_questions = array();
+	private array $databases = array();
+	private array $search_strings = array();
+	private ?string $search_strategy = null;
+	private array $inclusion_criteria = array();
+	private array $exclusion_criteria = array();
+	private array $questions_quality = array();
+	private array $questions_extraction = array();
+	private array $papers = array();
+	private array $terms = array();
+	private array $members = array();
+	private array $quality_scores = array();
+	private int|float|string|null $planning = null;
+	private int|float|string|null $import = null;
+	private int|float|string|null $selection = null;
+	private int|float|string|null $quality = null;
+	private int|float|string|null $extraction = null;
+	private array $errors = array();
 
 	/**
 	 * Project constructor.
@@ -51,7 +54,7 @@ class Project
 	/**
 	 * @return array
 	 */
-	public function get_errors()
+	public function get_errors(): array
 	{
 		return $this->errors;
 	}
@@ -60,8 +63,11 @@ class Project
 	 * @param array $errors
 	 * @return Project
 	 */
-	public function set_errors($errors)
+	public function set_errors(mixed $errors): self
 	{
+		if (!is_array($errors)) {
+			throw new InvalidArgumentException("Project Errors Invalid!");
+		}
 		$this->errors = $errors;
 		return $this;
 	}
@@ -70,7 +76,7 @@ class Project
 	/**
 	 * @return mixed
 	 */
-	public function get_planning()
+	public function get_planning(): int|float|string|null
 	{
 		return $this->planning;
 	}
@@ -79,16 +85,16 @@ class Project
 	 * @param mixed $planning
 	 * @return Project
 	 */
-	public function set_planning($planning)
+	public function set_planning(mixed $planning): self
 	{
-		$this->planning = $planning;
+		$this->planning = $this->optionalProgress($planning, 'Planning');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_import()
+	public function get_import(): int|float|string|null
 	{
 		return $this->import;
 	}
@@ -97,16 +103,16 @@ class Project
 	 * @param mixed $import
 	 * @return Project
 	 */
-	public function set_import($import)
+	public function set_import(mixed $import): self
 	{
-		$this->import = $import;
+		$this->import = $this->optionalProgress($import, 'Import');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_selection()
+	public function get_selection(): int|float|string|null
 	{
 		return $this->selection;
 	}
@@ -115,16 +121,16 @@ class Project
 	 * @param mixed $selection
 	 * @return Project
 	 */
-	public function set_selection($selection)
+	public function set_selection(mixed $selection): self
 	{
-		$this->selection = $selection;
+		$this->selection = $this->optionalProgress($selection, 'Selection');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_quality()
+	public function get_quality(): int|float|string|null
 	{
 		return $this->quality;
 	}
@@ -133,16 +139,16 @@ class Project
 	 * @param mixed $quality
 	 * @return Project
 	 */
-	public function set_quality($quality)
+	public function set_quality(mixed $quality): self
 	{
-		$this->quality = $quality;
+		$this->quality = $this->optionalProgress($quality, 'Quality');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_extraction()
+	public function get_extraction(): int|float|string|null
 	{
 		return $this->extraction;
 	}
@@ -151,9 +157,9 @@ class Project
 	 * @param mixed $extraction
 	 * @return Project
 	 */
-	public function set_extraction($extraction)
+	public function set_extraction(mixed $extraction): self
 	{
-		$this->extraction = $extraction;
+		$this->extraction = $this->optionalProgress($extraction, 'Extraction');
 		return $this;
 	}
 
@@ -161,7 +167,7 @@ class Project
 	 * Method to retrieve the project Id.
 	 * @return Integer id
 	 */
-	public function get_id()
+	public function get_id(): int|string|null
 	{
 		return $this->id;
 	}
@@ -171,12 +177,14 @@ class Project
 	 * @param Integer $id
 	 * @throws InvalidArgumentException
 	 */
-	public function set_id($id)
+	public function set_id(mixed $id): self
 	{
-		if (is_null($id)) {
+		if ((!is_int($id) && !is_string($id)) || (is_string($id) && trim($id) === '') || $id === 0) {
 			throw  new  InvalidArgumentException("Project Id Invalid!");
 		}
 		$this->id = $id;
+
+		return $this;
 	}
 
 
@@ -184,7 +192,7 @@ class Project
 	 * Method to retrieve the project title.
 	 * @return String title
 	 */
-	public function get_title()
+	public function get_title(): ?string
 	{
 		return $this->title;
 	}
@@ -194,19 +202,21 @@ class Project
 	 * @param String $title
 	 * @throws InvalidArgumentException
 	 */
-	public function set_title($title)
+	public function set_title(mixed $title): self
 	{
-		if (is_null($title)) {
+		if (!is_string($title) || trim($title) === '') {
 			throw  new  InvalidArgumentException("Project Title Invalid!");
 		}
 		$this->title = $title;
+
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project description.
 	 * @return String description
 	 */
-	public function get_description()
+	public function get_description(): ?string
 	{
 		return $this->description;
 	}
@@ -216,19 +226,21 @@ class Project
 	 * @param String $description
 	 * @throws InvalidArgumentException
 	 */
-	public function set_description($description)
+	public function set_description(mixed $description): self
 	{
-		if (is_null($description)) {
+		if (!is_string($description) || trim($description) === '') {
 			throw  new  InvalidArgumentException("Project Description Invalid!");
 		}
 		$this->description = $description;
+
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project objectives.
 	 * @return String objectives
 	 */
-	public function get_objectives()
+	public function get_objectives(): ?string
 	{
 		return $this->objectives;
 	}
@@ -238,19 +250,21 @@ class Project
 	 * @param String $objectives
 	 * @throws InvalidArgumentException
 	 */
-	public function set_objectives($objectives)
+	public function set_objectives(mixed $objectives): self
 	{
-		if (is_null($objectives)) {
+		if (!is_string($objectives) || trim($objectives) === '') {
 			throw  new  InvalidArgumentException("Project Objectives Invalid!");
 		}
 		$this->objectives = $objectives;
+
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project created by.
 	 * @return User created_by
 	 */
-	public function get_created_by()
+	public function get_created_by(): ?string
 	{
 		return $this->created_by;
 	}
@@ -260,19 +274,21 @@ class Project
 	 * @param User $created_by
 	 * @throws InvalidArgumentException
 	 */
-	public function set_created_by($created_by)
+	public function set_created_by(mixed $created_by): self
 	{
-		if (is_null($created_by)) {
+		if (!is_string($created_by) || trim($created_by) === '') {
 			throw  new  InvalidArgumentException("Project Created By Invalid!");
 		}
 		$this->created_by = $created_by;
+
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project start date.
 	 * @return DateTime start_date
 	 */
-	public function get_start_date()
+	public function get_start_date(): ?string
 	{
 		return $this->start_date;
 	}
@@ -282,19 +298,21 @@ class Project
 	 * @param DateTime $start_date
 	 * @throws InvalidArgumentException
 	 */
-	public function set_start_date($start_date)
+	public function set_start_date(mixed $start_date): self
 	{
-		if (is_null($start_date)) {
-			throw  new  InvalidArgumentException("Project Start Date Invalid!");
+		$this->assert_valid_date($start_date, 'Start');
+		if ($this->end_date !== null && $start_date > $this->end_date) {
+			throw new InvalidArgumentException("Project Start Date Must Not Be After End Date!");
 		}
 		$this->start_date = $start_date;
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project end date.
 	 * @return DateTime end_date
 	 */
-	public function get_end_date()
+	public function get_end_date(): ?string
 	{
 		return $this->end_date;
 	}
@@ -304,19 +322,33 @@ class Project
 	 * @param DateTime $end_date
 	 * @throws InvalidArgumentException
 	 */
-	public function set_end_date($end_date)
+	public function set_end_date(mixed $end_date): self
 	{
-		if (is_null($end_date)) {
-			throw  new  InvalidArgumentException("Project End Date Invalid!");
+		$this->assert_valid_date($end_date, 'End');
+		if ($this->start_date !== null && $end_date < $this->start_date) {
+			throw new InvalidArgumentException("Project End Date Must Not Be Before Start Date!");
 		}
 		$this->end_date = $end_date;
+		return $this;
+	}
+
+	private function assert_valid_date(mixed $date, string $label): void
+	{
+		if (
+			!is_string($date)
+			|| preg_match('/^\d{4}-\d{2}-\d{2}$/D', $date) !== 1
+			|| ($parsed = DateTimeImmutable::createFromFormat('!Y-m-d', $date)) === false
+			|| $parsed->format('Y-m-d') !== $date
+		) {
+			throw new InvalidArgumentException("Project {$label} Date Invalid!");
+		}
 	}
 
 	/**
 	 * Method to retrieve the project end date.
 	 * @return DateTime has_date
 	 */
-	public function get_has_date()
+	public function get_has_date(): ?bool
 	{
 		return $this->has_date;
 	}
@@ -326,19 +358,20 @@ class Project
 	 * @param DateTime $has_date
 	 * @throws InvalidArgumentException
 	 */
-	public function set_has_date($has_date)
+	public function set_has_date(mixed $has_date): self
 	{
-		if (is_null($has_date)) {
+		if (!is_bool($has_date)) {
 			throw  new  InvalidArgumentException("Project Has Date Invalid!");
 		}
 		$this->has_date = $has_date;
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project inclusion rule.
 	 * @return Rule_Type inclusion_rule
 	 */
-	public function get_inclusion_rule()
+	public function get_inclusion_rule(): ?string
 	{
 		return $this->inclusion_rule;
 	}
@@ -348,19 +381,20 @@ class Project
 	 * @param Rule_Type $inclusion_rule
 	 * @throws InvalidArgumentException
 	 */
-	public function set_inclusion_rule($inclusion_rule)
+	public function set_inclusion_rule(mixed $inclusion_rule): self
 	{
-		if (is_null($inclusion_rule)) {
+		if ($inclusion_rule !== null && !is_string($inclusion_rule)) {
 			throw  new  InvalidArgumentException("Project Inclusion Rule Invalid!");
 		}
 		$this->inclusion_rule = $inclusion_rule;
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project exclusion rule.
 	 * @return Rule_Type exclusion_rule
 	 */
-	public function get_exclusion_rule()
+	public function get_exclusion_rule(): ?string
 	{
 		return $this->exclusion_rule;
 	}
@@ -370,39 +404,43 @@ class Project
 	 * @param Rule_Type $exclusion_rule
 	 * @throws InvalidArgumentException
 	 */
-	public function set_exclusion_rule($exclusion_rule)
+	public function set_exclusion_rule(mixed $exclusion_rule): self
 	{
-		if (is_null($exclusion_rule)) {
+		if ($exclusion_rule !== null && !is_string($exclusion_rule)) {
 			throw  new  InvalidArgumentException("Project Exclusion Rule Invalid!");
 		}
 		$this->exclusion_rule = $exclusion_rule;
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project score min.
-	 * @return Quality_Score score_min
+	 * @return QualityScore score_min
 	 */
-	public function get_score_min()
+	public function get_score_min(): ?object
 	{
 		return $this->score_min;
 	}
 
 	/**
 	 * Method to change the project score min.
-	 * @param Quality_Score $score_min
+	 * @param QualityScore $score_min
 	 * @throws InvalidArgumentException
 	 */
-	public function set_score_min($score_min)
+	public function set_score_min(mixed $score_min): self
 	{
-
+		if ($score_min !== null && !is_object($score_min)) {
+			throw new InvalidArgumentException('Project Minimum Score Invalid!');
+		}
 		$this->score_min = $score_min;
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project domains.
 	 * @return array(String) domains
 	 */
-	public function get_domains()
+	public function get_domains(): array
 	{
 		return $this->domains;
 	}
@@ -412,20 +450,17 @@ class Project
 	 * @param array(String) $domains
 	 * @throws InvalidArgumentException
 	 */
-	public function set_domains($domains)
+	public function set_domains(mixed $domains): self
 	{
-		if (is_null($domains)) {
-			throw  new  InvalidArgumentException("Project Domains Invalid!");
-		}
-
-		$this->domains = $domains;
+		$this->domains = $this->textCollection($domains, 'Project Domains');
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project languages.
 	 * @return array(String) languages
 	 */
-	public function get_languages()
+	public function get_languages(): array
 	{
 		return $this->languages;
 	}
@@ -435,19 +470,17 @@ class Project
 	 * @param array(String) $languages
 	 * @throws InvalidArgumentException
 	 */
-	public function set_languages($languages)
+	public function set_languages(mixed $languages): self
 	{
-		if (is_null($languages)) {
-			throw  new  InvalidArgumentException("Project Languages Invalid!");
-		}
-		$this->languages = $languages;
+		$this->languages = $this->textCollection($languages, 'Project Languages');
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project study types.
 	 * @return array(String) study_types
 	 */
-	public function get_study_types()
+	public function get_study_types(): array
 	{
 		return $this->study_types;
 	}
@@ -457,20 +490,17 @@ class Project
 	 * @param array(String) $study_types
 	 * @throws InvalidArgumentException
 	 */
-	public function set_study_types($study_types)
+	public function set_study_types(mixed $study_types): self
 	{
-		if (is_null($study_types)) {
-			throw  new  InvalidArgumentException("Project Study Types Invalid!");
-		}
-
-		$this->study_types = $study_types;
+		$this->study_types = $this->textCollection($study_types, 'Project Study Types');
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project keywords.
 	 * @return array(String) keywords
 	 */
-	public function get_keywords()
+	public function get_keywords(): array
 	{
 		return $this->keywords;
 	}
@@ -480,19 +510,17 @@ class Project
 	 * @param array(String) $keywords
 	 * @throws InvalidArgumentException
 	 */
-	public function set_keywords($keywords)
+	public function set_keywords(mixed $keywords): self
 	{
-		if (is_null($keywords)) {
-			throw  new  InvalidArgumentException("Project Keywords Invalid!");
-		}
-		$this->keywords = $keywords;
+		$this->keywords = $this->textCollection($keywords, 'Project Keywords');
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project research questions.
 	 * @return array(Research_Questions) research_questions
 	 */
-	public function get_research_questions()
+	public function get_research_questions(): array
 	{
 		return $this->research_questions;
 	}
@@ -502,19 +530,20 @@ class Project
 	 * @param array(Research_Questions) $research_questions
 	 * @throws InvalidArgumentException
 	 */
-	public function set_research_questions($research_questions)
+	public function set_research_questions(mixed $research_questions): self
 	{
-		if (is_null($research_questions)) {
+		if (!is_array($research_questions)) {
 			throw  new  InvalidArgumentException("Project Keywords Invalid!");
 		}
 		$this->research_questions = $research_questions;
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project databases.
 	 * @return array(Database) databases
 	 */
-	public function get_databases()
+	public function get_databases(): array
 	{
 		return $this->databases;
 	}
@@ -524,41 +553,43 @@ class Project
 	 * @param array(Database) $databases
 	 * @throws InvalidArgumentException
 	 */
-	public function set_databases($databases)
+	public function set_databases(mixed $databases): self
 	{
-		if (is_null($databases)) {
+		if (!is_array($databases)) {
 			throw  new  InvalidArgumentException("Project Databases Invalid!");
 		}
 		$this->databases = $databases;
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project search strings.
-	 * @return array(Search_String) search_strings
+	 * @return array(SearchString) search_strings
 	 */
-	public function get_search_strings()
+	public function get_search_strings(): array
 	{
 		return $this->search_strings;
 	}
 
 	/**
 	 * Method to change the project search strings.
-	 * @param array(Search_String) $search_strings
+	 * @param array(SearchString) $search_strings
 	 * @throws InvalidArgumentException
 	 */
-	public function set_search_strings($search_strings)
+	public function set_search_strings(mixed $search_strings): self
 	{
-		if (is_null($search_strings)) {
+		if (!is_array($search_strings)) {
 			throw  new  InvalidArgumentException("Project Search Strings Invalid!");
 		}
 		$this->search_strings = $search_strings;
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project search strategy.
 	 * @return String search_strategy
 	 */
-	public function get_search_strategy()
+	public function get_search_strategy(): ?string
 	{
 		return $this->search_strategy;
 	}
@@ -568,63 +599,66 @@ class Project
 	 * @param String $search_strategy
 	 * @throws InvalidArgumentException
 	 */
-	public function set_search_strategy($search_strategy)
+	public function set_search_strategy(mixed $search_strategy): self
 	{
-		if (is_null($search_strategy)) {
+		if ($search_strategy !== null && !is_string($search_strategy)) {
 			throw  new  InvalidArgumentException("Project Search Strategy Invalid!");
 		}
 		$this->search_strategy = $search_strategy;
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project criteria inclusion.
-	 * @return array(Inclusion_Criteria) inclusion_criteria
+	 * @return array(InclusionCriteria) inclusion_criteria
 	 */
-	public function get_inclusion_criteria()
+	public function get_inclusion_criteria(): array
 	{
 		return $this->inclusion_criteria;
 	}
 
 	/**
 	 * Method to change the project criteria inclusion.
-	 * @param array(Inclusion_Criteria) $inclusion_criteria
+	 * @param array(InclusionCriteria) $inclusion_criteria
 	 * @throws InvalidArgumentException
 	 */
-	public function set_inclusion_criteria($inclusion_criteria)
+	public function set_inclusion_criteria(mixed $inclusion_criteria): self
 	{
-		if (is_null($inclusion_criteria)) {
+		if (!is_array($inclusion_criteria)) {
 			throw  new  InvalidArgumentException("Project Inclusion Criteria Invalid!");
 		}
 		$this->inclusion_criteria = $inclusion_criteria;
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project criteria exclusion.
-	 * @return array(Exclusion_Criteria) exclusion_criteria
+	 * @return array(ExclusionCriteria) exclusion_criteria
 	 */
-	public function get_exclusion_criteria()
+	public function get_exclusion_criteria(): array
 	{
 		return $this->exclusion_criteria;
 	}
 
 	/**
 	 * Method to change the project criteria exclusion.
-	 * @param array(Exclusion_Criteria) $exclusion_criteria
+	 * @param array(ExclusionCriteria) $exclusion_criteria
 	 * @throws InvalidArgumentException
 	 */
-	public function set_exclusion_criteria($exclusion_criteria)
+	public function set_exclusion_criteria(mixed $exclusion_criteria): self
 	{
-		if (is_null($exclusion_criteria)) {
+		if (!is_array($exclusion_criteria)) {
 			throw  new  InvalidArgumentException("Project Exclusion Criteria Invalid!");
 		}
 		$this->exclusion_criteria = $exclusion_criteria;
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project questions quality.
 	 * @return array(Questions_Quality) questions_quality
 	 */
-	public function get_questions_quality()
+	public function get_questions_quality(): array
 	{
 		return $this->questions_quality;
 	}
@@ -634,19 +668,20 @@ class Project
 	 * @param array(Questions_Quality) $questions_quality
 	 * @throws InvalidArgumentException
 	 */
-	public function set_questions_quality($questions_quality)
+	public function set_questions_quality(mixed $questions_quality): self
 	{
-		if (is_null($questions_quality)) {
+		if (!is_array($questions_quality)) {
 			throw  new  InvalidArgumentException("Project Questions Quality Invalid!");
 		}
 		$this->questions_quality = $questions_quality;
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project questions extraction.
 	 * @return array(Questions_extraction) questions_extraction
 	 */
-	public function get_questions_extraction()
+	public function get_questions_extraction(): array
 	{
 		return $this->questions_extraction;
 	}
@@ -656,19 +691,20 @@ class Project
 	 * @param array(Questions_extraction) $questions_extraction
 	 * @throws InvalidArgumentException
 	 */
-	public function set_questions_extraction($questions_extraction)
+	public function set_questions_extraction(mixed $questions_extraction): self
 	{
-		if (is_null($questions_extraction)) {
+		if (!is_array($questions_extraction)) {
 			throw  new  InvalidArgumentException("Project Questions extraction Invalid!");
 		}
 		$this->questions_extraction = $questions_extraction;
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project papers.
 	 * @return array(Paper) papers
 	 */
-	public function get_papers()
+	public function get_papers(): array
 	{
 		return $this->papers;
 	}
@@ -678,19 +714,20 @@ class Project
 	 * @param array(Paper) $papers
 	 * @throws InvalidArgumentException
 	 */
-	public function set_papers($papers)
+	public function set_papers(mixed $papers): self
 	{
-		if (is_null($papers)) {
+		if (!is_array($papers)) {
 			throw  new  InvalidArgumentException("Project Papers Invalid!");
 		}
 		$this->papers = $papers;
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project terms.
 	 * @return array(Term) terms
 	 */
-	public function get_terms()
+	public function get_terms(): array
 	{
 		return $this->terms;
 	}
@@ -700,19 +737,20 @@ class Project
 	 * @param array(Term) $terms
 	 * @throws InvalidArgumentException
 	 */
-	public function set_terms($terms)
+	public function set_terms(mixed $terms): self
 	{
-		if (is_null($terms)) {
+		if (!is_array($terms)) {
 			throw  new  InvalidArgumentException("Project Terms Invalid!");
 		}
 		$this->terms = $terms;
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project members.
 	 * @return array(User) members
 	 */
-	public function get_members()
+	public function get_members(): array
 	{
 		return $this->members;
 	}
@@ -722,35 +760,62 @@ class Project
 	 * @param array(User) $members
 	 * @throws InvalidArgumentException
 	 */
-	public function set_members($members)
+	public function set_members(mixed $members): self
 	{
-		if (is_null($members)) {
+		if (!is_array($members)) {
 			throw  new  InvalidArgumentException("Project Members Invalid!");
 		}
 
 		$this->members = $members;
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project quality scores.
-	 * @return array(Quality_Score) quality_scores
+	 * @return array(QualityScore) quality_scores
 	 */
-	public function get_quality_scores()
+	public function get_quality_scores(): array
 	{
 		return $this->quality_scores;
 	}
 
 	/**
 	 * Method to change the project quality scores.
-	 * @param array(Quality_Score) $quality_scores
+	 * @param array(QualityScore) $quality_scores
 	 * @throws InvalidArgumentException
 	 */
-	public function set_quality_scores($quality_scores)
+	public function set_quality_scores(mixed $quality_scores): self
 	{
-		if (is_null($quality_scores)) {
+		if (!is_array($quality_scores)) {
 			throw  new  InvalidArgumentException("Quality Scores Invalid!");
 		}
 		$this->quality_scores = $quality_scores;
+		return $this;
+	}
+
+	/** @return array<int|string, string> */
+	private function textCollection(mixed $values, string $field): array
+	{
+		if (!is_array($values)) {
+			throw new InvalidArgumentException($field . ' Invalid!');
+		}
+
+		foreach ($values as $value) {
+			if (!is_string($value) || trim($value) === '') {
+				throw new InvalidArgumentException($field . ' contains an invalid value.');
+			}
+		}
+
+		return $values;
+	}
+
+	private function optionalProgress(mixed $value, string $field): int|float|string|null
+	{
+		if ($value !== null && !is_int($value) && !is_float($value) && !is_string($value)) {
+			throw new InvalidArgumentException('Project ' . $field . ' Progress Invalid!');
+		}
+
+		return $value;
 	}
 
 }

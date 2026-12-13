@@ -2,6 +2,9 @@
 defined('BASEPATH') or exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
+require_once APPPATH . 'services/authentication/PasswordVerifier.php';
+require_once APPPATH . 'services/authentication/AuthenticationService.php';
+require_once APPPATH . 'services/authentication/CodeIgniterAuthenticationGateway.php';
 
 /**
  * @property CI_Loader $load
@@ -28,10 +31,10 @@ class Login_Controller extends Pattern_Controller
 			redirect(base_url("login"));
 		}
 		try {
-			$this->load->model("Login_Model");
+			$authentication = $this->authentication_service();
 			$email = $this->input->post('email');
 			$password = $this->input->post('password');
-			$user = $this->Login_Model->check_login($email, $password);
+			$user = $authentication->login($email, $password);
 
 			if (is_null($user)) {
 				$this->session->set_flashdata('error', 'Email or Password invalid!');
@@ -39,8 +42,8 @@ class Login_Controller extends Pattern_Controller
 			}
 
 			$session = array(
-				'name' => $user->get_name(),
-				'email' => $user->get_email(),
+				'name' => $user->getName(),
+				'email' => $user->getEmail(),
 				'logged_in' => true,
 				'level' => null
 			);
@@ -63,23 +66,23 @@ class Login_Controller extends Pattern_Controller
 	public function log_up()
 	{
 		try {
-			$this->load->model("Login_Model");
+			$authentication = $this->authentication_service();
 			$email = $this->input->post('email');
 
 
-			if (!$this->Login_Model->check_email_unique($email)) {
+			if (!$authentication->isEmailUnique($email)) {
 				$this->session->set_flashdata('error', 'Email already used!');
 				redirect(base_url("register"));
 			}
 
-			$password = md5($this->input->post('password'));
+			$password = PasswordVerifier::hash($this->input->post('password'));
 			$name = $this->input->post('name');
 
-			$user = $this->Login_Model->new_user($email, $password, $name);
+			$user = $authentication->createUser($email, $password, $name);
 
 			$session = array(
-				'name' => $user->get_name(),
-				'email' => $user->get_email(),
+				'name' => $user->getName(),
+				'email' => $user->getEmail(),
 				'logged_in' => true,
 				'level' => null
 			);
@@ -167,15 +170,15 @@ class Login_Controller extends Pattern_Controller
 	 */
 	public function send_reset_link()
 	{
-		$this->load->model('Login_Model');
+		$authentication = $this->authentication_service();
 		$email = $this->input->post('email');
-		$user = $this->Login_Model->find_by_email($email);
+		$user = $authentication->findByEmail($email);
 		if (!$user) {
 			$this->session->set_flashdata('error', 'Email not found.');
 			redirect(base_url('login/forgot_password'));
 		}
 		$token = bin2hex(random_bytes(32));
-		$this->Login_Model->store_reset_token($user->get_id(), $token);
+		$authentication->storeResetToken($user->get_id(), $token);
 		$reset_link = base_url('login/reset_password/' . $token);
 		$this->load->library('email');
 		$this->email->from('no-reply@thoth.com', 'Thoth');
@@ -195,8 +198,8 @@ class Login_Controller extends Pattern_Controller
 	 */
 	public function reset_password($token = null)
 	{
-		$this->load->model('Login_Model');
-		if (!$token || !$this->Login_Model->is_valid_token($token)) {
+		$authentication = $this->authentication_service();
+		if (!$token || !$authentication->isValidResetToken($token)) {
 			$this->session->set_flashdata('error', 'Invalid or expired token.');
 			redirect(base_url('login/forgot_password'));
 		}
@@ -209,7 +212,7 @@ class Login_Controller extends Pattern_Controller
 	 */
 	public function update_password()
 	{
-		$this->load->model('Login_Model');
+		$authentication = $this->authentication_service();
 		$token = $this->input->post('token');
 		$new_password = $this->input->post('new_password');
 		$confirm_password = $this->input->post('confirm_password');
@@ -217,14 +220,23 @@ class Login_Controller extends Pattern_Controller
 			$this->session->set_flashdata('error', 'Passwords do not match.');
 			redirect(base_url('login/reset_password/' . $token));
 		}
-		if (!$this->Login_Model->is_valid_token($token)) {
+		if (!$authentication->isValidResetToken($token)) {
 			$this->session->set_flashdata('error', 'Invalid or expired token.');
 			redirect(base_url('login/forgot_password'));
 		}
-		$user_id = $this->Login_Model->get_user_id_by_token($token);
-		$this->Login_Model->update_password($user_id, $new_password);
-		$this->Login_Model->invalidate_token($token);
+		$user_id = $authentication->getUserIdByResetToken($token);
+		$authentication->updatePassword($user_id, $new_password);
+		$authentication->invalidateResetToken($token);
 		$this->session->set_flashdata('success', 'Password updated successfully. You can now log in.');
 		redirect(base_url('login'));
+	}
+
+	private function authentication_service(): AuthenticationService
+	{
+		$this->load->model('Login_Model');
+
+		return new AuthenticationService(
+			new CodeIgniterAuthenticationGateway($this->Login_Model)
+		);
 	}
 }

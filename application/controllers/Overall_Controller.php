@@ -2,6 +2,9 @@
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 require_once APPPATH . 'controllers/Pattern_Controller.php';
+require_once APPPATH . 'services/shared/CodeIgniterActivityLogWriter.php';
+require_once APPPATH . 'services/project/overall/CodeIgniterOverallCommandGateway.php';
+require_once APPPATH . 'services/project/overall/OverallCommandService.php';
 
 class Overall_Controller extends Pattern_Controller
 {
@@ -18,10 +21,8 @@ class Overall_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Overall_Model");
-			$this->Overall_Model->add_domain($domain, $id_project);
-
-			$activity = "Added the domain " . $domain;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->overall_command_service()->addDomain($domain, (int) $id_project);
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
 			if (is_null($id_project) || empty($id_project)) {
@@ -45,10 +46,8 @@ class Overall_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Overall_Model");
-			$this->Overall_Model->delete_domain($domain, $id_project);
-
-			$activity = "Deleted the domain " . $domain;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->overall_command_service()->deleteDomain($domain, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -74,10 +73,8 @@ class Overall_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Overall_Model");
-			$this->Overall_Model->edit_domain($now, $old, $id_project);
-
-			$activity = "Edited the domain " . $old . " for " . $now;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->overall_command_service()->editDomain($now, $old, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -102,10 +99,8 @@ class Overall_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Overall_Model");
-			$this->Overall_Model->add_language($language, $id_project);
-
-			$activity = "Added the language " . $language;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->overall_command_service()->addLanguage($language, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -130,10 +125,8 @@ class Overall_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Overall_Model");
-			$this->Overall_Model->delete_language($language, $id_project);
-
-			$activity = "Deleted the language " . $language;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->overall_command_service()->deleteLanguage($language, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -158,10 +151,8 @@ class Overall_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Overall_Model");
-			$this->Overall_Model->add_study_type($study_type, $id_project);
-
-			$activity = "Added the study type " . $study_type;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->overall_command_service()->addStudyType($study_type, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -186,10 +177,8 @@ class Overall_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Overall_Model");
-			$this->Overall_Model->delete_study_type($study_type, $id_project);
-
-			$activity = "Deleted the study type " . $study_type;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->overall_command_service()->deleteStudyType($study_type, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -214,10 +203,8 @@ class Overall_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Overall_Model");
-			$this->Overall_Model->add_keywords($keywords, $id_project);
-
-			$activity = "Added the keywords " . $keywords;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->overall_command_service()->addKeywords($keywords, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -242,10 +229,8 @@ class Overall_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Overall_Model");
-			$this->Overall_Model->delete_keywords($keywords, $id_project);
-
-			$activity = "Deleted the keyword " . $keywords;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->overall_command_service()->deleteKeywords($keywords, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -271,10 +256,8 @@ class Overall_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Overall_Model");
-			$this->Overall_Model->edit_keywords($now, $old, $id_project);
-
-			$activity = "Edited the keywords " . $old . " for " . $now;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->overall_command_service()->editKeywords($now, $old, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -300,10 +283,8 @@ class Overall_Controller extends Pattern_Controller
 			$this->validate_level($id_project, array(1, 3, 4));
 
 			$this->load->model("Overall_Model");
-			$this->Overall_Model->add_date($start_date, $end_date, $id_project);
-
-			$activity = "Added the start date " . $start_date . " and end date " . $end_date;
-			$this->insert_log($activity, 1, $id_project);
+			$this->load->model('User_Model');
+			$this->overall_command_service()->addDate($start_date, $end_date, (int) $id_project);
 
 		} catch (Exception $e) {
 			$this->session->set_flashdata('error', $e->getMessage());
@@ -315,4 +296,11 @@ class Overall_Controller extends Pattern_Controller
 		}
 	}
 
+	private function overall_command_service(): OverallCommandService
+	{
+		return new OverallCommandService(
+			new CodeIgniterOverallCommandGateway($this->Overall_Model),
+			new CodeIgniterActivityLogWriter($this->User_Model)
+		);
+	}
 }
