@@ -2,16 +2,27 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/../../libraries/domain/selection/SelectionDomainException.php';
+require_once __DIR__ . '/../../libraries/domain/selection/SelectionStatus.php';
+require_once __DIR__ . '/../../libraries/domain/selection/SelectionRule.php';
+require_once __DIR__ . '/../../libraries/domain/selection/SelectionEvaluation.php';
+require_once __DIR__ . '/../../libraries/domain/selection/SelectionStatusPolicy.php';
+
 /**
 * Resolves the paper-level selection status from evaluated criteria.
 */
 final class SelectionStatusResolver
 {
-	public const ACCEPTED = 1;
-	public const REJECTED = 2;
-	public const UNCLASSIFIED = 3;
-	public const DUPLICATE = 4;
-	public const REMOVED = 5;
+	public const ACCEPTED = SelectionStatus::ACCEPTED;
+	public const REJECTED = SelectionStatus::REJECTED;
+	public const UNCLASSIFIED = SelectionStatus::UNCLASSIFIED;
+	public const DUPLICATE = SelectionStatus::DUPLICATE;
+	public const REMOVED = SelectionStatus::REMOVED;
+
+	public function __construct(private ?SelectionStatusPolicy $policy = null)
+	{
+		$this->policy ??= new SelectionStatusPolicy();
+	}
 
 	/**
 	* @param array<int, SelectionCriterion> $inclusionCriteria
@@ -27,66 +38,19 @@ final class SelectionStatusResolver
 		string $exclusionRule,
 		int|string $oldStatus
 	): array {
-		$inclusion = $this->matchesRule($inclusionRule, $inclusionCriteria, $evaluatedCriteria['inclusion']);
-		$exclusion = $this->matchesRule($exclusionRule, $exclusionCriteria, $evaluatedCriteria['exclusion']);
-		$data = array('status' => $oldStatus, 'change' => false);
-		$oldStatusValue = (int) $oldStatus;
+		$currentStatus = SelectionStatus::fromPersisted($oldStatus);
+		$evaluation = $this->policy->evaluate(
+			$inclusionCriteria,
+			$exclusionCriteria,
+			$evaluatedCriteria,
+			SelectionRule::fromName($inclusionRule),
+			SelectionRule::fromName($exclusionRule),
+			$currentStatus
+		);
 
-		if ($oldStatusValue === self::DUPLICATE || $oldStatusValue === self::REMOVED) {
-			return $data;
-		}
-
-		$nextStatus = self::UNCLASSIFIED;
-		if ($exclusion) {
-			$nextStatus = self::REJECTED;
-		} elseif ($inclusion) {
-			$nextStatus = self::ACCEPTED;
-		}
-
-		if ($oldStatusValue !== $nextStatus) {
-			$data['status'] = $nextStatus;
-			$data['change'] = true;
-		}
-
-		return $data;
-	}
-
-	/**
-	* @param array<int, SelectionCriterion> $criteria
-	* @param array<int, SelectionCriterion> $evaluated
-	*/
-	private function matchesRule(string $rule, array $criteria, array $evaluated): bool
-	{
-		return match ($rule) {
-			'All' => count($criteria) === count($evaluated),
-			'At Least' => $this->matchesPreSelectedCriteria($criteria, $evaluated),
-			'Any' => count($evaluated) > 0,
-			default => false,
-		};
-	}
-
-	/**
-	* @param array<int, SelectionCriterion> $criteria
-	* @param array<int, SelectionCriterion> $evaluated
-	*/
-	private function matchesPreSelectedCriteria(array $criteria, array $evaluated): bool
-	{
-		$required = 0;
-		$matched = 0;
-
-		foreach ($criteria as $criterion) {
-			if (!$criterion->get_pre_selected()) {
-				continue;
-			}
-
-			$required++;
-			foreach ($evaluated as $selectedCriterion) {
-				if ($criterion->get_id() == $selectedCriterion->get_id()) {
-					$matched++;
-				}
-			}
-		}
-
-		return $required === $matched;
+		return array(
+			'status' => $evaluation->changed() ? $evaluation->status()->value() : $oldStatus,
+			'change' => $evaluation->changed(),
+		);
 	}
 }
