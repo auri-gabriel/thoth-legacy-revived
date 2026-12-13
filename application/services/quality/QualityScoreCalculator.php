@@ -2,14 +2,24 @@
 
 declare(strict_types=1);
 
+require_once __DIR__ . '/../../libraries/domain/quality/QualityDomainException.php';
+require_once __DIR__ . '/../../libraries/domain/quality/QualityStatus.php';
+require_once __DIR__ . '/../../libraries/domain/quality/QualityEvaluation.php';
+require_once __DIR__ . '/../../libraries/domain/quality/QualityEvaluator.php';
+
 /**
 * Calculates a quality score and status from already loaded answers.
 */
 final class QualityScoreCalculator
 {
-	public const ACCEPTED = 1;
-	public const REJECTED = 2;
-	public const UNCLASSIFIED = 3;
+	public const ACCEPTED = QualityStatus::ACCEPTED;
+	public const REJECTED = QualityStatus::REJECTED;
+	public const UNCLASSIFIED = QualityStatus::UNCLASSIFIED;
+
+	public function __construct(private ?QualityEvaluator $evaluator = null)
+	{
+		$this->evaluator ??= new QualityEvaluator();
+	}
 
 	/**
 	* @param array<int|string, int|float> $answers
@@ -25,25 +35,17 @@ final class QualityScoreCalculator
 		float|int $minimumProjectScore,
 		array $expectedAnswers
 	): array {
-		$score = 0.0;
-		$status = self::ACCEPTED;
+		$evaluation = $this->evaluator->evaluate(
+			$answers,
+			$weights,
+			$minimumAnswers,
+			$minimumProjectScore,
+			$expectedAnswers
+		);
 
-		foreach ($answers as $questionId => $answer) {
-			$score += $answer * $weights[$questionId] / 100;
-
-			if (isset($minimumAnswers[$questionId]) && $answer < $minimumAnswers[$questionId]) {
-				$status = self::REJECTED;
-			}
-		}
-
-		if ($score < $minimumProjectScore) {
-			$status = self::REJECTED;
-		}
-
-		if (count($answers) !== count($expectedAnswers)) {
-			$status = self::UNCLASSIFIED;
-		}
-
-		return array('score' => $score, 'status' => $status);
+		return array(
+			'score' => $evaluation->score(),
+			'status' => $evaluation->status()->value(),
+		);
 	}
 }
