@@ -1,4 +1,7 @@
 <?php
+
+declare(strict_types=1);
+
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 /*
@@ -8,9 +11,9 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 class Quality_Score
 {
 
-	private $start_interval;
-	private $end_interval;
-	private $description;
+	private int|float|null $start_interval = null;
+	private int|float|null $end_interval = null;
+	private ?string $description = null;
 
 	/**
 	 * Quality_Score constructor.
@@ -23,8 +26,12 @@ class Quality_Score
 	 * Method to retrieve the quality score start interval.
 	 * @return float start_interval
 	 */
-	public function get_start_interval()
+	public function get_start_interval(): int|float
 	{
+		if ($this->start_interval === null) {
+			throw new InvalidArgumentException('Quality Score Start Interval Invalid!');
+		}
+
 		return $this->start_interval;
 	}
 
@@ -33,20 +40,26 @@ class Quality_Score
 	 * @param float $start_interval
 	 * @throws InvalidArgumentException
 	 */
-	public function set_start_interval($start_interval)
+	public function set_start_interval(mixed $start_interval): self
 	{
-		if (is_null($start_interval)) {
+		if (!is_numeric($start_interval) || is_bool($start_interval)) {
 			throw  new  InvalidArgumentException("Quality Score Start Interval Invalid!");
 		}
-		$this->start_interval = $start_interval;
+		$this->start_interval = is_int($start_interval) ? $start_interval : (float) $start_interval;
+
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the quality score end interval.
 	 * @return float end_interval
 	 */
-	public function get_end_interval()
+	public function get_end_interval(): int|float
 	{
+		if ($this->end_interval === null) {
+			throw new InvalidArgumentException('Quality Score End Interval Invalid!');
+		}
+
 		return $this->end_interval;
 	}
 
@@ -55,20 +68,26 @@ class Quality_Score
 	 * @param float $end_interval
 	 * @throws InvalidArgumentException
 	 */
-	public function set_end_interval($end_interval)
+	public function set_end_interval(mixed $end_interval): self
 	{
-		if (is_null($end_interval)) {
+		if (!is_numeric($end_interval) || is_bool($end_interval)) {
 			throw  new  InvalidArgumentException("Quality Score End Interval Invalid!");
 		}
-		$this->end_interval = $end_interval;
+		$this->end_interval = is_int($end_interval) ? $end_interval : (float) $end_interval;
+
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the quality score description.
 	 * @return String description
 	 */
-	public function get_description()
+	public function get_description(): string
 	{
+		if ($this->description === null) {
+			throw new InvalidArgumentException('Quality Score Description Invalid!');
+		}
+
 		return $this->description;
 	}
 
@@ -77,12 +96,14 @@ class Quality_Score
 	 * @param String $description
 	 * @throws InvalidArgumentException
 	 */
-	public function set_description($description)
+	public function set_description(mixed $description): self
 	{
-		if (is_null($description)) {
+		if (!is_string($description) || trim($description) === '') {
 			throw  new  InvalidArgumentException("Quality Score Description Invalid!");
 		}
 		$this->description = $description;
+
+		return $this;
 	}
 
 }
