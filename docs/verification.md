@@ -10,8 +10,8 @@ The current modernization branch passed `npm run validate` on 2026-12-12.
 - Scoped PHPStan analysis passed for framework-independent application services at level 6. CodeIgniter adapters and the legacy framework layer remain outside this initial scope.
 - The application boundary check passed. It rejects framework globals in non-CodeIgniter services and direct model method calls from controllers.
 - PHP syntax validation passed for the application.
-- PHPUnit passed 144 tests and 239 assertions.
-- `npm run test:integration` passed. It created project 96 through the real model and service boundary, verified the project and owner membership inside the transaction, and rolled the transaction back.
+- PHPUnit passed 147 tests and 242 assertions.
+- `npm run test:integration` passed. It created project 97 through the real model and service boundary, verified the project and owner membership inside the transaction, and rolled the transaction back.
 - The same integration command passed the workflow boundary check for project 9 and paper 2525. It verified project-scoped selection and quality conflict reads, accepted-quality extraction eligibility, and authorization rejection for a non-member.
 - Existing unit coverage characterizes selection status and evaluation, quality scoring and evaluation, and extraction answer/status behavior through focused service and resolver tests.
 
@@ -53,6 +53,19 @@ The extraction completion hardening increment passed the following checks on 202
 - PHPStan reported no errors at the configured level 6.
 
 The increment preserves the equality completion rule, persisted Accepted/Rejected values, resolver result shape, and database schema. The broader `Unclassified`, `Duplicate`, and `Removed` extraction statuses remain outside the completion value object.
+
+## Legacy Term entity hardening
+
+The shared `Term` entity hardening passed the following checks on 2026-12-12:
+
+- Existing Term storage and validation tests passed.
+- New tests passed for blank values, non-string synonyms, and setter composition.
+- Dependent search-string and protocol tests passed.
+- Full validation passed with 147 PHPUnit tests and 242 assertions.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+- PHPStan reported no errors at the configured level 6.
+
+The empty constructor and setter-based hydration contract remain compatible with current model adapters. `Database` and `Search_String` remain outstanding legacy entities.
 
 The production image build also completed successfully with:
 

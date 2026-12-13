@@ -16,6 +16,8 @@ Paper-level quality evaluation is implemented in the framework-independent domai
 
 Extraction completion is implemented in the framework-independent domain classes under `application/libraries/domain/extraction`. `ExtractionCompletionStatus` represents the two statuses produced by completion evaluation, while `ExtractionCompletionPolicy` validates non-negative counts and applies the equality rule. `ExtractionStatusResolver` remains the compatibility adapter for the existing `change/status` result shape. The broader extraction status vocabulary remains outside this completion contract.
 
+The legacy `Term` entity now declares typed state and getter contracts, rejects blank descriptions and synonyms, and returns itself from setters for compatible hydration composition. Its empty-constructor and setter API remain available to CodeIgniter model adapters during the migration. `Database` and `Search_String` remain legacy mutable entities and are not changed by this increment.
+
 The protocol-copy path has characterization coverage in `ProjectProtocolServiceTest`. The coverage uses explicit fakes for the current CodeIgniter service locator and records the existing planning-section mapping before dependency extraction.
 
 `ProjectProtocolService` now depends on `ProjectProtocolGateway` and the explicit `ProjectProtocolSource` planning-data port. `CodeIgniterProjectProtocolGateway` owns model loading and persistence adaptation, while `CodeIgniterProjectProtocolSource` adapts the legacy project object getter names. This keeps protocol orchestration independent from CodeIgniter. `ProjectCreationService` now owns the project-creation transaction boundary and receives protocol, activity-log, and persistence ports.
