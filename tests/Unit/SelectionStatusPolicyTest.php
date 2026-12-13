@@ -78,6 +78,22 @@ final class SelectionStatusPolicyTest extends TestCase
 		self::assertSame(SelectionStatus::UNCLASSIFIED, $result->status()->value());
 	}
 
+	public function testAllRuleRejectsAnUnknownEvaluatedCriterionWithMatchingCount(): void
+	{
+		$first = $this->criterion('I1', false);
+		$unknown = $this->criterion('I9', false);
+		$result = (new SelectionStatusPolicy())->evaluate(
+			array($first),
+			array(),
+			array('inclusion' => array($unknown), 'exclusion' => array()),
+			SelectionRule::fromName(SelectionRule::ALL),
+			SelectionRule::fromName(SelectionRule::ANY),
+			SelectionStatus::fromPersisted(SelectionStatus::UNCLASSIFIED)
+		);
+
+		self::assertSame(SelectionStatus::UNCLASSIFIED, $result->status()->value());
+	}
+
 	public function testAtLeastRuleRequiresPreSelectedCriteria(): void
 	{
 		$required = $this->criterion('I1', true);
@@ -107,6 +123,22 @@ final class SelectionStatusPolicyTest extends TestCase
 		);
 
 		self::assertSame(SelectionStatus::ACCEPTED, $result->status()->value());
+	}
+
+	public function testAnyRuleIgnoresAnUnknownEvaluatedCriterion(): void
+	{
+		$criterion = $this->criterion('I1', false);
+		$unknown = $this->criterion('I9', false);
+		$result = (new SelectionStatusPolicy())->evaluate(
+			array($criterion),
+			array(),
+			array('inclusion' => array($unknown), 'exclusion' => array()),
+			SelectionRule::fromName(SelectionRule::ANY),
+			SelectionRule::fromName(SelectionRule::ANY),
+			SelectionStatus::fromPersisted(SelectionStatus::UNCLASSIFIED)
+		);
+
+		self::assertSame(SelectionStatus::UNCLASSIFIED, $result->status()->value());
 	}
 
 	public function testUnmatchedCriteriaResolveToUnclassified(): void

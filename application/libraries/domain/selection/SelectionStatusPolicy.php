@@ -53,11 +53,32 @@ final class SelectionStatusPolicy
 	 */
 	private function matchesRule(SelectionRule $rule, array $criteria, array $evaluated): bool
 	{
+		$matched = $this->matchedCriteriaCount($criteria, $evaluated);
+
 		return match ($rule->name()) {
-			SelectionRule::ALL => count($criteria) === count($evaluated),
+			SelectionRule::ALL => count($criteria) === $matched && count($criteria) === count($evaluated),
 			SelectionRule::AT_LEAST => $this->matchesPreSelectedCriteria($criteria, $evaluated),
-			SelectionRule::ANY => count($evaluated) > 0,
+			SelectionRule::ANY => $matched > 0,
 		};
+	}
+
+	/**
+	 * @param array<int, object> $criteria
+	 * @param array<int, object> $evaluated
+	 */
+	private function matchedCriteriaCount(array $criteria, array $evaluated): int
+	{
+		$matched = 0;
+		foreach ($criteria as $criterion) {
+			foreach ($evaluated as $selectedCriterion) {
+				if ($criterion->get_id() == $selectedCriterion->get_id()) {
+					$matched++;
+					break;
+				}
+			}
+		}
+
+		return $matched;
 	}
 
 	/**
@@ -75,10 +96,8 @@ final class SelectionStatusPolicy
 			}
 
 			$required++;
-			foreach ($evaluated as $selectedCriterion) {
-				if ($criterion->get_id() == $selectedCriterion->get_id()) {
-					$matched++;
-				}
+			if ($this->matchedCriteriaCount(array($criterion), $evaluated) > 0) {
+				$matched++;
 			}
 		}
 
