@@ -650,6 +650,16 @@ The project-protocol write-path hardening increment passed the following checks 
 
 Project-protocol copies now validate source and target project identifiers through the `Project` entity before reading or writing protocol data.
 
+## Search-string-generation invariants
+
+The search-string-generation write-path hardening increment passed the following checks on 2026-12-12:
+
+- Search-string-generation tests passed for generic generation and rejection of invalid database names before persistence.
+- Full validation passed with the current PHPUnit suite and no syntax, static-analysis, dependency, or architecture errors.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+
+Search-string generation now validates database names and project identifiers through their domain entities before querying or saving data.
+
 ## Limitations and outstanding work
 
 - Integration fixtures for transaction rollback, project scoping, and eligibility rules are not yet part of the PHPUnit suite.

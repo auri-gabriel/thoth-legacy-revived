@@ -5,6 +5,8 @@ declare(strict_types=1);
 require_once __DIR__ . '/../shared/ActivityLogWriter.php';
 require_once __DIR__ . '/SearchStringGenerationGateway.php';
 require_once __DIR__ . '/SearchStringGenerator.php';
+require_once __DIR__ . '/../../libraries/domain/Database.php';
+require_once __DIR__ . '/../../libraries/domain/Project.php';
 
 final class SearchStringGenerationService
 {
@@ -17,6 +19,9 @@ final class SearchStringGenerationService
 
 	public function generate(string $database, int $projectId): string
 	{
+		(new Database())->set_name($database);
+		(new Project())->set_id($projectId);
+
 		$searchString = $this->generator->generate($this->gateway->getTerms($projectId), $database);
 
 		if ($database === 'Generic') {
