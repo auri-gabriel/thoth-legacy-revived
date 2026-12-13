@@ -1,4 +1,7 @@
 <?php
+
+declare(strict_types=1);
+
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 /*
@@ -7,11 +10,11 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 
 class Project
 {
-	private $id;
-	private $title;
-	private $description;
-	private $objectives;
-	private $created_by;
+	private int|string|null $id = null;
+	private ?string $title = null;
+	private ?string $description = null;
+	private ?string $objectives = null;
+	private ?string $created_by = null;
 	private $start_date;
 	private $end_date;
 	private $has_date;
@@ -161,7 +164,7 @@ class Project
 	 * Method to retrieve the project Id.
 	 * @return Integer id
 	 */
-	public function get_id()
+	public function get_id(): int|string|null
 	{
 		return $this->id;
 	}
@@ -171,12 +174,14 @@ class Project
 	 * @param Integer $id
 	 * @throws InvalidArgumentException
 	 */
-	public function set_id($id)
+	public function set_id(mixed $id): self
 	{
-		if (is_null($id)) {
+		if ((!is_int($id) && !is_string($id)) || (is_string($id) && trim($id) === '') || $id === 0) {
 			throw  new  InvalidArgumentException("Project Id Invalid!");
 		}
 		$this->id = $id;
+
+		return $this;
 	}
 
 
@@ -184,7 +189,7 @@ class Project
 	 * Method to retrieve the project title.
 	 * @return String title
 	 */
-	public function get_title()
+	public function get_title(): ?string
 	{
 		return $this->title;
 	}
@@ -194,19 +199,21 @@ class Project
 	 * @param String $title
 	 * @throws InvalidArgumentException
 	 */
-	public function set_title($title)
+	public function set_title(mixed $title): self
 	{
-		if (is_null($title)) {
+		if (!is_string($title) || trim($title) === '') {
 			throw  new  InvalidArgumentException("Project Title Invalid!");
 		}
 		$this->title = $title;
+
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project description.
 	 * @return String description
 	 */
-	public function get_description()
+	public function get_description(): ?string
 	{
 		return $this->description;
 	}
@@ -216,19 +223,21 @@ class Project
 	 * @param String $description
 	 * @throws InvalidArgumentException
 	 */
-	public function set_description($description)
+	public function set_description(mixed $description): self
 	{
-		if (is_null($description)) {
+		if (!is_string($description) || trim($description) === '') {
 			throw  new  InvalidArgumentException("Project Description Invalid!");
 		}
 		$this->description = $description;
+
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project objectives.
 	 * @return String objectives
 	 */
-	public function get_objectives()
+	public function get_objectives(): ?string
 	{
 		return $this->objectives;
 	}
@@ -238,19 +247,21 @@ class Project
 	 * @param String $objectives
 	 * @throws InvalidArgumentException
 	 */
-	public function set_objectives($objectives)
+	public function set_objectives(mixed $objectives): self
 	{
-		if (is_null($objectives)) {
+		if (!is_string($objectives) || trim($objectives) === '') {
 			throw  new  InvalidArgumentException("Project Objectives Invalid!");
 		}
 		$this->objectives = $objectives;
+
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project created by.
 	 * @return User created_by
 	 */
-	public function get_created_by()
+	public function get_created_by(): ?string
 	{
 		return $this->created_by;
 	}
@@ -260,12 +271,14 @@ class Project
 	 * @param User $created_by
 	 * @throws InvalidArgumentException
 	 */
-	public function set_created_by($created_by)
+	public function set_created_by(mixed $created_by): self
 	{
-		if (is_null($created_by)) {
+		if (!is_string($created_by) || trim($created_by) === '') {
 			throw  new  InvalidArgumentException("Project Created By Invalid!");
 		}
 		$this->created_by = $created_by;
+
+		return $this;
 	}
 
 	/**
