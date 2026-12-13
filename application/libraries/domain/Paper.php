@@ -34,11 +34,11 @@ class Paper
 	private $added_at;
 	private $updated_at;
 	private $database;
-	private $status_selection;
-	private $status_extraction;
-	private $score;
-	private $status_quality;
-	private $rule_quality;
+	private int|string|null $status_selection = null;
+	private int|string|null $status_extraction = null;
+	private int|float|string|null $score = null;
+	private int|string|null $status_quality = null;
+	private ?string $rule_quality = null;
 
 	/**
 	 * Paper constructor.
@@ -50,7 +50,7 @@ class Paper
 	/**
 	 * @return mixed
 	 */
-	public function get_rule_quality()
+	public function get_rule_quality(): ?string
 	{
 		return $this->rule_quality;
 	}
@@ -59,9 +59,9 @@ class Paper
 	 * @param mixed $rule_quality
 	 * @return Paper
 	 */
-	public function set_rule_quality($rule_quality)
+	public function set_rule_quality(mixed $rule_quality): self
 	{
-		$this->rule_quality = $rule_quality;
+		$this->rule_quality = $this->optionalText($rule_quality, 'Quality Rule');
 		return $this;
 	}
 
@@ -515,7 +515,7 @@ class Paper
 	/**
 	 * @return mixed
 	 */
-	public function get_status_selection()
+	public function get_status_selection(): int|string|null
 	{
 		return $this->status_selection;
 	}
@@ -524,16 +524,16 @@ class Paper
 	 * @param mixed $status_selection
 	 * @return Paper
 	 */
-	public function set_status_selection($status_selection)
+	public function set_status_selection(mixed $status_selection): self
 	{
-		$this->status_selection = $status_selection;
+		$this->status_selection = $this->optionalScalar($status_selection, 'Selection Status');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_status_extraction()
+	public function get_status_extraction(): int|string|null
 	{
 		return $this->status_extraction;
 	}
@@ -542,16 +542,16 @@ class Paper
 	 * @param mixed $status_extraction
 	 * @return Paper
 	 */
-	public function set_status_extraction($status_extraction)
+	public function set_status_extraction(mixed $status_extraction): self
 	{
-		$this->status_extraction = $status_extraction;
+		$this->status_extraction = $this->optionalScalar($status_extraction, 'Extraction Status');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_score()
+	public function get_score(): int|float|string|null
 	{
 		return $this->score;
 	}
@@ -560,8 +560,11 @@ class Paper
 	 * @param mixed $score
 	 * @return Paper
 	 */
-	public function set_score($score)
+	public function set_score(mixed $score): self
 	{
+		if ($score !== null && !is_int($score) && !is_float($score) && !is_string($score)) {
+			throw new InvalidArgumentException('Paper Score Invalid!');
+		}
 		$this->score = $score;
 		return $this;
 	}
@@ -569,7 +572,7 @@ class Paper
 	/**
 	 * @return mixed
 	 */
-	public function get_status_quality()
+	public function get_status_quality(): int|string|null
 	{
 		return $this->status_quality;
 	}
@@ -578,15 +581,24 @@ class Paper
 	 * @param mixed $status_quality
 	 * @return Paper
 	 */
-	public function set_status_quality($status_quality)
+	public function set_status_quality(mixed $status_quality): self
 	{
-		$this->status_quality = $status_quality;
+		$this->status_quality = $this->optionalScalar($status_quality, 'Quality Status');
 		return $this;
 	}
 
 	private function optionalText(mixed $value, string $field): ?string
 	{
 		if ($value !== null && !is_string($value)) {
+			throw new InvalidArgumentException('Paper ' . $field . ' Invalid!');
+		}
+
+		return $value;
+	}
+
+	private function optionalScalar(mixed $value, string $field): int|string|null
+	{
+		if ($value !== null && !is_int($value) && !is_string($value)) {
 			throw new InvalidArgumentException('Paper ' . $field . ' Invalid!');
 		}
 

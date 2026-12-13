@@ -91,4 +91,48 @@ final class PaperDomainTest extends TestCase
 			'boolean number of pages' => array('set_num_pages', false),
 		);
 	}
+
+	public function testWorkflowProjectionFieldsRemainNullableAndScalar(): void
+	{
+		$paper = new Paper();
+
+		self::assertNull($paper->get_status_selection());
+		self::assertNull($paper->get_status_quality());
+		self::assertNull($paper->get_status_extraction());
+		self::assertNull($paper->get_score());
+		self::assertNull($paper->get_rule_quality());
+
+		$paper
+			->set_status_selection('1')
+			->set_status_quality(5)
+			->set_status_extraction(2)
+			->set_score(4.5)
+			->set_rule_quality('Relevant');
+
+		self::assertSame('1', $paper->get_status_selection());
+		self::assertSame(5, $paper->get_status_quality());
+		self::assertSame(2, $paper->get_status_extraction());
+		self::assertSame(4.5, $paper->get_score());
+		self::assertSame('Relevant', $paper->get_rule_quality());
+	}
+
+	/** @dataProvider invalidWorkflowValueProvider */
+	public function testItRejectsInvalidWorkflowProjectionValues(string $setter, mixed $value): void
+	{
+		$this->expectException(InvalidArgumentException::class);
+
+		(new Paper())->{$setter}($value);
+	}
+
+	/** @return array<string, array{string, mixed}> */
+	public static function invalidWorkflowValueProvider(): array
+	{
+		return array(
+			'array selection status' => array('set_status_selection', array(1)),
+			'boolean extraction status' => array('set_status_extraction', false),
+			'array quality status' => array('set_status_quality', array(1)),
+			'object score' => array('set_score', new stdClass()),
+			'array quality rule' => array('set_rule_quality', array('rule')),
+		);
+	}
 }
