@@ -439,6 +439,16 @@ The project administration write-path hardening increment passed the following c
 
 Project edit writes now validate title, description, and objectives through the `Project` domain entity before persistence.
 
+## User profile write-path invariant
+
+The user profile write-path hardening increment passed the following checks on 2026-12-12:
+
+- User profile command tests passed for valid delegation, invalid profile values, and unsupported fields.
+- Full validation passed with the current PHPUnit suite and no syntax, static-analysis, dependency, or architecture errors.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+
+Profile writes now whitelist the supported `User` fields and validate each supplied value before persistence. Password hashing and URL-format validation remain in their existing authentication and controller boundaries.
+
 ## Limitations and outstanding work
 
 - Integration fixtures for transaction rollback, project scoping, and eligibility rules are not yet part of the PHPUnit suite.
