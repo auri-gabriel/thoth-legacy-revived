@@ -500,6 +500,16 @@ The research-question delete write-path hardening increment passed the following
 
 Research-question deletion now validates its identifier through the `ResearchQuestion` domain entity before persistence.
 
+## Planning question delete invariants
+
+The planning question delete write-path hardening increment passed the following checks on 2026-12-12:
+
+- Quality-planning and extraction-planning command tests passed for valid delegation and rejection of invalid identifiers before persistence.
+- Full validation passed with the current PHPUnit suite and no syntax, static-analysis, dependency, or architecture errors.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+
+Quality-question and extraction-question deletion now validate their identifiers through their respective domain entities before persistence.
+
 ## Limitations and outstanding work
 
 - Integration fixtures for transaction rollback, project scoping, and eligibility rules are not yet part of the PHPUnit suite.
