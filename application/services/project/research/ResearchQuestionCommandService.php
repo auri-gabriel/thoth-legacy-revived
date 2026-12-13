@@ -23,6 +23,7 @@ final class ResearchQuestionCommandService
 
 	public function deleteQuestion(mixed $id, int $projectId): void
 	{
+		$this->validateQuestionId($id);
 		$this->gateway->deleteQuestion($id, $projectId);
 		$this->activityLog->record('Deleted the research question ' . $id, 1, $projectId);
 	}
@@ -39,5 +40,10 @@ final class ResearchQuestionCommandService
 		(new ResearchQuestion())
 			->set_id($id)
 			->set_description($description);
+	}
+
+	private function validateQuestionId(mixed $id): void
+	{
+		(new ResearchQuestion())->set_id($id);
 	}
 }
