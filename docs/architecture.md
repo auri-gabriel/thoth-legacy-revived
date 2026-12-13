@@ -16,6 +16,8 @@ Study-selection policy is implemented in the framework-independent domain classe
 
 `Research_Question`, `Question_Extraction`, and `Question_Quality` now declare typed identifiers and descriptions. Extraction questions validate option strings and preserve insertion order. Quality questions validate numeric weights and `Score_Quality` associations while retaining setter-based model hydration.
 
+`Quality_Score` and `Score_Quality` now declare numeric interval and score state, reject invalid descriptions and rules, and retain fluent setter hydration. Their constructors remain compatible with the existing protocol and model adapters.
+
 Paper-level quality evaluation is implemented in the framework-independent domain classes under `application/libraries/domain/quality`. `QualityStatus` and `QualityEvaluation` provide typed immutable values, while `QualityEvaluator` owns numeric validation, weighted score calculation, threshold handling, and incomplete-answer precedence. `QualityScoreCalculator` is the compatibility adapter that preserves the existing `score` and `status` result shape. The aggregate `Total` quality status remains outside this domain contract until its product meaning is confirmed.
 
 Extraction completion is implemented in the framework-independent domain classes under `application/libraries/domain/extraction`. `ExtractionCompletionStatus` represents the two statuses produced by completion evaluation, while `ExtractionCompletionPolicy` validates non-negative counts and applies the equality rule. `ExtractionStatusResolver` remains the compatibility adapter for the existing `change/status` result shape. The broader extraction status vocabulary remains outside this completion contract.
