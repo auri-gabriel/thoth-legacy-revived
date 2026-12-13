@@ -152,4 +152,49 @@ final class ProjectDomainTest extends TestCase
 			'non-string end date' => array('set_end_date', 2026),
 		);
 	}
+
+	public function testProjectConfigurationPreservesOptionalValues(): void
+	{
+		$project = new Project();
+		$minimum = new stdClass();
+
+		self::assertNull($project->get_inclusion_rule());
+		self::assertNull($project->get_exclusion_rule());
+		self::assertNull($project->get_search_strategy());
+		self::assertNull($project->get_score_min());
+		self::assertNull($project->get_has_date());
+
+		$project
+			->set_inclusion_rule(null)
+			->set_exclusion_rule('Any')
+			->set_search_strategy('')
+			->set_score_min($minimum)
+			->set_has_date(true);
+
+		self::assertNull($project->get_inclusion_rule());
+		self::assertSame('Any', $project->get_exclusion_rule());
+		self::assertSame('', $project->get_search_strategy());
+		self::assertSame($minimum, $project->get_score_min());
+		self::assertTrue($project->get_has_date());
+	}
+
+	/** @dataProvider invalidConfigurationProvider */
+	public function testItRejectsInvalidConfigurationValues(string $setter, mixed $value): void
+	{
+		$this->expectException(InvalidArgumentException::class);
+
+		(new Project())->{$setter}($value);
+	}
+
+	/** @return array<string, array{string, mixed}> */
+	public static function invalidConfigurationProvider(): array
+	{
+		return array(
+			'integer inclusion rule' => array('set_inclusion_rule', 1),
+			'array exclusion rule' => array('set_exclusion_rule', array('Any')),
+			'boolean search strategy' => array('set_search_strategy', false),
+			'scalar minimum score' => array('set_score_min', 1),
+			'string date flag' => array('set_has_date', 'true'),
+		);
+	}
 }

@@ -17,10 +17,10 @@ class Project
 	private ?string $created_by = null;
 	private ?string $start_date = null;
 	private ?string $end_date = null;
-	private $has_date;
-	private $inclusion_rule;
-	private $exclusion_rule;
-	private $score_min;
+	private ?bool $has_date = null;
+	private ?string $inclusion_rule = null;
+	private ?string $exclusion_rule = null;
+	private ?object $score_min = null;
 	private array $domains = array();
 	private array $languages = array();
 	private array $study_types = array();
@@ -334,7 +334,7 @@ class Project
 	 * Method to retrieve the project end date.
 	 * @return DateTime has_date
 	 */
-	public function get_has_date()
+	public function get_has_date(): ?bool
 	{
 		return $this->has_date;
 	}
@@ -344,19 +344,20 @@ class Project
 	 * @param DateTime $has_date
 	 * @throws InvalidArgumentException
 	 */
-	public function set_has_date($has_date)
+	public function set_has_date(mixed $has_date): self
 	{
-		if (is_null($has_date)) {
+		if (!is_bool($has_date)) {
 			throw  new  InvalidArgumentException("Project Has Date Invalid!");
 		}
 		$this->has_date = $has_date;
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project inclusion rule.
 	 * @return Rule_Type inclusion_rule
 	 */
-	public function get_inclusion_rule()
+	public function get_inclusion_rule(): ?string
 	{
 		return $this->inclusion_rule;
 	}
@@ -366,19 +367,20 @@ class Project
 	 * @param Rule_Type $inclusion_rule
 	 * @throws InvalidArgumentException
 	 */
-	public function set_inclusion_rule($inclusion_rule)
+	public function set_inclusion_rule(mixed $inclusion_rule): self
 	{
-		if (is_null($inclusion_rule)) {
+		if ($inclusion_rule !== null && !is_string($inclusion_rule)) {
 			throw  new  InvalidArgumentException("Project Inclusion Rule Invalid!");
 		}
 		$this->inclusion_rule = $inclusion_rule;
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project exclusion rule.
 	 * @return Rule_Type exclusion_rule
 	 */
-	public function get_exclusion_rule()
+	public function get_exclusion_rule(): ?string
 	{
 		return $this->exclusion_rule;
 	}
@@ -388,19 +390,20 @@ class Project
 	 * @param Rule_Type $exclusion_rule
 	 * @throws InvalidArgumentException
 	 */
-	public function set_exclusion_rule($exclusion_rule)
+	public function set_exclusion_rule(mixed $exclusion_rule): self
 	{
-		if (is_null($exclusion_rule)) {
+		if ($exclusion_rule !== null && !is_string($exclusion_rule)) {
 			throw  new  InvalidArgumentException("Project Exclusion Rule Invalid!");
 		}
 		$this->exclusion_rule = $exclusion_rule;
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the project score min.
 	 * @return Quality_Score score_min
 	 */
-	public function get_score_min()
+	public function get_score_min(): ?object
 	{
 		return $this->score_min;
 	}
@@ -410,10 +413,13 @@ class Project
 	 * @param Quality_Score $score_min
 	 * @throws InvalidArgumentException
 	 */
-	public function set_score_min($score_min)
+	public function set_score_min(mixed $score_min): self
 	{
-
+		if ($score_min !== null && !is_object($score_min)) {
+			throw new InvalidArgumentException('Project Minimum Score Invalid!');
+		}
 		$this->score_min = $score_min;
+		return $this;
 	}
 
 	/**
@@ -583,7 +589,7 @@ class Project
 	 * Method to retrieve the project search strategy.
 	 * @return String search_strategy
 	 */
-	public function get_search_strategy()
+	public function get_search_strategy(): ?string
 	{
 		return $this->search_strategy;
 	}
@@ -593,12 +599,13 @@ class Project
 	 * @param String $search_strategy
 	 * @throws InvalidArgumentException
 	 */
-	public function set_search_strategy($search_strategy)
+	public function set_search_strategy(mixed $search_strategy): self
 	{
-		if (is_null($search_strategy)) {
+		if ($search_strategy !== null && !is_string($search_strategy)) {
 			throw  new  InvalidArgumentException("Project Search Strategy Invalid!");
 		}
 		$this->search_strategy = $search_strategy;
+		return $this;
 	}
 
 	/**
