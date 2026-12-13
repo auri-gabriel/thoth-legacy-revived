@@ -259,6 +259,16 @@ The extraction question type invariant increment passed the following checks on 
 
 `Question_Extraction` preserves its string getter and setter-based model hydration contract. The domain now rejects values that cannot satisfy the `types_question` foreign-key contract.
 
+## Project date-range invariant
+
+The project date-range invariant increment passed the following checks on 2026-12-12:
+
+- Project domain tests passed for valid dates, invalid calendar dates, and both setter orders for reversed ranges.
+- Focused Project domain tests passed with 42 tests and 72 assertions.
+- The date invariant preserves partial hydration and accepts equal start and end dates.
+
+Project dates now require the database-compatible `YYYY-MM-DD` representation and enforce `start_date <= end_date` before state changes are stored.
+
 ## Project configuration-state hardening
 
 The Project configuration-state hardening increment passed the following checks on 2026-12-12:
