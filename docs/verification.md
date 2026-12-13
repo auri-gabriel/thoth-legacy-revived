@@ -247,6 +247,17 @@ The Quality question weight invariant increment passed the following checks on 2
 
 The increment preserves numeric-string hydration, score calculation behaviour for valid weights, and the database schema.
 
+## Extraction question type invariant
+
+The extraction question type invariant increment passed the following checks on 2026-12-12:
+
+- Extraction question tests passed for all three database-backed types and rejection of blank, unknown, and non-string values.
+- Full validation passed with 248 PHPUnit tests and 424 assertions.
+- PHPStan reported no errors at the configured level 6.
+- The application boundary check passed.
+
+`Question_Extraction` preserves its string getter and setter-based model hydration contract. The domain now rejects values that cannot satisfy the `types_question` foreign-key contract.
+
 ## Project configuration-state hardening
 
 The Project configuration-state hardening increment passed the following checks on 2026-12-12:
