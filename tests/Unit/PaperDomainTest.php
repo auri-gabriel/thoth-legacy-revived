@@ -135,4 +135,40 @@ final class PaperDomainTest extends TestCase
 			'array quality rule' => array('set_rule_quality', array('rule')),
 		);
 	}
+
+	public function testPersistenceMetadataRemainsNullableAndTyped(): void
+	{
+		$paper = new Paper();
+
+		self::assertNull($paper->get_database());
+		self::assertNull($paper->get_added_at());
+		self::assertNull($paper->get_updated_at());
+
+		$paper
+			->set_database('Scopus')
+			->set_added_at('2026-01-01 10:00:00')
+			->set_updated_at('2026-01-02 10:00:00');
+
+		self::assertSame('Scopus', $paper->get_database());
+		self::assertSame('2026-01-01 10:00:00', $paper->get_added_at());
+		self::assertSame('2026-01-02 10:00:00', $paper->get_updated_at());
+	}
+
+	/** @dataProvider invalidPersistenceMetadataProvider */
+	public function testItRejectsInvalidPersistenceMetadata(string $setter, mixed $value): void
+	{
+		$this->expectException(InvalidArgumentException::class);
+
+		(new Paper())->{$setter}($value);
+	}
+
+	/** @return array<string, array{string, mixed}> */
+	public static function invalidPersistenceMetadataProvider(): array
+	{
+		return array(
+			'array database' => array('set_database', array('Scopus')),
+			'integer added at' => array('set_added_at', 2026),
+			'boolean updated at' => array('set_updated_at', false),
+		);
+	}
 }

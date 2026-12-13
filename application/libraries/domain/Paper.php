@@ -31,9 +31,9 @@ class Paper
 	private ?string $note = null;
 	private ?string $book_title = null;
 	private ?string $bib_key = null;
-	private $added_at;
-	private $updated_at;
-	private $database;
+	private ?string $added_at = null;
+	private ?string $updated_at = null;
+	private ?string $database = null;
 	private int|string|null $status_selection = null;
 	private int|string|null $status_extraction = null;
 	private int|float|string|null $score = null;
@@ -461,7 +461,7 @@ class Paper
 	/**
 	 * @return mixed
 	 */
-	public function get_added_at()
+	public function get_added_at(): ?string
 	{
 		return $this->added_at;
 	}
@@ -470,16 +470,16 @@ class Paper
 	 * @param mixed $added_at
 	 * @return Paper
 	 */
-	public function set_added_at($added_at)
+	public function set_added_at(mixed $added_at): self
 	{
-		$this->added_at = $added_at;
+		$this->added_at = $this->optionalText($added_at, 'Added At');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_updated_at()
+	public function get_updated_at(): ?string
 	{
 		return $this->updated_at;
 	}
@@ -488,16 +488,16 @@ class Paper
 	 * @param mixed $updated_at
 	 * @return Paper
 	 */
-	public function set_updated_at($updated_at)
+	public function set_updated_at(mixed $updated_at): self
 	{
-		$this->updated_at = $updated_at;
+		$this->updated_at = $this->optionalText($updated_at, 'Updated At');
 		return $this;
 	}
 
 	/**
 	 * @return mixed
 	 */
-	public function get_database()
+	public function get_database(): ?string
 	{
 		return $this->database;
 	}
@@ -506,9 +506,9 @@ class Paper
 	 * @param mixed $database
 	 * @return Paper
 	 */
-	public function set_database($database)
+	public function set_database(mixed $database): self
 	{
-		$this->database = $database;
+		$this->database = $this->optionalText($database, 'Database');
 		return $this;
 	}
 
