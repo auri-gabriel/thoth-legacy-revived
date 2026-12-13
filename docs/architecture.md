@@ -10,6 +10,8 @@ Project access now has an explicit application boundary. `ProjectAccessService` 
 
 Application operations use `ApplicationError` for safe, categorized failures and explicit input objects such as `CreateProjectInput` for validation at the application boundary. Controllers remain responsible for mapping these failures to the existing HTTP messages and redirects.
 
+Study-selection policy is implemented in the framework-independent domain classes under `application/libraries/domain/selection`. `SelectionStatus`, `SelectionRule`, and `SelectionEvaluation` provide typed immutable values, while `SelectionStatusPolicy` owns protected-status handling, rule evaluation, exclusion precedence, and change detection. `SelectionStatusResolver` is the compatibility adapter that converts legacy model values and preserves the existing application result shape.
+
 The protocol-copy path has characterization coverage in `ProjectProtocolServiceTest`. The coverage uses explicit fakes for the current CodeIgniter service locator and records the existing planning-section mapping before dependency extraction.
 
 `ProjectProtocolService` now depends on `ProjectProtocolGateway` and the explicit `ProjectProtocolSource` planning-data port. `CodeIgniterProjectProtocolGateway` owns model loading and persistence adaptation, while `CodeIgniterProjectProtocolSource` adapts the legacy project object getter names. This keeps protocol orchestration independent from CodeIgniter. `ProjectCreationService` now owns the project-creation transaction boundary and receives protocol, activity-log, and persistence ports.
