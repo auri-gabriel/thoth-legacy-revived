@@ -52,7 +52,7 @@ Reviewer selection and quality pages now use `ProjectReviewQueryService` and `Pr
 
 Project edit and member-management page reads now use `ProjectAdministrationQueryService` and `ProjectAdministrationReader`, preserving the existing project, user, and level data keys. Project and member-management writes now use command services and CodeIgniter gateway adapters; authorization remains at the controller boundary during migration.
 
-Planning writes for quality, extraction, research questions, selection criteria, overall metadata, and database sources now use application command services and persistence gateway adapters. These services preserve legacy activity messages while controllers retain HTTP input mapping, authorization, and error handling. `OverallCommandService` validates the project date range through the `Project` domain entity before it invokes persistence.
+Planning writes for quality, extraction, research questions, selection criteria, overall metadata, and database sources now use application command services and persistence gateway adapters. These services preserve legacy activity messages while controllers retain HTTP input mapping, authorization, and error handling. `OverallCommandService` validates the project date range through the `Project` domain entity before it invokes persistence. `CriteriaCommandService` validates selection rules and criterion identity, description, type, and pre-selection state through the selection domain entities before it invokes persistence.
 
 Bibliography import and deletion now use `ImportCommandService` and its gateway adapter, preserving the existing paper-count activity and deletion response.
 

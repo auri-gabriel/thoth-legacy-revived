@@ -419,6 +419,16 @@ A second isolated browser journey created temporary project 89 and completed the
 
 The journey exposed and fixed two compatibility defects: conducting views compared formatted progress strings too strictly, and quality evaluation reindexed sparse question IDs with `array_merge()`, producing a PHP warning and invalid JSON. The fixes preserve the existing status and scoring contracts.
 
+## Criteria command write-path invariant
+
+The criteria command write-path hardening increment passed the following checks on 2026-12-12:
+
+- Criteria command tests passed for valid rule and pre-selection delegation, invalid criterion types, and unsupported rules.
+- Full validation passed with the current PHPUnit suite and no syntax, static-analysis, dependency, or architecture errors.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+
+Criteria planning writes now validate selection rules and criterion identity, description, type, and pre-selection state before persistence. The controller transport contract still accepts the existing string `true` and `false` values.
+
 ## Limitations and outstanding work
 
 - Integration fixtures for transaction rollback, project scoping, and eligibility rules are not yet part of the PHPUnit suite.
