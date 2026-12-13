@@ -18,6 +18,8 @@ Study-selection policy is implemented in the framework-independent domain classe
 
 `Quality_Score` and `Score_Quality` now declare numeric interval and score state, reject invalid descriptions and rules, and retain fluent setter hydration. Their constructors remain compatible with the existing protocol and model adapters.
 
+`Quality_Score` also enforces ordered interval bounds. Both setter orders remain valid for model hydration, but a start value greater than the end value is rejected.
+
 `User` now declares nullable projection state for identity, authentication, membership, and profile fields. Its setters validate non-empty scalar values and return the entity for compatible hydration composition. Optional fields remain nullable because current login and membership projections populate different subsets of the user data.
 
 `Project` now declares typed nullable core metadata for partial overview and dashboard projections. Its identity, title, description, objectives, and creator setters reject invalid values and return the entity for compatible hydration composition. Relation collections now have explicit array state and validation while preserving empty collection defaults. Workflow progress now has nullable numeric scalar state, and project dates have nullable string state for partial projections. Search strategy and selection rules are nullable text projections; minimum quality score is a nullable object projection; and the legacy date flag is nullable boolean state. Planning state remains in the legacy aggregate contract for a separate hardening increment.
