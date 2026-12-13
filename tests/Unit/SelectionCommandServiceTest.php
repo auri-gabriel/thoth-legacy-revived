@@ -46,4 +46,23 @@ final class SelectionCommandServiceTest extends PHPUnit\Framework\TestCase
 			$gateway->calls
 		);
 	}
+
+	public function testEditStatusRejectsUnsupportedStatusBeforePersistence(): void
+	{
+		$gateway = new class implements SelectionCommandGateway {
+			public bool $called = false;
+			public function editStatus($paperId, $status, $projectId): void { $this->called = true; }
+			public function editStatusForPapers(array $paperIds, $status, $projectId): void {}
+			public function resolveConflict($paperId, $status, $projectId): void {}
+			public function updateNote($paperId, $note, $projectId): void {}
+		};
+
+		$this->expectException(SelectionDomainException::class);
+
+		try {
+			(new SelectionCommandService($gateway))->editStatus(1, 99, 3);
+		} finally {
+			self::assertFalse($gateway->called);
+		}
+	}
 }

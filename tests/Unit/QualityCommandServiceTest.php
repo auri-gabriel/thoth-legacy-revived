@@ -39,4 +39,22 @@ final class QualityCommandServiceTest extends PHPUnit\Framework\TestCase
 			$gateway->calls
 		);
 	}
+
+	public function testEditStatusRejectsUnsupportedStatusBeforePersistence(): void
+	{
+		$gateway = new class implements QualityCommandGateway {
+			public bool $called = false;
+			public function editStatus($paperId, $status, $projectId): void { $this->called = true; }
+			public function updateNote($paperId, $note, $projectId): void {}
+			public function resolveConflict($paperId, $status, $projectId): void {}
+		};
+
+		$this->expectException(QualityDomainException::class);
+
+		try {
+			(new QualityCommandService($gateway))->editStatus(1, 99, 3);
+		} finally {
+			self::assertFalse($gateway->called);
+		}
+	}
 }
