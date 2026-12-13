@@ -590,6 +590,16 @@ The project administration identifier hardening increment passed the following c
 
 Project administration edits and deletion now validate their identifiers through the `Project` domain entity before persistence.
 
+## Project-member identifier invariant
+
+The project-member write-path hardening increment passed the following checks on 2026-12-12:
+
+- Project-member command tests passed for valid delegation, membership validation, and rejection of an invalid project identifier before persistence.
+- Full validation passed with the current PHPUnit suite and no syntax, static-analysis, dependency, or architecture errors.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+
+Project-member add, edit, and delete operations now validate their project identifier through the `Project` domain entity before persistence.
+
 ## Limitations and outstanding work
 
 - Integration fixtures for transaction rollback, project scoping, and eligibility rules are not yet part of the PHPUnit suite.
