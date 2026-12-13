@@ -61,6 +61,8 @@ require_once APPPATH . 'services/selection/CodeIgniterSelectionEvaluationGateway
 require_once APPPATH . 'services/selection/SelectionEvaluationService.php';
 require_once APPPATH . 'libraries/domain/quality/QualityDomainException.php';
 require_once APPPATH . 'libraries/domain/quality/QualityStatus.php';
+require_once APPPATH . 'libraries/domain/quality/QualityEvaluation.php';
+require_once APPPATH . 'libraries/domain/quality/QualityEvaluator.php';
 require_once APPPATH . 'services/quality/QualityScoreCalculator.php';
 require_once APPPATH . 'services/quality/QualityEvaluationGateway.php';
 require_once APPPATH . 'services/quality/CodeIgniterQualityEvaluationGateway.php';

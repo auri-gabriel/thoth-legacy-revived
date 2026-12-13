@@ -1,0 +1,84 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Calculates a paper-level quality score without infrastructure dependencies.
+ */
+final class QualityEvaluator
+{
+	/**
+	 * @param array<int|string, mixed> $answers
+	 * @param array<int|string, mixed> $weights
+	 * @param array<int|string, mixed> $minimumAnswers
+	 * @param array<int|string, mixed> $expectedAnswers
+	 */
+	public function evaluate(
+		array $answers,
+		array $weights,
+		array $minimumAnswers,
+		float|int $minimumProjectScore,
+		array $expectedAnswers
+	): QualityEvaluation {
+		$projectMinimum = $this->number($minimumProjectScore, 'project minimum score');
+		$score = 0.0;
+		$rejected = false;
+
+		foreach ($answers as $questionId => $answer) {
+			if (!array_key_exists($questionId, $weights)) {
+				throw new QualityDomainException('Missing quality weight for an answer.');
+			}
+
+			$answerValue = $this->number($answer, 'answer');
+			$weightValue = $this->number($weights[$questionId], 'quality weight');
+			$score += $answerValue * $weightValue / 100;
+
+			if (array_key_exists($questionId, $minimumAnswers)) {
+				$minimumValue = $this->number($minimumAnswers[$questionId], 'minimum answer');
+				if ($answerValue < $minimumValue) {
+					$rejected = true;
+				}
+			}
+		}
+
+		foreach ($minimumAnswers as $questionId => $minimumAnswer) {
+			if (!array_key_exists($questionId, $weights)) {
+				throw new QualityDomainException('Missing quality configuration for a minimum answer.');
+			}
+
+			$this->number($minimumAnswer, 'minimum answer');
+		}
+
+		if ($score < $projectMinimum) {
+			$rejected = true;
+		}
+
+		$status = count($answers) !== count($expectedAnswers)
+			? QualityStatus::UNCLASSIFIED
+			: ($rejected ? QualityStatus::REJECTED : QualityStatus::ACCEPTED);
+
+		return new QualityEvaluation($score, QualityStatus::fromPersisted($status));
+	}
+
+	private function number(mixed $value, string $field): float
+	{
+		if (is_bool($value) || !is_int($value) && !is_float($value) && !is_string($value)) {
+			throw new QualityDomainException('Quality ' . $field . ' must be numeric.');
+		}
+
+		if (is_string($value) && trim($value) === '') {
+			throw new QualityDomainException('Quality ' . $field . ' must be numeric.');
+		}
+
+		if (!is_numeric($value)) {
+			throw new QualityDomainException('Quality ' . $field . ' must be numeric.');
+		}
+
+		$number = (float) $value;
+		if (!is_finite($number)) {
+			throw new QualityDomainException('Quality ' . $field . ' must be finite.');
+		}
+
+		return $number;
+	}
+}
