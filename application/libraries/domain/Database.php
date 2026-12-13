@@ -1,4 +1,7 @@
 <?php
+
+declare(strict_types=1);
+
 defined('BASEPATH') OR exit('No direct script access allowed');
 
 /**
@@ -7,8 +10,8 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 class Database
 {
 
-	private $name;
-	private $link;
+	private ?string $name = null;
+	private ?string $link = null;
 
 	/**
 	 * Database constructor.
@@ -22,8 +25,12 @@ class Database
 	 * Method to retrieve the database name.
 	 * @return String name
 	 */
-	public function get_name()
+	public function get_name(): string
 	{
+		if ($this->name === null) {
+			throw new InvalidArgumentException('Database Name Invalid!');
+		}
+
 		return $this->name;
 	}
 
@@ -32,20 +39,26 @@ class Database
 	 * @param String $name
 	 * @throws InvalidArgumentException
 	 */
-	public function set_name($name)
+	public function set_name(mixed $name): self
 	{
-		if (is_null($name) || empty($name)) {
+		if (!is_string($name) || trim($name) === '') {
 			throw  new  InvalidArgumentException("Database Name Invalid!");
 		}
 		$this->name = $name;
+
+		return $this;
 	}
 
 	/**
 	 * Method to retrieve the database link.
 	 * @return String link
 	 */
-	public function get_link()
+	public function get_link(): string
 	{
+		if ($this->link === null) {
+			throw new InvalidArgumentException('Database Link Invalid!');
+		}
+
 		return $this->link;
 	}
 
@@ -54,13 +67,14 @@ class Database
 	 * @param String $link
 	 * @throws InvalidArgumentException
 	 */
-	public function set_link($link)
+	public function set_link(mixed $link): self
 	{
-		if (is_null($link) || empty($link)) {
+		if (!is_string($link) || trim($link) === '') {
 			throw  new  InvalidArgumentException("Database Link Invalid!");
 		}
 		$this->link = $link;
+
+		return $this;
 	}
 
 }
-
