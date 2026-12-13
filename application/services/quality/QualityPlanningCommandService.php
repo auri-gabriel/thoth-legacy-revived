@@ -56,6 +56,7 @@ final class QualityPlanningCommandService
 	public function editQuestion(mixed $id, mixed $question, mixed $weight, mixed $oldId, int $projectId): void
 	{
 		$this->validateQuestion($id, $question, $weight);
+		$this->validateQuestionId($oldId);
 		$this->gateway->editQuestion($id, $question, $weight, $oldId, $projectId);
 		$this->activityLog->record('Edited the question quality ' . $id, 1, $projectId);
 	}
@@ -63,6 +64,8 @@ final class QualityPlanningCommandService
 	public function editScore(mixed $scoreRule, mixed $oldScoreRule, mixed $score, mixed $description, int $projectId, mixed $questionId, string $actorName): void
 	{
 		$this->validateScore($scoreRule, $score, $description);
+		$this->validateScoreRule($oldScoreRule);
+		$this->validateQuestionId($questionId);
 		$this->gateway->editScore($scoreRule, $oldScoreRule, $score, $description, $projectId, $questionId);
 		$this->activityLog->record($actorName . 'Edited the score quality ' . $scoreRule, 1, $projectId);
 	}
@@ -84,6 +87,7 @@ final class QualityPlanningCommandService
 	public function editGeneralScore(mixed $description, mixed $start, mixed $end, mixed $oldDescription, int $projectId): void
 	{
 		$this->validateGeneralScore($start, $end, $description);
+		$this->validateGeneralScoreDescription($oldDescription);
 		$this->gateway->editGeneralScore($description, $start, $end, $oldDescription, $projectId);
 		$this->activityLog->record('Edited general quality score ' . $description, 1, $projectId);
 	}
@@ -119,6 +123,11 @@ final class QualityPlanningCommandService
 	private function validateScoreValue(mixed $score): void
 	{
 		(new ScoreQuality())->set_score($score);
+	}
+
+	private function validateScoreRule(mixed $scoreRule): void
+	{
+		(new ScoreQuality())->set_score_rule($scoreRule);
 	}
 
 	private function validateGeneralScoreDescription(mixed $description): void
