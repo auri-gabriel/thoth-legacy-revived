@@ -355,6 +355,18 @@ The quality planning write-path invariant increment passed the following checks 
 
 Quality planning writes now validate question, answer-score, and general-score state through domain entities before persistence.
 
+## Extraction planning write-path invariant
+
+The extraction planning write-path invariant increment passed the following checks on 2026-12-12:
+
+- Extraction planning command tests passed for valid delegation and rejection of unsupported question types before gateway invocation.
+- Full validation passed with 266 PHPUnit tests and 446 assertions.
+- PHPStan reported no errors at the configured level 6.
+- The application boundary check passed.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+
+Extraction planning writes now validate question and option state through the extraction domain entity before persistence.
+
 ## Project configuration-state hardening
 
 The Project configuration-state hardening increment passed the following checks on 2026-12-12:

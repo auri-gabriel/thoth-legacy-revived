@@ -90,7 +90,7 @@ Extraction completion now uses `ExtractionStatusResolver` to decide whether all 
 
 Extraction answer commands now use `ExtractionAnswerService` and `ExtractionAnswerGateway`. The CodeIgniter gateway delegates text, single-choice, and multiple-choice persistence to the existing model methods. The controller retains authorization, activity logging, and JSON response handling.
 
-Extraction planning CRUD commands now use `ExtractionPlanningCommandService` and its CodeIgniter gateway adapter, keeping question and option model calls out of the controller.
+Extraction planning CRUD commands now use `ExtractionPlanningCommandService` and its CodeIgniter gateway adapter, keeping question and option model calls out of the controller. The service validates extraction question types, identifiers, descriptions, and options through the extraction domain entity before persistence.
 
 Extraction paper reads and explicit status updates now use `ExtractionPaperQueryService` and `ExtractionStatusService`, preserving the existing JSON payload and status command contract.
 
