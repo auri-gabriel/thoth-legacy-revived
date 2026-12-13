@@ -17,6 +17,7 @@ final class ProjectAdministrationCommandService
 	public function editProject(string $title, string $description, string $objectives, int $projectId): void
 	{
 		(new Project())
+			->set_id($projectId)
 			->set_title($title)
 			->set_description($description)
 			->set_objectives($objectives);
