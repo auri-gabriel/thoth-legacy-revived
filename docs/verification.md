@@ -266,6 +266,7 @@ The project date-range invariant increment passed the following checks on 2026-1
 - Project domain tests passed for valid dates, invalid calendar dates, and both setter orders for reversed ranges.
 - Focused Project domain tests passed with 42 tests and 72 assertions.
 - The date invariant preserves partial hydration and accepts equal start and end dates.
+- Integration validation passed with existing project data, transaction rollback, and workflow-boundary checks.
 
 Project dates now require the database-compatible `YYYY-MM-DD` representation and enforce `start_date <= end_date` before state changes are stored.
 
