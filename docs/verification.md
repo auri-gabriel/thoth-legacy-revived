@@ -429,6 +429,16 @@ The criteria command write-path hardening increment passed the following checks 
 
 Criteria planning writes now validate selection rules and criterion identity, description, type, and pre-selection state before persistence. The controller transport contract still accepts the existing string `true` and `false` values.
 
+## Project administration write-path invariant
+
+The project administration write-path hardening increment passed the following checks on 2026-12-12:
+
+- Project administration command tests passed for valid delegation and rejection of blank project metadata before gateway invocation.
+- Full validation passed with the current PHPUnit suite and no syntax, static-analysis, dependency, or architecture errors.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+
+Project edit writes now validate title, description, and objectives through the `Project` domain entity before persistence.
+
 ## Limitations and outstanding work
 
 - Integration fixtures for transaction rollback, project scoping, and eligibility rules are not yet part of the PHPUnit suite.
