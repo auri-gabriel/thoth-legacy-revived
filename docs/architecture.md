@@ -84,7 +84,7 @@ Quality evaluation commands now use `QualityEvaluationService` and `QualityEvalu
 
 Quality status, note, and conflict-resolution commands now use `QualityCommandService` and `QualityCommandGateway`. The CodeIgniter gateway adapts the existing model persistence methods while the controller retains authorization, logging, and response handling.
 
-Quality planning CRUD commands now use `QualityPlanningCommandService` and its CodeIgniter gateway adapter, keeping model calls and activity-log composition out of the controller.
+Quality planning CRUD commands now use `QualityPlanningCommandService` and its CodeIgniter gateway adapter, keeping model calls and activity-log composition out of the controller. The service validates question weights, question scores, and general score intervals through the quality domain entities before persistence.
 
 Extraction completion now uses `ExtractionStatusResolver` to decide whether all configured questions have answers. `Extraction_Model` retains question-type-specific persistence queries and status updates.
 

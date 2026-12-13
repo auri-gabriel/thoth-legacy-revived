@@ -343,6 +343,18 @@ The project date write-path invariant increment passed the following checks on 2
 
 Project date validation now applies to both domain hydration and overall planning writes.
 
+## Quality planning write-path invariant
+
+The quality planning write-path invariant increment passed the following checks on 2026-12-12:
+
+- Quality planning command tests passed for valid delegation and rejection of invalid question weights before gateway invocation.
+- Full validation passed with 265 PHPUnit tests and 444 assertions.
+- PHPStan reported no errors at the configured level 6.
+- The application boundary check passed.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+
+Quality planning writes now validate question, answer-score, and general-score state through domain entities before persistence.
+
 ## Project configuration-state hardening
 
 The Project configuration-state hardening increment passed the following checks on 2026-12-12:
