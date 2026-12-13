@@ -479,6 +479,17 @@ The bibliography import write-path hardening increment passed the following chec
 
 Bibliography writes now validate database names, file names, and BibTeX record structure before persistence. Optional bibliographic fields remain compatible with the legacy importer.
 
+## Overall configuration write-path invariant
+
+The overall configuration write-path hardening increment passed the following checks on 2026-12-12:
+
+- Overall command tests passed for valid delegation, date validation, and rejection of blank collection values.
+- Project domain tests passed for typed collection elements and invalid input.
+- Full validation passed with the current PHPUnit suite and no syntax, static-analysis, dependency, or architecture errors.
+- Integration validation passed, including transaction rollback and workflow-boundary checks.
+
+Overall configuration writes now validate domain, language, study-type, and keyword values through the `Project` domain entity before persistence.
+
 ## Limitations and outstanding work
 
 - Integration fixtures for transaction rollback, project scoping, and eligibility rules are not yet part of the PHPUnit suite.
