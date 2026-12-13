@@ -124,6 +124,20 @@ final class PaperDomainTest extends TestCase
 		(new Paper())->{$setter}($value);
 	}
 
+	public function testItRejectsNonFiniteScore(): void
+	{
+		$this->expectException(InvalidArgumentException::class);
+
+		(new Paper())->set_score('1e999');
+	}
+
+	public function testItRejectsNonNumericScore(): void
+	{
+		$this->expectException(InvalidArgumentException::class);
+
+		(new Paper())->set_score('not-a-score');
+	}
+
 	/** @return array<string, array{string, mixed}> */
 	public static function invalidWorkflowValueProvider(): array
 	{

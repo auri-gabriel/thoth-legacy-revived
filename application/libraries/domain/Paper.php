@@ -562,7 +562,16 @@ class Paper
 	 */
 	public function set_score(mixed $score): self
 	{
-		if ($score !== null && !is_int($score) && !is_float($score) && !is_string($score)) {
+		if (
+			$score !== null
+			&& (
+				is_bool($score)
+				|| !is_int($score) && !is_float($score) && !is_string($score)
+				|| is_string($score) && trim($score) === ''
+				|| !is_numeric($score)
+				|| !is_finite((float) $score)
+			)
+		) {
 			throw new InvalidArgumentException('Paper Score Invalid!');
 		}
 		$this->score = $score;
