@@ -30,6 +30,7 @@ final class ExtractionPlanningCommandService
 
 	public function deleteQuestion(mixed $id, int $projectId): void
 	{
+		$this->validateQuestionId($id);
 		$this->gateway->deleteQuestion($id, $projectId);
 		$this->activityLog->record('Deleted question extraction ' . $id, 1, $projectId);
 	}
@@ -61,6 +62,11 @@ final class ExtractionPlanningCommandService
 			->set_id($id)
 			->set_description($description)
 			->set_type($type);
+	}
+
+	private function validateQuestionId(mixed $id): void
+	{
+		(new QuestionExtraction())->set_id($id);
 	}
 
 	private function validateOption(mixed $questionId, mixed $description): void

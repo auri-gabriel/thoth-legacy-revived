@@ -25,6 +25,7 @@ final class QualityPlanningCommandService
 
 	public function deleteQuestion(mixed $id, int $projectId): void
 	{
+		$this->validateQuestionId($id);
 		$this->gateway->deleteQuestion($id, $projectId);
 		$this->activityLog->record('Deleted the question quality ' . $id, 1, $projectId);
 	}
@@ -94,6 +95,11 @@ final class QualityPlanningCommandService
 			->set_id($id)
 			->set_description($question)
 			->set_weight($weight);
+	}
+
+	private function validateQuestionId(mixed $id): void
+	{
+		(new QuestionQuality())->set_id($id);
 	}
 
 	private function validateScore(mixed $scoreRule, mixed $score, mixed $description): void
