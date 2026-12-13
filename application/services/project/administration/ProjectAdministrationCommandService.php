@@ -26,6 +26,7 @@ final class ProjectAdministrationCommandService
 
 	public function deleteProject(int $projectId): void
 	{
+		(new Project())->set_id($projectId);
 		$this->gateway->deleteProject($projectId);
 		$this->activityLog->record('Deleted project ' . $projectId, 1, null);
 	}

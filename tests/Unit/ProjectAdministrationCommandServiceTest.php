@@ -106,4 +106,24 @@ final class ProjectAdministrationCommandServiceTest extends PHPUnit\Framework\Te
 			self::assertFalse($gateway->called);
 		}
 	}
+
+	public function testDeleteProjectRejectsInvalidIdentifierBeforePersistence(): void
+	{
+		$gateway = new class implements ProjectAdministrationCommandGateway {
+			public bool $called = false;
+			public function editProject(string $title, string $description, string $objectives, int $projectId): void {}
+			public function deleteProject(int $projectId): void { $this->called = true; }
+		};
+		$activity = new class implements ActivityLogWriter {
+			public function record(string $activity, int $module, ?int $projectId): void {}
+		};
+
+		$this->expectException(InvalidArgumentException::class);
+
+		try {
+			(new ProjectAdministrationCommandService($gateway, $activity))->deleteProject(0);
+		} finally {
+			self::assertFalse($gateway->called);
+		}
+	}
 }
